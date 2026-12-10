@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-10",
+  "database": "inv00_lab",
+  "odoo_version": "20.0+e-20261202",
+  "provider": "Odoo AI through native Odoo IAP transport",
+  "scenario": "synthetic source retrieval and one-shot completion with remote tool selection",
+  "setup": {
+    "agent": "temporary synthetic agent with read-only fields tool",
+    "source": "synthetic ai.web.page with no customer data",
+    "embedding": "native Odoo AI document and query embeddings; 1536 dimensions",
+    "retrieval": "native _build_rag_context returned the expected synthetic source chunk after flushing the vector",
+    "cleanup_state": {
+      "temporary_database_rows": "savepoint rollback",
+      "verified_after_run": {"ai.agent": 3, "ai.agent.source": 0, "ai.embedding": 0}
+    }
+  },
+  "model_interaction": {
+    "native_method": "ai.session._get_direct_response",
+    "remote_model_selected_tool": "ai_tool_get_fields",
+    "tool_arguments": {"model_name": "res.currency", "include_description": false},
+    "tool_execution": "succeeded under read-only access",
+    "result_shape": "17 fields; response length 1063 characters",
+    "final_response": "answered the synthetic source marker and cited [SOURCE: 3]"
+  },
+  "effects": {
+    "business_write": false,
+    "interactive_confirmation": false,
+    "reason": "one-shot direct response used a read-only tool; confirmation and business-write behavior remain evidenced separately by simulated-provider native chat traces E15 and E23"
+  },
+  "iap_balance": {
+    "immediately_before_experiment_credits": 10.0,
+    "immediately_after_experiment_reported_credits": 10.0,
+    "first_later_orm_read_credits": 9.9951,
+    "historical_orm_read_credits_e30": 9.869,
+    "historical_orm_read_local_e30": "2026-12-10 13:14 Europe/Madrid",
+    "aggregate_difference_from_initial_at_e30": 0.131,
+    "attribution": "The aggregate difference was observed across real IAP activity; no response exposed per-call token or credit usage, and balance reads may be delayed or rounded. Treat interval deltas as observations, not proven per-call prices.",
+    "purchase_made": false
+  },
+  "stateful_attempt": {
+    "provider": "Odoo AI through native IAP transport",
+    "synthetic_context": true,
+    "terminal_session_state": "ready",
+    "waiting_confirmation_reached": false,
+    "tool_effect_executed": false,
+    "business_write": false,
+    "balance_before": 9.9951,
+    "balance_after_attempt": 9.8728,
+    "observed_interval_delta": 0.1223,
+    "attribution": "Aggregate balance delta only; provider requests or credit usage per operation are not exposed.",
+    "cleanup": {
+      "temporary_users_remaining": 0,
+      "temporary_sources_remaining": 0,
+      "temporary_embeddings_remaining": 0,
+      "baseline_agents": 3,
+      "webhook_setting_restored": true
+    },
+    "status": "attempted_but_confirmation_and_business_effect_not_verified"
+  },
+  "e30_read_only_postcheck": {
+    "credits": 9.869,
+    "configured_iap_accounts": 1,
+    "temporary_users": 0,
+    "temporary_sources": 0,
+    "additional_inference": false
+  },
+  "evidence": [
+    "../context/README.md#comprobación-iap-con-recuperación-y-selección-remotas",
+    "iap-preflight.json",
+    "iap-confirmed-turn.json",
+    "../research.md#evidencia-y-decisiones"
+  ],
+  "limitations": [
+    "The direct response trace does not prove a stateful UI confirmation with a real provider.",
+    "The stateful IAP attempt terminated in ready before confirmation, so it did not verify a real-provider write. See the later E31 confirmed stateful trial.",
+    "No business data was changed.",
+    "The exact number of provider requests and per-call costs were not exposed."
+  ]
+}

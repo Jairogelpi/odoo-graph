@@ -1,0 +1,589 @@
+{
+  "schema": "inv00.integration.catalog.v1",
+  "reference": {
+    "build": "20.0+e-20261202",
+    "database": "inv00_lab",
+    "date": "2026-12-10"
+  },
+  "evidence_index": "../research.md#evidencia-y-decisiones",
+  "null_capability": "Capacidad no demostrada para este punto. No implica imposibilidad.",
+  "points": [
+    {
+      "id": "PI-01",
+      "name": "Configuración de agentes y compositores",
+      "contract": "configuración nativa",
+      "symbols": [
+        "ai.agent",
+        "ai.skill",
+        "ai.composer",
+        "ai.prompt.button"
+      ],
+      "evidence": [
+        "E2",
+        "E3",
+        "E6",
+        "E33"
+      ],
+      "capabilities": {
+        "observar": "Configuración y relaciones por lectura de modelos.",
+        "extender": "Habilidades, herramientas y compositores configurables.",
+        "modificar": "Editar reglas, instrucciones y relaciones según permisos.",
+        "interceptar": null,
+        "bloquear": "Retirar una herramienta o entrada de la configuración acota su exposición."
+      },
+      "boundary": "Los modelos y campos concretos dependen de la versión y los addons."
+    },
+    {
+      "id": "PI-02",
+      "name": "Entrada del chat interno",
+      "contract": "ruta web interna",
+      "symbols": [
+        "action_launch_ai_chat",
+        "/ai/start_session_advance"
+      ],
+      "evidence": [
+        "E3",
+        "E5",
+        "E15"
+      ],
+      "capabilities": {
+        "observar": "Canal, sesión y mensaje de entrada.",
+        "extender": "Extensión de controlador o modelo en despliegues con módulos.",
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": "La entrada aplica identidad y acceso al canal."
+      },
+      "boundary": "La ruta web pertenece al cliente Odoo. La sesión directa usa otra entrada."
+    },
+    {
+      "id": "PI-03",
+      "name": "Preparación de ronda",
+      "contract": "método interno",
+      "symbols": [
+        "ai.session._submit_agent_request"
+      ],
+      "evidence": [
+        "E5",
+        "E15",
+        "E27",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Historial, instrucciones, contexto y catálogo antes del envío.",
+        "extender": "Herencia de modelo ejercitada en la compilación local.",
+        "modificar": "Composición interceptable en el ensayo histórico.",
+        "interceptar": "Observación previa al envío probada por herencia.",
+        "bloquear": null
+      },
+      "boundary": "Las rutas directas y los campos IA pueden omitir este método."
+    },
+    {
+      "id": "PI-04",
+      "name": "Transporte de inferencia",
+      "contract": "método interno y servicio externo",
+      "symbols": [
+        "ai.session._save_and_submit_request",
+        "call_odoo_ai_transport",
+        "/ai/completion_result_ready"
+      ],
+      "evidence": [
+        "E3",
+        "E15",
+        "E27",
+        "E30",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Ronda, petición, resultado y saldo IAP agregado.",
+        "extender": null,
+        "modificar": null,
+        "interceptar": "El ensayo aisló el transporte simulado. Las pruebas reales usaron el servicio nativo.",
+        "bloquear": null
+      },
+      "boundary": "Sin contrato local para observar internals del proveedor o consumo por petición. E31 usa retorno síncrono y sesión persistida."
+    },
+    {
+      "id": "PI-05",
+      "name": "Pausa y confirmación",
+      "contract": "método y ruta web internos",
+      "symbols": [
+        "ai.session._advance_tool_batch",
+        "ai.session._resume_pending_interaction",
+        "/ai/resume_pending_interaction"
+      ],
+      "evidence": [
+        "E13",
+        "E15",
+        "E23",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Vista previa, estado, decisión y resultado.",
+        "extender": "Herencia posible en despliegues con módulos. No se verificó un controlador de políticas propio.",
+        "modificar": "Confirmar o declinar la interacción nativa.",
+        "interceptar": "Pausa nativa demostrada antes de la escritura.",
+        "bloquear": "Declinar o perder el permiso de escritura impide la operación en los casos cubiertos."
+      },
+      "boundary": "MCP y ciertas automatizaciones no pasan por confirmación interactiva."
+    },
+    {
+      "id": "PI-06",
+      "name": "Historial y publicación",
+      "contract": "modelos internos",
+      "symbols": [
+        "ai.session.event",
+        "discuss.channel",
+        "mail.message",
+        "ai.session._finish_exchange"
+      ],
+      "evidence": [
+        "E3",
+        "E15",
+        "E17",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Historial, llamada, respuesta y mensaje final.",
+        "extender": null,
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "El acceso al historial técnico es restringido. Correlacionar con la base de negocio para verificar el efecto."
+    },
+    {
+      "id": "PI-07",
+      "name": "Automatizaciones y cron",
+      "contract": "configuración nativa",
+      "symbols": [
+        "base.automation",
+        "ir.actions.server",
+        "ir.cron"
+      ],
+      "evidence": [
+        "E18",
+        "E19",
+        "E23"
+      ],
+      "capabilities": {
+        "observar": "Disparadores, sesión de automatización y efecto observado.",
+        "extender": "Acciones y reglas configurables.",
+        "modificar": "Cambiar disparador, agente, herramienta y dominio.",
+        "interceptar": null,
+        "bloquear": "Desactivar una regla o revocar acceso a su compañía bloqueó los casos documentados."
+      },
+      "boundary": "El cron y la confirmación automática dependen de la modalidad y la configuración."
+    },
+    {
+      "id": "PI-08",
+      "name": "Selección y despacho de herramientas",
+      "contract": "configuración nativa y método interno",
+      "symbols": [
+        "ir.actions.server._ai_tool_run",
+        "ai.tool",
+        "use_in_ai",
+        "ai_tool_schema"
+      ],
+      "evidence": [
+        "E4",
+        "E5",
+        "E24",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Nombre, argumentos y resultado del despacho.",
+        "extender": "Herramientas mediante acciones de servidor.",
+        "modificar": "Configurar exposición y argumentos declarados.",
+        "interceptar": "Herencia probada para las seis variantes históricas de despacho.",
+        "bloquear": "Grupos, alcance y permisos del modelo limitan la ejecución según la ruta."
+      },
+      "boundary": "El despacho no abarca campos IA, contexto automático ni todos los efectos posteriores."
+    },
+    {
+      "id": "PI-09",
+      "name": "Servidor MCP",
+      "contract": "protocolo documentado",
+      "symbols": [
+        "/mcp",
+        "tools/list",
+        "tools/call",
+        "OAuth MCP"
+      ],
+      "evidence": [
+        "E9",
+        "E10",
+        "E11",
+        "E23",
+        "E28",
+        "E33"
+      ],
+      "capabilities": {
+        "observar": "Descubrir y consultar herramientas del titular autorizado.",
+        "extender": "Publicar una acción elegible mediante la configuración MCP.",
+        "modificar": "Invocar herramientas publicadas. Una escritura depende de sus permisos y configuración.",
+        "interceptar": null,
+        "bloquear": "Retirar la publicación o revocar la credencial. Se comprobó el rechazo tras revocación en Docker."
+      },
+      "boundary": "El cliente inicia llamadas propias. Las pruebas no acreditan observación de turnos internos de otros usuarios."
+    },
+    {
+      "id": "PI-10",
+      "name": "Fuentes y recuperación",
+      "contract": "configuración nativa y método interno",
+      "symbols": [
+        "ai.agent.source",
+        "ai.embedding",
+        "ai.agent._build_rag_context"
+      ],
+      "evidence": [
+        "E20",
+        "E21",
+        "E22",
+        "E27"
+      ],
+      "capabilities": {
+        "observar": "Estados de indexación, coincidencias y fragmentos recuperados.",
+        "extender": "Fuentes configurables. Extensiones nativas por aplicación.",
+        "modificar": "Cambiar la selección de fuentes.",
+        "interceptar": null,
+        "bloquear": "Desactivar una fuente modifica la población elegible."
+      },
+      "boundary": "Consulta, ranking y fragmentos dependen del corpus, permisos y modelo de embedding."
+    },
+    {
+      "id": "PI-11",
+      "name": "Contexto de registro",
+      "contract": "métodos internos",
+      "symbols": [
+        "ai.session._get_context_input",
+        "_ai_read",
+        "_get_ai_context"
+      ],
+      "evidence": [
+        "E5",
+        "E17",
+        "E20",
+        "E32"
+      ],
+      "capabilities": {
+        "observar": "Registro actual, texto, metadatos y adjuntos que aporta el compositor.",
+        "extender": "Sobrescrituras de modelo presentes en addons nativos.",
+        "modificar": null,
+        "interceptar": "Inspección de contexto inicial ejercitada en laboratorio.",
+        "bloquear": null
+      },
+      "boundary": "El contexto no siempre se obtiene a través de herramientas."
+    },
+    {
+      "id": "PI-12",
+      "name": "Identidad y autorización",
+      "contract": "controles ORM y de sesión",
+      "symbols": [
+        "ir.access",
+        "ir.rule",
+        "ai.session._get_completion_env"
+      ],
+      "evidence": [
+        "E13",
+        "E18",
+        "E23",
+        "E29",
+        "E31",
+        "E32"
+      ],
+      "capabilities": {
+        "observar": "Solicitante, compañía, grupos y permiso efectivo.",
+        "extender": "Reglas y permisos mediante mecanismos de modelo de Odoo.",
+        "modificar": "Administrar grupos, compañías y exposición de acciones.",
+        "interceptar": null,
+        "bloquear": "La revocación produjo denegación para grupo y compañía en las rutas ensayadas."
+      },
+      "boundary": "Las acciones técnicas y el registro de negocio pueden usar entornos distintos."
+    },
+    {
+      "id": "PI-13",
+      "name": "Habilidades y subagentes",
+      "contract": "configuración nativa y ciclo interno",
+      "symbols": [
+        "ai.agent.allowed_agent_ids",
+        "ai.skill",
+        "ai.session._merge_child_result"
+      ],
+      "evidence": [
+        "E13",
+        "E23",
+        "E32"
+      ],
+      "capabilities": {
+        "observar": "Selección de hijo, estado y relación padre-hijo.",
+        "extender": "Configurar agentes permitidos y sus habilidades.",
+        "modificar": "Cambiar la lista de agentes permitidos.",
+        "interceptar": null,
+        "bloquear": "Se rechazó un agente excluido y un callback tras retirar su compañía."
+      },
+      "boundary": "Revalidar el alcance de adjuntos y compañía para invitados y usuarios internos."
+    },
+    {
+      "id": "PI-14",
+      "name": "Respuesta directa y acción IA",
+      "contract": "función nativa y métodos internos",
+      "symbols": [
+        "/ai/get_direct_response",
+        "ai.session._get_direct_response",
+        "ir.actions.server._run_action_ai_multi"
+      ],
+      "evidence": [
+        "E4",
+        "E19",
+        "E27",
+        "E29"
+      ],
+      "capabilities": {
+        "observar": "Respuesta y herramientas, si se ejecutan.",
+        "extender": "Configurar una acción IA síncrona.",
+        "modificar": "Cambiar los parámetros de la acción nativa.",
+        "interceptar": null,
+        "bloquear": "El endpoint directo denegó al usuario de portal en el caso probado."
+      },
+      "boundary": "La acción directa puede carecer de sesión persistida y pausa interactiva."
+    },
+    {
+      "id": "PI-15",
+      "name": "Campos y propiedades IA",
+      "contract": "configuración nativa y método interno",
+      "symbols": [
+        "ai_fields/models/models.py",
+        "_fill_ai_field",
+        "ai_server_actions"
+      ],
+      "evidence": [
+        "E4",
+        "E19",
+        "E24"
+      ],
+      "capabilities": {
+        "observar": "Valor final del campo y escritura ORM.",
+        "extender": "Campos IA y acciones nativas según modelo.",
+        "modificar": "Configurar el campo y su acción.",
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "Puede atravesar el ORM sin pasar por el despacho general de herramientas."
+    },
+    {
+      "id": "PI-16",
+      "name": "Canales y visitantes",
+      "contract": "configuración nativa y rutas de canal",
+      "symbols": [
+        "ai_livechat",
+        "ai_crm_livechat",
+        "ai_portal",
+        "ai_website",
+        "ai_social"
+      ],
+      "evidence": [
+        "E13",
+        "E23",
+        "E29",
+        "E32"
+      ],
+      "capabilities": {
+        "observar": "Invitado, canal, callback y contexto en las variantes probadas.",
+        "extender": "Canales y compositores configurables por addon.",
+        "modificar": "Cambiar la configuración de canal y el agente asociado.",
+        "interceptar": null,
+        "bloquear": "Se rechazaron datos privados y un adjunto ajeno al invitado en los casos ejercitados."
+      },
+      "boundary": "Los módulos y las identidades disponibles dependen del entorno. Entrega de Social a proveedores sin ensayo."
+    },
+    {
+      "id": "PI-17",
+      "name": "Artefactos",
+      "contract": "modelos internos",
+      "symbols": [
+        "ai.session.artifact",
+        "ai_artifact/models/ai_session.py"
+      ],
+      "evidence": [
+        "E2",
+        "E3",
+        "E17",
+        "E23"
+      ],
+      "capabilities": {
+        "observar": "Metadatos y asociación con la sesión o grabación.",
+        "extender": "Extensiones nativas de almacenamiento.",
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "Límite observado de asociación. Un artefacto no acredita efectos empresariales."
+    },
+    {
+      "id": "PI-18",
+      "name": "Plantillas y transcripción",
+      "contract": "función nativa y rutas internas",
+      "symbols": [
+        "ai.agent._eval_ai_prompts",
+        "/ai/transcription/*",
+        "voip_ai"
+      ],
+      "evidence": [
+        "E3",
+        "E6",
+        "E23"
+      ],
+      "capabilities": {
+        "observar": "Compositor, selección, artefacto y reintento en los casos probados.",
+        "extender": "Configurar compositores según módulo.",
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "Audio, procesamiento y servicios requeridos dependen del módulo y proveedor."
+    },
+    {
+      "id": "PI-19",
+      "name": "Fuentes de aplicaciones opcionales",
+      "contract": "adaptadores internos",
+      "symbols": [
+        "ai_documents_source",
+        "ai_agentic_documents",
+        "ai_agentic_knowledge"
+      ],
+      "evidence": [
+        "E3",
+        "E6",
+        "E20"
+      ],
+      "capabilities": {
+        "observar": "Declaraciones, disponibilidad en inventario y mecanismos de fuente.",
+        "extender": "Adaptadores nativos por aplicación.",
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "Permisos y recuperación dinámica requieren evidencias por conector."
+    },
+    {
+      "id": "PI-20",
+      "name": "Efectos empresariales y externos",
+      "contract": "frontera transaccional",
+      "symbols": [
+        "ORM",
+        "PostgreSQL",
+        "webhooks",
+        "trabajos diferidos"
+      ],
+      "evidence": [
+        "E8",
+        "E19",
+        "E23",
+        "E24",
+        "E31"
+      ],
+      "capabilities": {
+        "observar": "Verificar un efecto por consulta independiente o en el receptor externo.",
+        "extender": null,
+        "modificar": null,
+        "interceptar": "Captura ORM parcial. Existen cambios por SQL y efectos después del commit.",
+        "bloquear": null
+      },
+      "boundary": "Correlacionar estado anterior, posterior, commit y receptor. No se verificó un bloqueo global."
+    },
+    {
+      "id": "PI-21",
+      "name": "Superficies verticales",
+      "contract": "configuración y extensiones por addon",
+      "symbols": [
+        "ai_helpdesk",
+        "ai_purchase",
+        "ai_stock",
+        "ai_sale*",
+        "ai_marketing_automation"
+      ],
+      "evidence": [
+        "E3",
+        "E17",
+        "E20",
+        "E23",
+        "E32"
+      ],
+      "capabilities": {
+        "observar": "Inventario de productor, contexto y funcionalidad, con casos ejecutados por canal.",
+        "extender": "Compositores, prompts y herramientas nativas por módulo.",
+        "modificar": "Configurar las capacidades ofrecidas por el módulo.",
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "Los ensayos de un compositor no demuestran efectos de todos los módulos verticales."
+    },
+    {
+      "id": "PI-22",
+      "name": "Autoconfiguración",
+      "contract": "herramientas y alcance internos",
+      "symbols": [
+        "ai_agentic/models/ai_agent.py",
+        "ai_agentic/models/ai_tool.py:_check_tool_scope"
+      ],
+      "evidence": [
+        "E3",
+        "E5",
+        "E24",
+        "E29"
+      ],
+      "capabilities": {
+        "observar": "Herramientas y ámbito declarado para configurar agentes.",
+        "extender": "Herramientas nativas de configuración.",
+        "modificar": "Editar el agente o preparar automatizaciones donde lo autorice el ámbito.",
+        "interceptar": null,
+        "bloquear": "La comprobación de ámbito restringe qué modelos admiten las herramientas de configuración."
+      },
+      "boundary": "Cobertura por capacidades configuradas y fuente. No se ejecutó cada mutación."
+    },
+    {
+      "id": "PI-23",
+      "name": "API externa de modelos",
+      "contract": "API documentada",
+      "symbols": [
+        "POST /json/2/<model>/<method>",
+        "/doc"
+      ],
+      "evidence": [
+        "E34"
+      ],
+      "capabilities": {
+        "observar": "Consulta de métodos públicos expuestos por la base, según plan y permisos.",
+        "extender": null,
+        "modificar": "Operaciones públicas del ORM autorizadas por la identidad de la clave.",
+        "interceptar": null,
+        "bloquear": "ACL y reglas del registro limitan las operaciones de cada identidad."
+      },
+      "boundary": "Evidencia documental. Los métodos privados del ciclo agente quedan fuera del contrato de JSON-2."
+    },
+    {
+      "id": "PI-24",
+      "name": "Extensión de la interfaz web",
+      "contract": "mecanismos web y componentes internos",
+      "symbols": [
+        "registros web",
+        "servicios",
+        "compositores",
+        "assets de addons"
+      ],
+      "evidence": [
+        "E16",
+        "E17",
+        "E34"
+      ],
+      "capabilities": {
+        "observar": "Registros y servicios capturados en el cliente de referencia.",
+        "extender": "Extender componentes y registros en despliegues con módulos, según contrato de cada categoría.",
+        "modificar": null,
+        "interceptar": null,
+        "bloquear": null
+      },
+      "boundary": "La captura observa los módulos activos de esa compilación. Odoo Online no admite addons personalizados."
+    }
+  ]
+}

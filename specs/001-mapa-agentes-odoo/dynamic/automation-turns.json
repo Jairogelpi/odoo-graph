@@ -1,0 +1,258 @@
+{
+  "database": "inv00_routes_20261210",
+  "cases": [
+    {
+      "case": "record_change_confirmed",
+      "trigger": "orm_write",
+      "trigger_model": "res.partner",
+      "automation_session": true,
+      "trigger_effect_observed": true,
+      "action_state": "ai",
+      "auto_confirm": true,
+      "request_user_matches": true,
+      "company_matches": true,
+      "completion_sudo": false,
+      "schedule": null,
+      "before": "INV00.04 original",
+      "target_model": "res.partner.category",
+      "states": [
+        "waiting_model",
+        "waiting_model",
+        "waiting_model",
+        "ready"
+      ],
+      "dispatch": [
+        {
+          "tool": "ai_tool_load_skills",
+          "call_id": 1,
+          "auto_confirm": true,
+          "confirmed": true,
+          "uid_matches": true
+        },
+        {
+          "tool": "ai_tool_update_records",
+          "call_id": 2,
+          "auto_confirm": true,
+          "confirmed": true,
+          "uid_matches": true
+        }
+      ],
+      "writes": [
+        {
+          "model": "res.partner.category",
+          "field": "name",
+          "uid_matches": true,
+          "sudo": false
+        }
+      ],
+      "events": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_load_skills",
+              "call_id": 1
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_load_skills",
+              "tool_call_id": 1,
+              "success": true
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_update_records",
+              "call_id": 2
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_update_records",
+              "tool_call_id": 2,
+              "success": true
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "database_value_after": "INV00.04 verified",
+      "transport_calls": 0
+    },
+    {
+      "case": "company_revoked",
+      "trigger": "orm_write",
+      "trigger_model": "res.partner",
+      "automation_session": true,
+      "trigger_effect_observed": true,
+      "action_state": "ai",
+      "auto_confirm": true,
+      "request_user_matches": true,
+      "company_matches": true,
+      "completion_sudo": false,
+      "schedule": null,
+      "before": "INV00.04 original",
+      "target_model": "res.partner.category",
+      "callback_denied": true,
+      "states": [
+        "waiting_model",
+        "waiting_model"
+      ],
+      "dispatch": [],
+      "writes": [],
+      "events": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "database_value_after": "INV00.04 original",
+      "transport_calls": 0
+    },
+    {
+      "case": "schedule_confirmed",
+      "trigger": "time_based_job_body",
+      "trigger_model": "ai.automation.trigger",
+      "automation_session": true,
+      "trigger_effect_observed": true,
+      "action_state": "ai",
+      "auto_confirm": true,
+      "request_user_matches": true,
+      "company_matches": true,
+      "completion_sudo": false,
+      "schedule": {
+        "due": true,
+        "next_slot_advanced": true,
+        "last_run_recorded": true,
+        "job_commit_suppressed": true
+      },
+      "before": "INV00.04 original",
+      "target_model": "res.partner.category",
+      "states": [
+        "waiting_model",
+        "waiting_model",
+        "waiting_model",
+        "ready"
+      ],
+      "dispatch": [
+        {
+          "tool": "ai_tool_load_skills",
+          "call_id": 1,
+          "auto_confirm": true,
+          "confirmed": true,
+          "uid_matches": true
+        },
+        {
+          "tool": "ai_tool_update_records",
+          "call_id": 2,
+          "auto_confirm": true,
+          "confirmed": true,
+          "uid_matches": true
+        }
+      ],
+      "writes": [
+        {
+          "model": "res.partner.category",
+          "field": "name",
+          "uid_matches": true,
+          "sudo": false
+        }
+      ],
+      "events": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_load_skills",
+              "call_id": 1
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_load_skills",
+              "tool_call_id": 1,
+              "success": true
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_update_records",
+              "call_id": 2
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_update_records",
+              "tool_call_id": 2,
+              "success": true
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "database_value_after": "INV00.04 verified",
+      "transport_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "description": "Compact transcription of previously verified paths. Each case refers to a separate laboratory observation.",
+  "cases": [
+    {
+      "id": "iap/native_confirmed_write",
+      "family": "chat",
+      "database": "inv00_lab",
+      "evidence": "iap-confirmed-turn.json",
+      "steps": [
+        {"type":"trigger","point":"ai.session._submit_agent_request","observed":{"synthetic_prompt":true,"state":"waiting_model"}},
+        {"type":"model_response","point":"native IAP get_completions_sync","observed":{"tool":"ai_tool_update_records","call_id":"call_110281551912195470"}},
+        {"type":"preview","point":"ai.session._advance_tool_batch","observed":{"state":"waiting_confirmation","committed_value":"INV00 IAP b7d2e86e before","call_id":"call_110281551912195470"}},
+        {"type":"confirmation","point":"ai.session._resume_pending_interaction","observed":{"choice":"confirm_once","auto_confirm":false}},
+        {"type":"write_verification","point":"native tool result and independent PostgreSQL query","observed":{"success":true,"committed_value":"INV00 IAP b7d2e86e verified","requester_matches_write_uid":true,"call_id":"call_110281551912195470"}},
+        {"type":"final_response","point":"second IAP completion and ai.session._finish_exchange","observed":{"state":"ready","published":true}}
+      ]
+    },
+    {
+      "id": "mcp/oauth_read",
+      "family": "mcp",
+      "database": "inv00_lab",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento",
+      "steps": [
+        {"type":"trigger","point":"POST /mcp","observed":{"without_credentials":401}},
+        {"type":"discovery","point":"OAuth protected-resource and authorization-server metadata","observed":{"resource":200,"authorization_server":200}},
+        {"type":"authorization","point":"OAuth authorization and token","observed":{"pkce":"S256","scope":"mcp","authorization_code_reuse_status":400}},
+        {"type":"catalog","point":"ai.mcp.request.dispatcher._mcp_tools_list","observed":{"status":200,"tools":7}},
+        {"type":"tool_execution","point":"ai.mcp.request.dispatcher._mcp_tools_call","observed":{"tool":"ai_tool_get_fields","principal":"token owner","status":200,"is_error":false}},
+        {"type":"read_verification","point":"MCP response","observed":{"model":"res.currency","field_count":17,"business_write":false}},
+        {"type":"revocation","point":"OAuth revocation and MCP retry","observed":{"revocation":200,"after_revocation":401}}
+      ]
+    },
+    {
+      "id": "subagent/delegated_confirmation",
+      "family": "subagent",
+      "database": "inv00_routes_20261210",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales",
+      "steps": [
+        {"type":"trigger","point":"TestAISession.test_tool_confirmation_request","observed":{"model_response":"simulated"}},
+        {"type":"delegation","point":"ai_tool_start_session","observed":{"child_linked":true,"parent_state":"waiting_child"}},
+        {"type":"child_confirmation","point":"ai.session pending tool","observed":{"child_state":"waiting_confirmation"}},
+        {"type":"resume_parent","point":"child confirmation and result delivery","observed":{"parent_state":"ready","child_state":"ready"}}
+      ]
+    },
+    {
+      "id": "livechat/guest_callback",
+      "family": "livechat",
+      "database": "inv00_routes_20261210",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales",
+      "steps": [
+        {"type":"trigger","point":"TestAILivechatCors.test_cors_start_and_callback_as_guest","observed":{"model_response":"simulated"}},
+        {"type":"model_request","point":"POST /ai/cors/start_session_advance","observed":{"status":200,"state":"waiting_model"}},
+        {"type":"callback","point":"POST /ai/completion_result_ready","observed":{"status":200,"restored_identity":"public user with original guest","tool_handler":"simulated by native test"}},
+        {"type":"channel_notification","point":"discuss.channel._bus_send","observed":{"target":"expected original channel","state":"ready"}}
+      ]
+    }
+  ]
+}

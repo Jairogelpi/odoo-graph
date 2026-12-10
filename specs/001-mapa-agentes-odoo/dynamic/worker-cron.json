@@ -1,0 +1,39 @@
+{
+  "database": "inv00_worker_20261210",
+  "job_id": 22,
+  "cron_context_matches": true,
+  "session_id": 1,
+  "job_actor_matches_session_and_write_uid": true,
+  "auto_confirm_in_request_context": true,
+  "auto_confirm_after_finish": false,
+  "cron_last_run_utc": "2026-12-10 09:45:19.821204",
+  "next_slot_utc": "2026-12-10 15:45:13",
+  "session_state": "ready",
+  "tool_results": [
+    {
+      "tool_name": "ai_tool_load_skills",
+      "tool_call_id": 1,
+      "success": true
+    },
+    {
+      "tool_name": "ai_tool_update_records",
+      "tool_call_id": 2,
+      "success": true
+    }
+  ],
+  "model": "res.partner.category",
+  "before": "INV00 worker original",
+  "after": "INV00 worker verified",
+  "committed_in_separate_connection": true,
+  "final_message_published": true,
+  "provider": "loopback_simulator",
+  "job_disarmed": true,
+  "worker_pid": 4585,
+  "worker_log": [
+    "2026-12-10 09:44:53,229 4585 INFO inv00_worker_20261210 odoo.service.server.WorkerCron: Alive",
+    "2026-12-10 09:45:19,793 4585 INFO inv00_worker_20261210 odoo.addons.base.models.ir_cron: Job 'Automation Rules: check and execute' (22) starting",
+    "2026-12-10 09:45:19,885 4585 INFO inv00_worker_20261210 odoo.addons.base_automation.models.base_automation: Starting time-based automation rule `INV00 worker schedule`.",
+    "2026-12-10 09:45:20,197 4585 INFO inv00_worker_20261210 odoo.addons.base_automation.models.base_automation: Automation Rule 'INV00 worker schedule' (1) done (time-based; 1/1 records; duration 0.299s)",
+    "2026-12-10 09:45:21,088 4585 INFO inv00_worker_20261210 odoo.addons.base.models.ir_cron: Job 'Automation Rules: check and execute' (22) fully done (#loop 1; done 0; remaining 0; duration 1.30s)"
+  ]
+}

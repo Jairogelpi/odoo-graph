@@ -1,0 +1,66 @@
+{
+  "db": "inv00_lab",
+  "odoo_version": "20.0+e-20261202",
+  "python": "3.12.3",
+  "postgresql": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "addons_paths": [
+    "/opt/odoo/odoo/addons",
+    "/var/lib/odoo/addons/20.0",
+    "/mnt/extra-addons"
+  ],
+  "runtime_registry_model_count": 686,
+  "db_model_count": 686,
+  "runtime_route_count": 462,
+  "runtime_relational_field_count": 4436,
+  "db_states": {
+    "installed": 173,
+    "uninstalled": 1443,
+    "uninstallable": 1
+  },
+  "catalog_states": {
+    "installed": 173,
+    "uninstalled": 1443,
+    "not_registered": 17,
+    "uninstallable": 1
+  },
+  "source_groups": {
+    "odoo-volume": 1615,
+    "extra-addons": 19
+  },
+  "physical_sources": 1634,
+  "odoo_resolved": 1634,
+  "catalog_addons": 1634,
+  "catalog_only": [
+    "ai_vc_lab_faults",
+    "ai_vc_lab_vendor",
+    "ai_vc_lab_vendor_ext",
+    "ai_version_control",
+    "inv01_ai_intercept",
+    "inv0201_compiler",
+    "inv0202_composition",
+    "inv0203_generation",
+    "inv0204_evolution",
+    "inv02_catalog",
+    "inv03_proposal",
+    "inv04_release",
+    "inv05_evolution",
+    "mn_mcp_server",
+    "muk_ai",
+    "muk_mcp",
+    "muk_web_utils"
+  ],
+  "db_only": [],
+  "duplicate_names": {},
+  "source_totals": {
+    ".py": 20244,
+    ".xml": 12893,
+    ".csv": 542,
+    ".js": 10685,
+    "parse_errors": 8
+  },
+  "addons_with_parse_errors": [
+    "l10n_in_tally_import",
+    "l10n_uy_edi",
+    "test_assetsbundle"
+  ]
+}

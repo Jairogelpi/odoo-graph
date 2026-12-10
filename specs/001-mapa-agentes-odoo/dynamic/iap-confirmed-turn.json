@@ -1,0 +1,53 @@
+{
+  "evidence_id": "E31",
+  "date": "2026-12-10",
+  "database": "inv00_lab",
+  "odoo_version": "20.0+e-20261202",
+  "transport": "Native Odoo AI IAP 1/get_completions_sync in the persisted agent loop, with post-commit submission",
+  "fixture": "INV00 IAP b7d2e86e",
+  "session_id": 5,
+  "channel_id": 8,
+  "model": "res.partner.category",
+  "synthetic_record_id": 9,
+  "method": {
+    "entry": "ai.session._submit_agent_request from Odoo Shell",
+    "confirmation": "ai.session._resume_pending_interaction, confirm_once",
+    "fixture_guard": "Only native update tool offered through the session default tool hook. An in-process observer constrained dispatch arguments to the synthetic model, exact ID, field and value. The original transport and tool executed.",
+    "context": "Synthetic request text. IAP returned server errors on new document embeddings before this run. Real retrieval remains evidenced separately by E27.",
+    "confirmation_http_endpoint_exercised": false
+  },
+  "states": [
+    "ready",
+    "waiting_model",
+    "waiting_confirmation",
+    "waiting_model",
+    "ready"
+  ],
+  "verification": {
+    "before_confirmation_committed_sql": "INV00 IAP b7d2e86e before",
+    "preview_user_input_type": "confirmation",
+    "auto_confirm": false,
+    "requester_restored": true,
+    "execution_without_sudo": true,
+    "remote_tool": "ai_tool_update_records",
+    "call_id": "call_110281551912195470",
+    "tool_result_success": true,
+    "after_confirmation_committed_sql": "INV00 IAP b7d2e86e verified",
+    "sql_write_user_matches_requester": true,
+    "final_response_published": true,
+    "resume_token_consumed": true,
+    "model_rounds": 2
+  },
+  "credits": {
+    "before": 9.869,
+    "after": 9.8626,
+    "aggregate_change": 0.0064,
+    "purchase_made": false
+  },
+  "cleanup": {
+    "initial_attempt": "Cleanup transaction rolled back due to a foreign key on a queued bus notification from the test actor.",
+    "recovery": "Separate admin transaction removed the fixture and restored the webhook setting. Test actor removed after committing the channel cleanup.",
+    "remaining_fixture_records": 0,
+    "webhook_restored": true
+  }
+}

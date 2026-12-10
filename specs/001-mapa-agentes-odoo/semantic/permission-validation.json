@@ -1,0 +1,18 @@
+{
+  "database": "inv00_lab",
+  "model": "res.partner.category",
+  "operation": "write",
+  "record_kind": "synthetic category",
+  "after_rollback": "fixtures discarded",
+  "before_revocation": {
+    "allowed": true,
+    "reason": "orm_access_granted",
+    "sudo": false
+  },
+  "after_revocation": {
+    "allowed": false,
+    "reason": "orm_access_denied",
+    "sudo": false
+  },
+  "no_business_write": true
+}

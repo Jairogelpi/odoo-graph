@@ -1,0 +1,66 @@
+[
+  {
+    "usage": "agent:custom",
+    "offered": [
+      "ai_tool_ask_user_question",
+      "ai_tool_load_skills"
+    ],
+    "prior_tool_results": [],
+    "response_kind": "tool_call",
+    "selected_tool": "ai_tool_load_skills"
+  },
+  {
+    "usage": "agent:custom",
+    "offered": [
+      "ai_tool_ask_user_question",
+      "ai_tool_load_skills",
+      "ai_tool_update_records"
+    ],
+    "prior_tool_results": [
+      "ai_tool_load_skills"
+    ],
+    "response_kind": "tool_call",
+    "selected_tool": "ai_tool_update_records"
+  },
+  {
+    "usage": "agent:custom",
+    "offered": [
+      "ai_tool_ask_user_question",
+      "ai_tool_load_skills",
+      "ai_tool_update_records"
+    ],
+    "prior_tool_results": [
+      "ai_tool_load_skills",
+      "ai_tool_update_records"
+    ],
+    "response_kind": "text",
+    "selected_tool": null
+  },
+  {
+    "usage": "ai_action",
+    "offered": [
+      "inv00_sync_rename"
+    ],
+    "prior_tool_results": [],
+    "response_kind": "tool_call",
+    "selected_tool": "inv00_sync_rename"
+  },
+  {
+    "usage": "ai_action",
+    "offered": [
+      "inv00_sync_rename"
+    ],
+    "prior_tool_results": [
+      "inv00_sync_rename"
+    ],
+    "response_kind": "text",
+    "selected_tool": null
+  },
+  {
+    "usage": "ai_field",
+    "offered": [],
+    "prior_tool_results": [],
+    "response_kind": "text",
+    "selected_tool": null
+  }
+]

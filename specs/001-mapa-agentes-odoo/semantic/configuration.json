@@ -1,0 +1,2977 @@
+{
+  "db": "inv00_lab",
+  "odoo_version": "20.0+e-20261202",
+  "agents": [
+    {
+      "id": 1,
+      "xmlid": "ai.ai_default_agent",
+      "name": "Odoo AI",
+      "active": true,
+      "is_system_agent": true,
+      "skill_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11
+      ],
+      "allowed_agent_ids": [
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "xmlid": "ai_account_reports.ai_agent_audit_critic",
+      "name": "Audit Reviewer",
+      "active": true,
+      "is_system_agent": false,
+      "skill_ids": [
+        2,
+        10,
+        12
+      ],
+      "allowed_agent_ids": []
+    },
+    {
+      "id": 3,
+      "xmlid": "ai_account_reports.ai_agent_auditor",
+      "name": "Auditor",
+      "active": true,
+      "is_system_agent": false,
+      "skill_ids": [
+        2,
+        10,
+        12
+      ],
+      "allowed_agent_ids": [
+        2
+      ]
+    }
+  ],
+  "default_tools": {
+    "1": [
+      168
+    ],
+    "2": [
+      168
+    ],
+    "3": [
+      168
+    ]
+  },
+  "skills": [
+    {
+      "id": 1,
+      "xmlid": "ai.ai_skill_natural_language_query",
+      "name": "Shape View",
+      "is_native_skill": false,
+      "tool_ids": [
+        177,
+        184,
+        176,
+        171,
+        170,
+        179,
+        178,
+        175,
+        173,
+        172,
+        174,
+        165
+      ]
+    },
+    {
+      "id": 2,
+      "xmlid": "ai.ai_skill_information_retrieval_query",
+      "name": "Search Database",
+      "is_native_skill": false,
+      "tool_ids": [
+        171,
+        178,
+        182,
+        181,
+        183,
+        180
+      ]
+    },
+    {
+      "id": 3,
+      "xmlid": "ai.ai_skill_update_records",
+      "name": "Update Records",
+      "is_native_skill": false,
+      "tool_ids": [
+        184,
+        171,
+        179,
+        178,
+        185
+      ]
+    },
+    {
+      "id": 4,
+      "xmlid": "ai.ai_skill_create_records",
+      "name": "Create Records",
+      "is_native_skill": false,
+      "tool_ids": [
+        184,
+        186,
+        171,
+        179,
+        178
+      ]
+    },
+    {
+      "id": 5,
+      "xmlid": "ai.ai_skill_generate_image",
+      "name": "Generate Image",
+      "is_native_skill": true,
+      "tool_ids": [
+        187
+      ]
+    },
+    {
+      "id": 6,
+      "xmlid": "ai.ai_skill_web_search",
+      "name": "Web Search",
+      "is_native_skill": true,
+      "tool_ids": [
+        188
+      ]
+    },
+    {
+      "id": 7,
+      "xmlid": "ai_agentic.ai_skill_self_update",
+      "name": "Self Update",
+      "is_native_skill": true,
+      "tool_ids": [
+        186,
+        180,
+        185
+      ]
+    },
+    {
+      "id": 8,
+      "xmlid": "ai_agentic.ai_skill_automations",
+      "name": "Build Automation",
+      "is_native_skill": false,
+      "tool_ids": [
+        560,
+        559
+      ]
+    },
+    {
+      "id": 9,
+      "xmlid": "ai_crm.ai_skill_create_lead",
+      "name": "Create Lead (Livechat)",
+      "is_native_skill": false,
+      "tool_ids": [
+        566,
+        567
+      ]
+    },
+    {
+      "id": 10,
+      "xmlid": "ai_account_reports.ai_skill_accounting_report_analysis",
+      "name": "Accounting Report Analysis",
+      "is_native_skill": false,
+      "tool_ids": [
+        817,
+        820,
+        819,
+        816,
+        821,
+        818
+      ]
+    },
+    {
+      "id": 11,
+      "xmlid": "ai_account_reports.ai_skill_accounting",
+      "name": "Accounting",
+      "is_native_skill": false,
+      "tool_ids": [
+        823,
+        821,
+        824,
+        826
+      ]
+    },
+    {
+      "id": 12,
+      "xmlid": "ai_account_reports.ai_skill_audit_evidence",
+      "name": "Accounting Audit Evidence",
+      "is_native_skill": false,
+      "tool_ids": [
+        825,
+        824,
+        822
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": 165,
+      "xmlid": "ai.ir_actions_server_run_view_action",
+      "name": "AI Tool: Run view action",
+      "ai_tool_name": "ai_tool_run_view_action",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 166,
+      "xmlid": "ai.ir_actions_server_start_session",
+      "name": "AI Tool: Start Session",
+      "ai_tool_name": "ai_tool_start_session",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 167,
+      "xmlid": "ai.ir_actions_server_continue_session",
+      "name": "AI Tool: Continue Session",
+      "ai_tool_name": "ai_tool_continue_session",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 168,
+      "xmlid": "ai.ir_actions_server_load_skills",
+      "name": "AI Tool: Load Skills",
+      "ai_tool_name": "ai_tool_load_skills",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 169,
+      "xmlid": "ai.ir_actions_server_ask_user_question",
+      "name": "AI: Ask User Question",
+      "ai_tool_name": "ai_tool_ask_user_question",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 170,
+      "xmlid": "ai.ir_actions_server_get_menu_details",
+      "name": "AI Tool: Get Menu Details",
+      "ai_tool_name": "ai_tool_get_menu_details",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 171,
+      "xmlid": "ai.ir_actions_server_get_fields",
+      "name": "AI Tool: Get Fields",
+      "ai_tool_name": "ai_tool_get_fields",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": true,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 172,
+      "xmlid": "ai.ir_actions_server_open_menu_list",
+      "name": "AI Tool: Open Menu List",
+      "ai_tool_name": "ai_tool_open_menu_list",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 173,
+      "xmlid": "ai.ir_actions_server_open_menu_kanban",
+      "name": "AI Tool: Open Menu Kanban",
+      "ai_tool_name": "ai_tool_open_menu_kanban",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 174,
+      "xmlid": "ai.ir_actions_server_open_menu_pivot",
+      "name": "AI Tool: Open Menu Pivot",
+      "ai_tool_name": "ai_tool_open_menu_pivot",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 175,
+      "xmlid": "ai.ir_actions_server_open_menu_graph",
+      "name": "AI Tool: Open Menu Graph",
+      "ai_tool_name": "ai_tool_open_menu_graph",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 176,
+      "xmlid": "ai.ir_actions_server_compute_report_measures",
+      "name": "AI Tool: Compute Report Measures",
+      "ai_tool_name": "ai_tool_compute_report_measures",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 177,
+      "xmlid": "ai.ir_actions_server_adjust_search",
+      "name": "AI Tool: Adjust Search",
+      "ai_tool_name": "ai_tool_adjust_search",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 178,
+      "xmlid": "ai.ir_actions_server_get_models",
+      "name": "AI Tool: Get Models",
+      "ai_tool_name": "ai_tool_get_models",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": true,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 179,
+      "xmlid": "ai.ir_actions_server_get_menus",
+      "name": "AI Tool: Get Menus",
+      "ai_tool_name": "ai_tool_get_menus",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 180,
+      "xmlid": "ai.ir_actions_server_search",
+      "name": "AI Tool: Search",
+      "ai_tool_name": "ai_tool_search",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": true,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 181,
+      "xmlid": "ai.ir_actions_server_read_binary_content",
+      "name": "AI Tool: Read Binary Content",
+      "ai_tool_name": "ai_tool_read_binary_content",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 182,
+      "xmlid": "ai.ir_actions_server_preview_records",
+      "name": "AI Tool: Prepare Record Previews",
+      "ai_tool_name": "ai_tool_prepare_record_previews",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 183,
+      "xmlid": "ai.ir_actions_server_read_group",
+      "name": "AI Tool: Read group",
+      "ai_tool_name": "ai_tool_read_group",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": true,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 184,
+      "xmlid": "ai.ir_actions_server_compute_date",
+      "name": "AI Tool: Compute Date",
+      "ai_tool_name": "ai_tool_compute_date",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 185,
+      "xmlid": "ai.ir_actions_server_update_records",
+      "name": "AI Tool: Update Records",
+      "ai_tool_name": "ai_tool_update_records",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 186,
+      "xmlid": "ai.ir_actions_server_create_records",
+      "name": "AI Tool: Create Records",
+      "ai_tool_name": "ai_tool_create_records",
+      "use_in_ai": true,
+      "use_in_mcp": true,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 187,
+      "xmlid": "ai.ir_actions_server_ai_generate_image",
+      "name": "AI Tool: Generate an Image",
+      "ai_tool_name": "ai_tool_generate_an_image",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 188,
+      "xmlid": "ai.ir_actions_server_ai_web_search",
+      "name": "AI Tool: Web Search",
+      "ai_tool_name": "ai_tool_web_search",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 248,
+      "xmlid": "ai_artifact.ir_actions_server_hydrate_artifact",
+      "name": "AI Tool: Hydrate Stored Artifact",
+      "ai_tool_name": "ai_tool_hydrate_artifact",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 251,
+      "xmlid": "ai_mcp.ir_actions_server_mcp_retrieve_initial_context",
+      "name": "AI Tool: MCP Retrieve initial context",
+      "ai_tool_name": "ai_tool_mcp_retrieve_initial_context",
+      "use_in_ai": false,
+      "use_in_mcp": true,
+      "is_readonly": true,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 559,
+      "xmlid": "ai_agentic.ir_actions_server_ai_run_automation",
+      "name": "AI Tool: Run Automation",
+      "ai_tool_name": "ai_tool_run_trigger",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 560,
+      "xmlid": "ai_agentic.ir_actions_server_ai_create_update_automation",
+      "name": "AI Tool: Create or Update Automation",
+      "ai_tool_name": "ai_tool_create_update_automation",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 566,
+      "xmlid": "ai_crm.ir_actions_server_ai_create_lead",
+      "name": "AI Tool: Create Livechat Lead",
+      "ai_tool_name": "ai_tool_create_livechat_lead",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "crm.lead"
+    },
+    {
+      "id": 567,
+      "xmlid": "ai_crm.ir_actions_server_ai_get_lead_create_available_params",
+      "name": "AI Tool: Get Livechat Lead creation parameters",
+      "ai_tool_name": "ai_tool_get_livechat_lead_creation_parameters",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "crm.lead"
+    },
+    {
+      "id": 816,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_list",
+      "name": "AI Tool: List Accounting Reports",
+      "ai_tool_name": "accounting_report_list",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 817,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_describe",
+      "name": "AI Tool: Describe Accounting Report",
+      "ai_tool_name": "accounting_report_describe",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 818,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_select",
+      "name": "AI Tool: Select Accounting Report Identity",
+      "ai_tool_name": "accounting_report_select",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 819,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_get_values",
+      "name": "AI Tool: Get Accounting Report Values",
+      "ai_tool_name": "accounting_report_get_values",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 820,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_expand_line",
+      "name": "AI Tool: Expand Accounting Report Line",
+      "ai_tool_name": "accounting_report_expand_line",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 821,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_report_open",
+      "name": "AI Tool: Open Accounting Report",
+      "ai_tool_name": "accounting_report_open",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 822,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_audit_set_working_file",
+      "name": "AI Tool: Set Working Audit File",
+      "ai_tool_name": "accounting_audit_set_working_file",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 823,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_audit_create",
+      "name": "AI Tool: Create Audit Working File",
+      "ai_tool_name": "accounting_audit_create",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 824,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_audit_get_checks",
+      "name": "AI Tool: Read Audit Checks",
+      "ai_tool_name": "accounting_audit_get_checks",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 825,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_audit_get_check_action_detail",
+      "name": "AI Tool: Get Audit Check Action Detail",
+      "ai_tool_name": "accounting_audit_get_check_action_detail",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    },
+    {
+      "id": 826,
+      "xmlid": "ai_account_reports.ir_actions_server_accounting_audit_update_checks",
+      "name": "AI Tool: Save Audit Cycle Findings",
+      "ai_tool_name": "accounting_audit_update_checks",
+      "use_in_ai": true,
+      "use_in_mcp": false,
+      "is_readonly": false,
+      "state": "code",
+      "model_id": "ai.tool"
+    }
+  ],
+  "tool_schemas": {
+    "177": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "remove_facets": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "toggle_filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "selected_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "selected_periods"
+                ]
+              }
+            ]
+          }
+        },
+        "toggle_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "apply_searches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "search_field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "search_field",
+              "value"
+            ]
+          }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mode": {
+          "type": "string"
+        },
+        "order": {
+          "type": "string"
+        },
+        "stacked": {
+          "type": "boolean"
+        },
+        "cumulated": {
+          "type": "boolean"
+        },
+        "custom_domain": {
+          "type": "string"
+        },
+        "switch_view_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name"
+      ]
+    },
+    "184": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "field_name": {
+          "type": "string"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "navigate"
+                    ]
+                  },
+                  "period": {
+                    "type": "string",
+                    "enum": [
+                      "minute",
+                      "hour",
+                      "day",
+                      "week",
+                      "month",
+                      "quarter",
+                      "year"
+                    ]
+                  },
+                  "offset": {
+                    "type": "integer"
+                  },
+                  "boundary": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "end"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "period"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "find_previous",
+                      "find_next"
+                    ]
+                  },
+                  "weekday": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "type",
+                  "weekday"
+                ]
+              }
+            ]
+          }
+        },
+        "pin": {
+          "type": "object",
+          "properties": {
+            "day": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "weekday": {
+                      "type": "integer"
+                    },
+                    "occurrence": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "weekday"
+                  ]
+                }
+              ]
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "model_name",
+        "field_name"
+      ]
+    },
+    "176": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "number"
+        },
+        "model_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id",
+        "model_name"
+      ]
+    },
+    "171": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "include_description": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "model_name"
+      ]
+    },
+    "170": {
+      "type": "object",
+      "properties": {
+        "menu_ids": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "include_model_fields": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "menu_ids",
+        "include_model_fields"
+      ]
+    },
+    "179": null,
+    "178": null,
+    "175": {
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "selected_filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "selected_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "selected_periods"
+                ]
+              }
+            ]
+          }
+        },
+        "selected_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "measure": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "line",
+            "pie"
+          ]
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "DESC",
+            "ASC"
+          ]
+        },
+        "search": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "search_field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "search_field",
+              "value"
+            ]
+          }
+        },
+        "stacked": {
+          "type": "boolean"
+        },
+        "cumulated": {
+          "type": "boolean"
+        },
+        "custom_domain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu_id",
+        "model_name",
+        "selected_filters",
+        "selected_groupbys",
+        "measure",
+        "mode",
+        "order",
+        "search"
+      ]
+    },
+    "173": {
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "selected_filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "selected_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "selected_periods"
+                ]
+              }
+            ]
+          }
+        },
+        "selected_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "search": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "search_field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "search_field",
+              "value"
+            ]
+          }
+        },
+        "custom_domain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu_id",
+        "model_name",
+        "selected_filters",
+        "selected_groupbys",
+        "search"
+      ]
+    },
+    "172": {
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "selected_filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "selected_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "selected_periods"
+                ]
+              }
+            ]
+          }
+        },
+        "selected_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "search": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "search_field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "search_field",
+              "value"
+            ]
+          }
+        },
+        "custom_domain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu_id",
+        "model_name",
+        "selected_filters",
+        "selected_groupbys",
+        "search"
+      ]
+    },
+    "174": {
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "selected_filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "selected_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "selected_periods"
+                ]
+              }
+            ]
+          }
+        },
+        "row_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "col_groupbys": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "field_name": {
+                    "type": "string"
+                  },
+                  "intervals": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "quarter",
+                        "year"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "field_name",
+                  "intervals"
+                ]
+              }
+            ]
+          }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "order": {
+                "type": "string",
+                "enum": [
+                  "desc",
+                  "asc"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "search": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "search_field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "search_field",
+              "value"
+            ]
+          }
+        },
+        "custom_domain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu_id",
+        "model_name",
+        "selected_filters",
+        "row_groupbys",
+        "col_groupbys",
+        "measures",
+        "search"
+      ]
+    },
+    "165": {
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "ir.actions.client",
+            "ir.actions.report"
+          ]
+        }
+      },
+      "required": [
+        "menu_id",
+        "action_type"
+      ]
+    },
+    "182": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "records_to_preview": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "header": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name",
+        "records_to_preview"
+      ]
+    },
+    "181": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "record_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "field_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name",
+        "record_ids"
+      ]
+    },
+    "183": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "groupby": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aggregates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "having": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name",
+        "domain"
+      ]
+    },
+    "180": {
+      "type": "object",
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offset": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name",
+        "domain"
+      ]
+    },
+    "185": {
+      "type": "object",
+      "properties": {
+        "explanation": {
+          "type": "string"
+        },
+        "preview_menus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model_name": {
+                "type": "string"
+              },
+              "menu_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "model_name",
+              "menu_id"
+            ]
+          }
+        },
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "model_name": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "x2m_commands": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "model_name",
+              "domain",
+              "changes"
+            ]
+          }
+        }
+      },
+      "required": [
+        "explanation",
+        "preview_menus",
+        "updates"
+      ]
+    },
+    "186": {
+      "type": "object",
+      "properties": {
+        "explanation": {
+          "type": "string"
+        },
+        "model_name": {
+          "type": "string"
+        },
+        "preview_menu_id": {
+          "type": "integer"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field_values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "x2m_link_ids": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "field_values"
+            ]
+          }
+        }
+      },
+      "required": [
+        "explanation",
+        "model_name",
+        "values"
+      ]
+    },
+    "187": {
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "images_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image_title": {
+          "type": "string"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "aspect_ratio": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "image_title",
+        "feedback",
+        "aspect_ratio"
+      ],
+      "type": "object"
+    },
+    "188": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "retrieval_mode": {
+          "type": "string",
+          "enum": [
+            "fact",
+            "summary",
+            "deep"
+          ]
+        },
+        "context_hint": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "retrieval_mode"
+      ]
+    },
+    "560": {
+      "type": "object",
+      "properties": {
+        "automation_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "trigger": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "target_model": {
+              "type": "string"
+            },
+            "filter_pre_domain": {
+              "type": "string"
+            },
+            "filter_domain": {
+              "type": "string"
+            },
+            "observed_fields": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "date_offset_or_interval": {
+              "type": "object",
+              "properties": {
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "before",
+                    "after"
+                  ]
+                },
+                "amount": {
+                  "type": "integer"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "minutes",
+                    "hour",
+                    "day",
+                    "month"
+                  ]
+                },
+                "next_trigger_date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "amount",
+                "unit"
+              ]
+            }
+          },
+          "required": []
+        },
+        "ai_action_prompt": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "explanation"
+      ]
+    },
+    "559": {
+      "type": "object",
+      "properties": {
+        "base_automation_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_automation_id"
+      ]
+    },
+    "817": {
+      "type": "object",
+      "properties": {
+        "action_report_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "option_overrides": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "object",
+              "properties": {
+                "period_type": {
+                  "type": "string",
+                  "enum": [
+                    "today",
+                    "month",
+                    "quarter",
+                    "year",
+                    "custom"
+                  ]
+                },
+                "date_from": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "date_to": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              },
+              "required": [
+                "period_type",
+                "date_to"
+              ]
+            },
+            "comparison": {
+              "type": "object",
+              "properties": {
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "no_comparison",
+                    "previous_period",
+                    "same_last_year",
+                    "custom"
+                  ]
+                },
+                "number_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "date_from": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "date_to": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              },
+              "required": [
+                "filter"
+              ]
+            },
+            "journals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "selected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "selected"
+                ]
+              }
+            },
+            "analytic_accounts_groupby": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "partner_ids": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "partner_categories": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "account_type": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "trade_receivable",
+                      "non_trade_receivable",
+                      "trade_payable",
+                      "non_trade_payable"
+                    ]
+                  },
+                  "selected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "selected"
+                ]
+              }
+            },
+            "all_entries": {
+              "type": "boolean"
+            },
+            "unreconciled": {
+              "type": "boolean"
+            },
+            "hierarchy": {
+              "type": "boolean"
+            },
+            "tax_unit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "selected_horizontal_group_id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": []
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "action_report_id"
+      ]
+    },
+    "820": {
+      "type": "object",
+      "properties": {
+        "line_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{24}$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "line_ref"
+      ]
+    },
+    "819": {
+      "type": "object",
+      "properties": {
+        "report_config_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{24}$"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "line_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "report_config_ref",
+        "columns"
+      ]
+    },
+    "816": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": []
+    },
+    "821": {
+      "type": "object",
+      "properties": {
+        "report_config_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{24}$"
+        }
+      },
+      "required": [
+        "report_config_ref"
+      ]
+    },
+    "818": {
+      "type": "object",
+      "properties": {
+        "report_config_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{24}$"
+        },
+        "choice": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "variant",
+                "section"
+              ]
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ]
+        },
+        "option_overrides": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "object",
+              "properties": {
+                "period_type": {
+                  "type": "string",
+                  "enum": [
+                    "today",
+                    "month",
+                    "quarter",
+                    "year",
+                    "custom"
+                  ]
+                },
+                "date_from": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "date_to": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              },
+              "required": [
+                "period_type",
+                "date_to"
+              ]
+            },
+            "comparison": {
+              "type": "object",
+              "properties": {
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "no_comparison",
+                    "previous_period",
+                    "same_last_year",
+                    "custom"
+                  ]
+                },
+                "number_period": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "date_from": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "date_to": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              },
+              "required": [
+                "filter"
+              ]
+            },
+            "journals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "selected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "selected"
+                ]
+              }
+            },
+            "analytic_accounts_groupby": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "partner_ids": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "partner_categories": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "account_type": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "trade_receivable",
+                      "non_trade_receivable",
+                      "trade_payable",
+                      "non_trade_payable"
+                    ]
+                  },
+                  "selected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "selected"
+                ]
+              }
+            },
+            "all_entries": {
+              "type": "boolean"
+            },
+            "unreconciled": {
+              "type": "boolean"
+            },
+            "hierarchy": {
+              "type": "boolean"
+            },
+            "tax_unit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "selected_horizontal_group_id": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": []
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "report_config_ref",
+        "choice"
+      ]
+    },
+    "823": {
+      "type": "object",
+      "properties": {
+        "date_from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "date_to": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "date_from",
+        "date_to"
+      ]
+    },
+    "824": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cycle": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "audit_id"
+      ]
+    },
+    "826": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cycle": {
+          "type": "string"
+        },
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_code": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "reviewed",
+                  "anomaly"
+                ]
+              }
+            },
+            "required": [
+              "check_code",
+              "notes",
+              "result"
+            ]
+          }
+        }
+      },
+      "required": [
+        "audit_id",
+        "cycle",
+        "updates"
+      ]
+    },
+    "825": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "check_code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit_id",
+        "check_code"
+      ]
+    },
+    "822": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "audit_id"
+      ]
+    },
+    "566": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "contact_name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "team_id": {
+          "type": "number"
+        },
+        "tag_ids": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "priority": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "number"
+        },
+        "state_id": {
+          "type": "number"
+        },
+        "city": {
+          "type": "string"
+        },
+        "zip_code": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "job_position": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "contact_name",
+        "description",
+        "email",
+        "phone",
+        "team_id",
+        "tag_ids",
+        "priority"
+      ],
+      "type": "object"
+    },
+    "567": {
+      "properties": {
+        "country_code": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "168": {
+      "type": "object",
+      "properties": {
+        "skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "skill_ids"
+      ]
+    },
+    "167": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "attachment_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "session_id",
+        "message"
+      ]
+    },
+    "248": {
+      "type": "object",
+      "properties": {
+        "artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "artifact_ids"
+      ]
+    },
+    "251": null,
+    "166": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "attachment_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "agent_id",
+        "message"
+      ]
+    },
+    "169": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "multi_select": {
+          "type": "boolean"
+        },
+        "allow_free_text": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question",
+        "choices",
+        "multi_select",
+        "allow_free_text"
+      ]
+    }
+  },
+  "composers": [
+    {
+      "id": 1,
+      "xmlid": "ai.ai_mail_composer",
+      "interface_key": "mail_composer",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 2,
+      "xmlid": "ai.ai_html_record",
+      "interface_key": "html_field_record",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 3,
+      "xmlid": "ai.ai_html_text_selector",
+      "interface_key": "html_field_text_select",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 4,
+      "xmlid": "ai.ai_chatter_helper",
+      "interface_key": "chatter_ai_button",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 5,
+      "xmlid": "ai.ai_file_viewer_helper",
+      "interface_key": "file_viewer_ai_button",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 6,
+      "xmlid": "ai.ai_mail_template_prompt_evaluator",
+      "interface_key": "html_prompt_shortcut",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 7,
+      "xmlid": "ai.ai_systray_action",
+      "interface_key": "systray_ai_button",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 8,
+      "xmlid": "ai.ai_voice_transcription",
+      "interface_key": "voice_transcription_component",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 9,
+      "xmlid": "ai.ai_media_dialog",
+      "interface_key": "media_dialog",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": null
+    },
+    {
+      "id": 10,
+      "xmlid": "ai_product.ai_media_dialog_product_template",
+      "interface_key": "media_dialog",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": "product.template"
+    },
+    {
+      "id": 11,
+      "xmlid": "ai_product.ai_product_template_chatter_helper",
+      "interface_key": "chatter_ai_button",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": "product.template"
+    },
+    {
+      "id": 12,
+      "xmlid": "ai_product.ai_media_dialog_product_product",
+      "interface_key": "media_dialog",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": "product.product"
+    },
+    {
+      "id": 13,
+      "xmlid": "ai_product.ai_product_variant_chatter_helper",
+      "interface_key": "chatter_ai_button",
+      "is_system_default": true,
+      "ai_agent_id": 1,
+      "focused_model_id": "product.product"
+    }
+  ],
+  "automations": [],
+  "actions": [],
+  "sources": [],
+  "prompts": [
+    {
+      "id": 1,
+      "xmlid": "ai.ai_prompt_summarize_chatter",
+      "composer_id": 4
+    },
+    {
+      "id": 2,
+      "xmlid": "ai.ai_prompt_write_followup_chatter",
+      "composer_id": 4
+    },
+    {
+      "id": 3,
+      "xmlid": "ai.ai_prompt_write_followup_composer",
+      "composer_id": 1
+    },
+    {
+      "id": 4,
+      "xmlid": "ai.ai_prompt_rewrite_text",
+      "composer_id": 3
+    },
+    {
+      "id": 5,
+      "xmlid": "ai.ai_prompt_transcription_summarize_recruitment_call",
+      "composer_id": 8
+    },
+    {
+      "id": 6,
+      "xmlid": "ai.ai_prompt_transcription_summarize_prospect_call",
+      "composer_id": 8
+    },
+    {
+      "id": 7,
+      "xmlid": "ai.ai_prompt_transcription_write_email_recap",
+      "composer_id": 8
+    },
+    {
+      "id": 8,
+      "xmlid": "ai.ai_prompt_customer_new_jersey",
+      "composer_id": 7
+    },
+    {
+      "id": 9,
+      "xmlid": "ai.ai_prompt_summarize_file",
+      "composer_id": 5
+    },
+    {
+      "id": 10,
+      "xmlid": "ai.ai_prompt_explain_file",
+      "composer_id": 5
+    },
+    {
+      "id": 11,
+      "xmlid": "ai.ai_prompt_enhance_image",
+      "composer_id": 9
+    },
+    {
+      "id": 12,
+      "xmlid": "ai.ai_prompt_generate_an_image",
+      "composer_id": 9
+    },
+    {
+      "id": 14,
+      "xmlid": "ai_calendar.ai_prompt_agenda_today",
+      "composer_id": 7
+    },
+    {
+      "id": 15,
+      "xmlid": "ai_product.ai_prompt_generate_product_image_media_manager",
+      "composer_id": 10
+    },
+    {
+      "id": 16,
+      "xmlid": "ai_product.ai_prompt_enhance_product_image_media_manager",
+      "composer_id": 10
+    },
+    {
+      "id": 17,
+      "xmlid": "ai_product.ai_prompt_generate_product_image_chatter",
+      "composer_id": 11
+    },
+    {
+      "id": 18,
+      "xmlid": "ai_product.ai_prompt_enhance_product_image_chatter",
+      "composer_id": 11
+    },
+    {
+      "id": 19,
+      "xmlid": "ai_product.ai_prompt_write_product_description",
+      "composer_id": 11
+    },
+    {
+      "id": 20,
+      "xmlid": "ai_product.ai_prompt_generate_product_variant_image_media_manager",
+      "composer_id": 12
+    },
+    {
+      "id": 21,
+      "xmlid": "ai_product.ai_prompt_enhance_product_variant_image_media_manager",
+      "composer_id": 12
+    },
+    {
+      "id": 22,
+      "xmlid": "ai_product.ai_prompt_generate_product_variant_image_chatter",
+      "composer_id": 13
+    },
+    {
+      "id": 23,
+      "xmlid": "ai_product.ai_prompt_enhance_product_variant_image_chatter",
+      "composer_id": 13
+    },
+    {
+      "id": 24,
+      "xmlid": "ai_product.ai_prompt_write_product_variant_description",
+      "composer_id": 13
+    },
+    {
+      "id": 25,
+      "xmlid": "ai_account.ai_prompt_cash_flow_status",
+      "composer_id": 7
+    },
+    {
+      "id": 26,
+      "xmlid": "ai_stock.ai_prompt_stock_move",
+      "composer_id": 7
+    },
+    {
+      "id": 27,
+      "xmlid": "ai_purchase.ai_prompt_latest_po_azure",
+      "composer_id": 7
+    },
+    {
+      "id": 28,
+      "xmlid": "ai_sale.ai_prompt_sales_by_country",
+      "composer_id": 7
+    },
+    {
+      "id": 29,
+      "xmlid": "ai_sale.ai_prompt_top_sales_reps",
+      "composer_id": 7
+    },
+    {
+      "id": 30,
+      "xmlid": "ai_sale.ai_prompt_sales_by_category",
+      "composer_id": 7
+    },
+    {
+      "id": 31,
+      "xmlid": "ai_sale.ai_prompt_top_selling_products_chart",
+      "composer_id": 7
+    },
+    {
+      "id": 32,
+      "xmlid": "ai_sale.ai_prompt_blog_ideas_catalog",
+      "composer_id": 7
+    },
+    {
+      "id": 33,
+      "xmlid": "ai_sale_stock.ai_prompt_low_stock_pivot",
+      "composer_id": 7
+    },
+    {
+      "id": 34,
+      "xmlid": "ai_sale_margin.ai_prompt_profit_margin_by_category",
+      "composer_id": 7
+    }
+  ],
+  "model_access": {
+    "base.automation": [
+      {
+        "id": 565,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      }
+    ],
+    "ir.actions.server": [
+      {
+        "id": 95,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      }
+    ],
+    "ai.agent": [
+      {
+        "id": 298,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 297,
+        "group": "base.group_user",
+        "operation": "r",
+        "has_domain": false
+      }
+    ],
+    "ai.agent.source": [
+      {
+        "id": 307,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 306,
+        "group": "base.group_user",
+        "operation": "r",
+        "has_domain": false
+      }
+    ],
+    "ai.session": [
+      {
+        "id": 311,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      }
+    ],
+    "ai.skill": [
+      {
+        "id": 301,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 300,
+        "group": "base.group_user",
+        "operation": "r",
+        "has_domain": false
+      }
+    ],
+    "res.currency": [
+      {
+        "id": 449,
+        "group": "account.group_account_manager",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 45,
+        "group": "base.group_system",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 44,
+        "group": "base.group_everyone",
+        "operation": "r",
+        "has_domain": false
+      }
+    ],
+    "res.partner.category": [
+      {
+        "id": 575,
+        "group": "sales_team.group_sale_salesman",
+        "operation": "cru",
+        "has_domain": false
+      },
+      {
+        "id": 64,
+        "group": "base.group_partner_manager",
+        "operation": "crud",
+        "has_domain": false
+      },
+      {
+        "id": 63,
+        "group": "base.group_user",
+        "operation": "r",
+        "has_domain": false
+      }
+    ]
+  }
+}

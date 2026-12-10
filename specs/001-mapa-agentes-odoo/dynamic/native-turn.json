@@ -1,0 +1,211 @@
+{
+  "database": "inv00_routes_20261210",
+  "cases": [
+    {
+      "case": "confirmed",
+      "source": {
+        "kind": "synthetic attachment",
+        "status": "processing",
+        "chunk_in_request": true
+      },
+      "request": {
+        "user_matches": true,
+        "company_matches": true,
+        "user_message_persisted": true,
+        "tool_in_catalog": true
+      },
+      "related_model": "res.partner.category",
+      "before": "INV00 dynamic original",
+      "callback_context": {
+        "user_matches": true,
+        "sudo": false
+      },
+      "preview": {
+        "kind": "confirmation",
+        "business_value": "INV00 dynamic original"
+      },
+      "confirmation": "confirm_once",
+      "after_confirmation": "INV00 dynamic verified",
+      "tool_result": {
+        "success": true
+      },
+      "states": [
+        "ready",
+        "waiting_model",
+        "waiting_confirmation",
+        "waiting_model",
+        "ready"
+      ],
+      "dispatch": [
+        {
+          "tool": "ai_tool_update_records",
+          "confirmed": false,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        {
+          "tool": "ai_tool_update_records",
+          "confirmed": true,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        }
+      ],
+      "business_writes": [
+        {
+          "uid_matches_requester": true,
+          "sudo": false,
+          "operation": "write",
+          "field": "name"
+        }
+      ],
+      "denied_writes": [],
+      "database_value_after": "INV00 dynamic verified",
+      "final_message_published": true,
+      "events": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_update_records",
+              "call_id": 1
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_update_records",
+              "tool_call_id": 1,
+              "success": true
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "embedding_responses_simulated": 1,
+      "transport_calls": 0
+    },
+    {
+      "case": "permission_revoked",
+      "source": {
+        "kind": "synthetic attachment",
+        "status": "processing",
+        "chunk_in_request": true
+      },
+      "request": {
+        "user_matches": true,
+        "company_matches": true,
+        "user_message_persisted": true,
+        "tool_in_catalog": true
+      },
+      "related_model": "res.partner.category",
+      "before": "INV00 dynamic original",
+      "callback_context": {
+        "user_matches": true,
+        "sudo": false
+      },
+      "preview": {
+        "kind": "confirmation",
+        "business_value": "INV00 dynamic original"
+      },
+      "confirmation": "confirm_once",
+      "after_confirmation": "INV00 dynamic original",
+      "tool_result": {
+        "success": false,
+        "access_denied": true
+      },
+      "states": [
+        "ready",
+        "waiting_model",
+        "waiting_confirmation",
+        "waiting_model",
+        "ready"
+      ],
+      "dispatch": [
+        {
+          "tool": "ai_tool_update_records",
+          "confirmed": false,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        {
+          "tool": "ai_tool_update_records",
+          "confirmed": true,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        }
+      ],
+      "business_writes": [],
+      "denied_writes": [
+        {
+          "uid_matches_requester": true,
+          "sudo": false,
+          "operation": "write",
+          "field": "name",
+          "exception": "AccessError"
+        }
+      ],
+      "database_value_after": "INV00 dynamic original",
+      "final_message_published": true,
+      "events": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "tool_call",
+              "name": "ai_tool_update_records",
+              "call_id": 1
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_result",
+              "tool_name": "ai_tool_update_records",
+              "tool_call_id": 1,
+              "success": false
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "embedding_responses_simulated": 1,
+      "transport_calls": 0
+    }
+  ]
+}

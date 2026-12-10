@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-10",
+  "E32": {
+    "environment": "Odoo Enterprise 20.0+e-20261202, isolated Docker database inv00_channel_lab_20261210",
+    "scenarios": [
+      {
+        "channel": "Helpdesk",
+        "permitted": "Internal Helpdesk agent subscribed to a private team received the synthetic similar ticket in the composer context",
+        "denied": [
+          "Internal user without Helpdesk access: ValueError",
+          "Portal user: ValueError"
+        ],
+        "method": "Native composer and native database similarity query, seeded with synthetic vectors"
+      },
+      {
+        "channel": "Social",
+        "permitted": "Internal Social author supplied the unsaved draft, which was present in the native composer context",
+        "control": "Without draft input, the marker was absent. No social.post created and no external delivery attempted."
+      },
+      {
+        "channel": "Subagent",
+        "permitted": "Native delegation restored requester, company and su=False",
+        "denied": [
+          "Removing company before child model completion produced AccessError. Child remained waiting_model."
+        ]
+      },
+      {
+        "channel": "Live Chat guest delegation",
+        "permitted": "Original attachment was accepted and the child retained the public user, guest and su=False",
+        "denied": [
+          "A separate synthetic attachment was rejected with AccessError."
+        ]
+      }
+    ],
+    "provider_calls": 0,
+    "cleanup": "Synthetic cases rolled back; disposable database and filestore removed with odoo db drop. inv00_lab was the only remaining application database."
+  },
+  "E33": {
+    "environment": "Official public Odoo Online demo from demo.odoo.com. Separate demo sessions reported 20.0+e.",
+    "authenticated_web_session": true,
+    "ai_agent_count_observed": 5,
+    "installed_sample": [
+      "ai",
+      "ai_fields",
+      "ai_helpdesk",
+      "ai_mcp",
+      "base_automation",
+      "helpdesk"
+    ],
+    "uninstalled_sample": [
+      "ai_agentic",
+      "ai_livechat",
+      "ai_social",
+      "ai_website_helpdesk",
+      "im_livechat",
+      "social"
+    ],
+    "mcp_without_bearer_status": 401,
+    "oauth_discovery": {
+      "protected_resource": 200,
+      "authorization_server": 200,
+      "scope": "mcp",
+      "pkce": "S256",
+      "cimd": true,
+      "dcr_advertised": false
+    },
+    "private_tenant_verified": false,
+    "limits": [
+      "The shared demo shows hosted availability for its own configuration. No private Odoo Online test tenant or authorized credentials for one were provided.",
+      "Authenticated MCP, guest channels, crons and end-to-end effects on a private Online tenant remain unverified."
+    ]
+  }
+}

@@ -1,0 +1,1852 @@
+{
+  "odoo_version": "20.0+e-20261202",
+  "order": "logical",
+  "cases": [
+    {
+      "id": "chat/confirmed",
+      "family": "chat",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "chat/confirmed:01",
+        "chat/confirmed:02",
+        "chat/confirmed:03",
+        "chat/confirmed:04",
+        "chat/confirmed:05",
+        "chat/confirmed:06",
+        "chat/confirmed:07",
+        "chat/confirmed:08",
+        "chat/confirmed:09"
+      ],
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/permission_revoked",
+      "family": "chat",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "chat/permission_revoked:01",
+        "chat/permission_revoked:02",
+        "chat/permission_revoked:03",
+        "chat/permission_revoked:04",
+        "chat/permission_revoked:05",
+        "chat/permission_revoked:06",
+        "chat/permission_revoked:07",
+        "chat/permission_revoked:08",
+        "chat/permission_revoked:09"
+      ],
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "automation/record_change_confirmed",
+      "family": "automation",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "automation/record_change_confirmed:01",
+        "automation/record_change_confirmed:02",
+        "automation/record_change_confirmed:03",
+        "automation/record_change_confirmed:04",
+        "automation/record_change_confirmed:05",
+        "automation/record_change_confirmed:06",
+        "automation/record_change_confirmed:07",
+        "automation/record_change_confirmed:08",
+        "automation/record_change_confirmed:09",
+        "automation/record_change_confirmed:10",
+        "automation/record_change_confirmed:11",
+        "automation/record_change_confirmed:12"
+      ],
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/company_revoked",
+      "family": "automation",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "automation/company_revoked:01",
+        "automation/company_revoked:02",
+        "automation/company_revoked:03",
+        "automation/company_revoked:04",
+        "automation/company_revoked:05",
+        "automation/company_revoked:06"
+      ],
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/schedule_confirmed",
+      "family": "automation",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "automation/schedule_confirmed:01",
+        "automation/schedule_confirmed:02",
+        "automation/schedule_confirmed:03",
+        "automation/schedule_confirmed:04",
+        "automation/schedule_confirmed:05",
+        "automation/schedule_confirmed:06",
+        "automation/schedule_confirmed:07",
+        "automation/schedule_confirmed:08",
+        "automation/schedule_confirmed:09",
+        "automation/schedule_confirmed:10",
+        "automation/schedule_confirmed:11",
+        "automation/schedule_confirmed:12",
+        "automation/schedule_confirmed:13"
+      ],
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "direct/synchronous_server_action",
+      "family": "direct",
+      "database": "inv00_worker_20261210",
+      "path": [
+        "direct/synchronous_server_action:01",
+        "direct/synchronous_server_action:02",
+        "direct/synchronous_server_action:03",
+        "direct/synchronous_server_action:04"
+      ],
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "id": "direct/ai_field",
+      "family": "direct",
+      "database": "inv00_worker_20261210",
+      "path": [
+        "direct/ai_field:01",
+        "direct/ai_field:02",
+        "direct/ai_field:03",
+        "direct/ai_field:04"
+      ],
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "id": "automation/worker_cron_confirmed",
+      "family": "automation",
+      "database": "inv00_worker_20261210",
+      "path": [
+        "automation/worker_cron_confirmed:01",
+        "automation/worker_cron_confirmed:02",
+        "automation/worker_cron_confirmed:03",
+        "automation/worker_cron_confirmed:04",
+        "automation/worker_cron_confirmed:05",
+        "automation/worker_cron_confirmed:06",
+        "automation/worker_cron_confirmed:07",
+        "automation/worker_cron_confirmed:08",
+        "automation/worker_cron_confirmed:09"
+      ],
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "iap/native_confirmed_write",
+      "family": "chat",
+      "database": "inv00_lab",
+      "path": [
+        "iap/native_confirmed_write:01",
+        "iap/native_confirmed_write:02",
+        "iap/native_confirmed_write:03",
+        "iap/native_confirmed_write:04",
+        "iap/native_confirmed_write:05",
+        "iap/native_confirmed_write:06"
+      ],
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "mcp/oauth_read",
+      "family": "mcp",
+      "database": "inv00_lab",
+      "path": [
+        "mcp/oauth_read:01",
+        "mcp/oauth_read:02",
+        "mcp/oauth_read:03",
+        "mcp/oauth_read:04",
+        "mcp/oauth_read:05",
+        "mcp/oauth_read:06",
+        "mcp/oauth_read:07"
+      ],
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "subagent/delegated_confirmation",
+      "family": "subagent",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "subagent/delegated_confirmation:01",
+        "subagent/delegated_confirmation:02",
+        "subagent/delegated_confirmation:03",
+        "subagent/delegated_confirmation:04"
+      ],
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "livechat/guest_callback",
+      "family": "livechat",
+      "database": "inv00_routes_20261210",
+      "path": [
+        "livechat/guest_callback:01",
+        "livechat/guest_callback:02",
+        "livechat/guest_callback:03",
+        "livechat/guest_callback:04"
+      ],
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "chat/confirmed:01",
+      "case": "chat/confirmed",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "discuss.channel.message_post",
+      "observed": {
+        "request": {
+          "user_matches": true,
+          "company_matches": true,
+          "user_message_persisted": true,
+          "tool_in_catalog": true
+        },
+        "state": "ready"
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:02",
+      "case": "chat/confirmed",
+      "order": 2,
+      "type": "model_request",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model",
+        "source": {
+          "kind": "synthetic attachment",
+          "status": "processing",
+          "chunk_in_request": true
+        },
+        "model_response": "simulated"
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:03",
+      "case": "chat/confirmed",
+      "order": 3,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "identity": {
+          "user_matches": true,
+          "sudo": false
+        }
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:04",
+      "case": "chat/confirmed",
+      "order": 4,
+      "type": "tool_preview",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "call_id": 1,
+        "state": "waiting_confirmation",
+        "dispatch": {
+          "tool": "ai_tool_update_records",
+          "confirmed": false,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        "preview": {
+          "kind": "confirmation",
+          "business_value": "INV00 dynamic original"
+        }
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:05",
+      "case": "chat/confirmed",
+      "order": 5,
+      "type": "human_confirmation",
+      "odoo_point": "ai.session._resume_pending_interaction",
+      "observed": {
+        "response": "confirm_once",
+        "permission_revoked_between_preview_and_confirmation": false
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:06",
+      "case": "chat/confirmed",
+      "order": 6,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "call_id": 1,
+        "dispatch": {
+          "tool": "ai_tool_update_records",
+          "confirmed": true,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        "result": {
+          "success": true
+        },
+        "writes": [
+          {
+            "uid_matches_requester": true,
+            "sudo": false,
+            "operation": "write",
+            "field": "name"
+          }
+        ],
+        "denied": []
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:07",
+      "case": "chat/confirmed",
+      "order": 7,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:08",
+      "case": "chat/confirmed",
+      "order": 8,
+      "type": "session_finish",
+      "odoo_point": "ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "message_published": true
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/confirmed:09",
+      "case": "chat/confirmed",
+      "order": 9,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00 dynamic original",
+        "after": "INV00 dynamic verified"
+      },
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "id": "chat/permission_revoked:01",
+      "case": "chat/permission_revoked",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "discuss.channel.message_post",
+      "observed": {
+        "request": {
+          "user_matches": true,
+          "company_matches": true,
+          "user_message_persisted": true,
+          "tool_in_catalog": true
+        },
+        "state": "ready"
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:02",
+      "case": "chat/permission_revoked",
+      "order": 2,
+      "type": "model_request",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model",
+        "source": {
+          "kind": "synthetic attachment",
+          "status": "processing",
+          "chunk_in_request": true
+        },
+        "model_response": "simulated"
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:03",
+      "case": "chat/permission_revoked",
+      "order": 3,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "identity": {
+          "user_matches": true,
+          "sudo": false
+        }
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:04",
+      "case": "chat/permission_revoked",
+      "order": 4,
+      "type": "tool_preview",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "call_id": 1,
+        "state": "waiting_confirmation",
+        "dispatch": {
+          "tool": "ai_tool_update_records",
+          "confirmed": false,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        "preview": {
+          "kind": "confirmation",
+          "business_value": "INV00 dynamic original"
+        }
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:05",
+      "case": "chat/permission_revoked",
+      "order": 5,
+      "type": "human_confirmation",
+      "odoo_point": "ai.session._resume_pending_interaction",
+      "observed": {
+        "response": "confirm_once",
+        "permission_revoked_between_preview_and_confirmation": true
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:06",
+      "case": "chat/permission_revoked",
+      "order": 6,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "call_id": 1,
+        "dispatch": {
+          "tool": "ai_tool_update_records",
+          "confirmed": true,
+          "uid_matches_requester": true,
+          "technical_action_sudo": true
+        },
+        "result": {
+          "success": false,
+          "access_denied": true
+        },
+        "writes": [],
+        "denied": [
+          {
+            "uid_matches_requester": true,
+            "sudo": false,
+            "operation": "write",
+            "field": "name",
+            "exception": "AccessError"
+          }
+        ]
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:07",
+      "case": "chat/permission_revoked",
+      "order": 7,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:08",
+      "case": "chat/permission_revoked",
+      "order": 8,
+      "type": "session_finish",
+      "odoo_point": "ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "message_published": true
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "chat/permission_revoked:09",
+      "case": "chat/permission_revoked",
+      "order": 9,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00 dynamic original",
+        "after": "INV00 dynamic original"
+      },
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "id": "automation/record_change_confirmed:01",
+      "case": "automation/record_change_confirmed",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "res.partner.write",
+      "observed": {
+        "trigger_model": "res.partner",
+        "observed": true
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:02",
+      "case": "automation/record_change_confirmed",
+      "order": 2,
+      "type": "rule_dispatch",
+      "odoo_point": "base.automation._process",
+      "observed": {
+        "action_state": "ai"
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:03",
+      "case": "automation/record_change_confirmed",
+      "order": 3,
+      "type": "model_request",
+      "odoo_point": "ir.actions.server._ai_action_run_agent",
+      "observed": {
+        "state": "waiting_model",
+        "auto_confirm": true,
+        "automation_session": true,
+        "requester_matches": true,
+        "company_matches": true
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:04",
+      "case": "automation/record_change_confirmed",
+      "order": 4,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "uid_matches": true,
+        "sudo": false,
+        "model_response": "simulated"
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:05",
+      "case": "automation/record_change_confirmed",
+      "order": 5,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "success": true,
+        "tool": "ai_tool_load_skills",
+        "call_id": 1,
+        "auto_confirm": true,
+        "confirmed": true,
+        "uid_matches": true
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:06",
+      "case": "automation/record_change_confirmed",
+      "order": 6,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:07",
+      "case": "automation/record_change_confirmed",
+      "order": 7,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "model_response": "simulated",
+        "previous_tool_call_id": 1
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:08",
+      "case": "automation/record_change_confirmed",
+      "order": 8,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "success": true,
+        "tool": "ai_tool_update_records",
+        "call_id": 2,
+        "auto_confirm": true,
+        "confirmed": true,
+        "uid_matches": true
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:09",
+      "case": "automation/record_change_confirmed",
+      "order": 9,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:10",
+      "case": "automation/record_change_confirmed",
+      "order": 10,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "model_response": "simulated",
+        "previous_tool_call_id": 2
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:11",
+      "case": "automation/record_change_confirmed",
+      "order": 11,
+      "type": "session_finish",
+      "odoo_point": "ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "writes": [
+          {
+            "model": "res.partner.category",
+            "field": "name",
+            "uid_matches": true,
+            "sudo": false
+          }
+        ]
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/record_change_confirmed:12",
+      "case": "automation/record_change_confirmed",
+      "order": 12,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00.04 original",
+        "after": "INV00.04 verified"
+      },
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "id": "automation/company_revoked:01",
+      "case": "automation/company_revoked",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "res.partner.write",
+      "observed": {
+        "trigger_model": "res.partner",
+        "observed": true
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/company_revoked:02",
+      "case": "automation/company_revoked",
+      "order": 2,
+      "type": "rule_dispatch",
+      "odoo_point": "base.automation._process",
+      "observed": {
+        "action_state": "ai"
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/company_revoked:03",
+      "case": "automation/company_revoked",
+      "order": 3,
+      "type": "model_request",
+      "odoo_point": "ir.actions.server._ai_action_run_agent",
+      "observed": {
+        "state": "waiting_model",
+        "auto_confirm": true,
+        "automation_session": true,
+        "requester_matches": true,
+        "company_matches": true
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/company_revoked:04",
+      "case": "automation/company_revoked",
+      "order": 4,
+      "type": "company_revocation",
+      "odoo_point": "res.users.write",
+      "observed": {
+        "phase": "after dispatch and before callback"
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/company_revoked:05",
+      "case": "automation/company_revoked",
+      "order": 5,
+      "type": "callback_denied",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "error": "AccessError",
+        "state_after": "waiting_model",
+        "no_tool_dispatch": true
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/company_revoked:06",
+      "case": "automation/company_revoked",
+      "order": 6,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00.04 original",
+        "after": "INV00.04 original"
+      },
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "id": "automation/schedule_confirmed:01",
+      "case": "automation/schedule_confirmed",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "base.automation._cron_process_time_based_actions",
+      "observed": {
+        "trigger_model": "ai.automation.trigger",
+        "observed": true
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:02",
+      "case": "automation/schedule_confirmed",
+      "order": 2,
+      "type": "rule_dispatch",
+      "odoo_point": "base.automation._process",
+      "observed": {
+        "action_state": "ai"
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:03",
+      "case": "automation/schedule_confirmed",
+      "order": 3,
+      "type": "model_request",
+      "odoo_point": "ir.actions.server._ai_action_run_agent",
+      "observed": {
+        "state": "waiting_model",
+        "auto_confirm": true,
+        "automation_session": true,
+        "requester_matches": true,
+        "company_matches": true
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:04",
+      "case": "automation/schedule_confirmed",
+      "order": 4,
+      "type": "schedule_update",
+      "odoo_point": "ai.automation.trigger._advance_next_trigger_date",
+      "observed": {
+        "due": true,
+        "next_slot_advanced": true,
+        "last_run_recorded": true,
+        "job_commit_suppressed": true
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:05",
+      "case": "automation/schedule_confirmed",
+      "order": 5,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "uid_matches": true,
+        "sudo": false,
+        "model_response": "simulated"
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:06",
+      "case": "automation/schedule_confirmed",
+      "order": 6,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "success": true,
+        "tool": "ai_tool_load_skills",
+        "call_id": 1,
+        "auto_confirm": true,
+        "confirmed": true,
+        "uid_matches": true
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:07",
+      "case": "automation/schedule_confirmed",
+      "order": 7,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:08",
+      "case": "automation/schedule_confirmed",
+      "order": 8,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "model_response": "simulated",
+        "previous_tool_call_id": 1
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:09",
+      "case": "automation/schedule_confirmed",
+      "order": 9,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "success": true,
+        "tool": "ai_tool_update_records",
+        "call_id": 2,
+        "auto_confirm": true,
+        "confirmed": true,
+        "uid_matches": true
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:10",
+      "case": "automation/schedule_confirmed",
+      "order": 10,
+      "type": "followup",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "state": "waiting_model"
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:11",
+      "case": "automation/schedule_confirmed",
+      "order": 11,
+      "type": "callback",
+      "odoo_point": "ai.session._process_completion_result",
+      "observed": {
+        "model_response": "simulated",
+        "previous_tool_call_id": 2
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:12",
+      "case": "automation/schedule_confirmed",
+      "order": 12,
+      "type": "session_finish",
+      "odoo_point": "ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "writes": [
+          {
+            "model": "res.partner.category",
+            "field": "name",
+            "uid_matches": true,
+            "sudo": false
+          }
+        ]
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "automation/schedule_confirmed:13",
+      "case": "automation/schedule_confirmed",
+      "order": 13,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00.04 original",
+        "after": "INV00.04 verified"
+      },
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "id": "direct/synchronous_server_action:01",
+      "case": "direct/synchronous_server_action",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "ir.actions.server.run",
+      "observed": {
+        "state": "ai"
+      },
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "id": "direct/synchronous_server_action:02",
+      "case": "direct/synchronous_server_action",
+      "order": 2,
+      "type": "direct_model_request",
+      "odoo_point": "ai.session._get_direct_response",
+      "observed": {
+        "persistent_session_created": false,
+        "model_response": "simulated"
+      },
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "id": "direct/synchronous_server_action:03",
+      "case": "direct/synchronous_server_action",
+      "order": 3,
+      "type": "tool_execution",
+      "odoo_point": "ir.actions.server._ai_tool_run",
+      "observed": {
+        "call_id": 1,
+        "dispatch": {
+          "name": "inv00_sync_rename",
+          "session_id": null,
+          "agent_id": null,
+          "technical_action_sudo": true,
+          "actor_matches": true
+        },
+        "result": {
+          "tool": "inv00_sync_rename",
+          "error": false,
+          "result": "Laboratory category renamed"
+        }
+      },
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "id": "direct/synchronous_server_action:04",
+      "case": "direct/synchronous_server_action",
+      "order": 4,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00 synchronous initial",
+        "after": "INV00 synchronous verified",
+        "write_uid_matches": true
+      },
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "id": "direct/ai_field:01",
+      "case": "direct/ai_field",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "_fill_ai_field",
+      "observed": {
+        "field": "x_inv00_dynamic_ai_field"
+      },
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "id": "direct/ai_field:02",
+      "case": "direct/ai_field",
+      "order": 2,
+      "type": "direct_model_request",
+      "odoo_point": "get_ai_value → ai.session._get_direct_response",
+      "observed": {
+        "model_response": "simulated",
+        "persistent_session_created": false
+      },
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "id": "direct/ai_field:03",
+      "case": "direct/ai_field",
+      "order": 3,
+      "type": "business_write",
+      "odoo_point": "res.partner.write",
+      "observed": {
+        "field": "x_inv00_dynamic_ai_field",
+        "tool_dispatches": 0
+      },
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "id": "direct/ai_field:04",
+      "case": "direct/ai_field",
+      "order": 4,
+      "type": "database_verification",
+      "odoo_point": "PostgreSQL",
+      "observed": {
+        "model": "res.partner",
+        "before": false,
+        "after": "INV00 AI field verified",
+        "write_uid_matches": true
+      },
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:01",
+      "case": "automation/worker_cron_confirmed",
+      "order": 1,
+      "type": "cron_worker",
+      "odoo_point": "odoo.service.server.WorkerCron",
+      "observed": {
+        "pid": 4585,
+        "job_id": 22
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:02",
+      "case": "automation/worker_cron_confirmed",
+      "order": 2,
+      "type": "trigger",
+      "odoo_point": "base.automation._cron_process_time_based_actions",
+      "observed": {
+        "last_run_utc": "2026-12-10 09:45:19.821204",
+        "next_slot_utc": "2026-12-10 15:45:13"
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:03",
+      "case": "automation/worker_cron_confirmed",
+      "order": 3,
+      "type": "automation_session",
+      "odoo_point": "ir.actions.server._ai_action_run_agent",
+      "observed": {
+        "session_id": 1,
+        "cron_context_matches": true,
+        "auto_confirm": true
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:04",
+      "case": "automation/worker_cron_confirmed",
+      "order": 4,
+      "type": "native_transport",
+      "odoo_point": "IAP JSON-RPC transport over loopback",
+      "observed": {
+        "provider": "loopback_simulator"
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:05",
+      "case": "automation/worker_cron_confirmed",
+      "order": 5,
+      "type": "tool_result",
+      "odoo_point": "ai.session.event",
+      "observed": {
+        "tool_name": "ai_tool_load_skills",
+        "tool_call_id": 1,
+        "success": true
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:06",
+      "case": "automation/worker_cron_confirmed",
+      "order": 6,
+      "type": "tool_result",
+      "odoo_point": "ai.session.event",
+      "observed": {
+        "tool_name": "ai_tool_update_records",
+        "tool_call_id": 2,
+        "success": true
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:07",
+      "case": "automation/worker_cron_confirmed",
+      "order": 7,
+      "type": "session_finish",
+      "odoo_point": "ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "final_message_published": true,
+        "auto_confirm_after_finish": false
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:08",
+      "case": "automation/worker_cron_confirmed",
+      "order": 8,
+      "type": "database_verification",
+      "odoo_point": "committed record in separate Odoo Shell transaction",
+      "observed": {
+        "model": "res.partner.category",
+        "before": "INV00 worker original",
+        "after": "INV00 worker verified",
+        "actor_matches": true
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "automation/worker_cron_confirmed:09",
+      "case": "automation/worker_cron_confirmed",
+      "order": 9,
+      "type": "disarm",
+      "odoo_point": "ir.cron and base.automation",
+      "observed": {
+        "inactive": true
+      },
+      "evidence": "worker-cron.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:01",
+      "case": "iap/native_confirmed_write",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "ai.session._submit_agent_request",
+      "observed": {
+        "synthetic_prompt": true,
+        "state": "waiting_model"
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:02",
+      "case": "iap/native_confirmed_write",
+      "order": 2,
+      "type": "model_response",
+      "odoo_point": "native IAP get_completions_sync",
+      "observed": {
+        "tool": "ai_tool_update_records",
+        "call_id": "call_110281551912195470"
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:03",
+      "case": "iap/native_confirmed_write",
+      "order": 3,
+      "type": "preview",
+      "odoo_point": "ai.session._advance_tool_batch",
+      "observed": {
+        "state": "waiting_confirmation",
+        "committed_value": "INV00 IAP b7d2e86e before",
+        "call_id": "call_110281551912195470"
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:04",
+      "case": "iap/native_confirmed_write",
+      "order": 4,
+      "type": "confirmation",
+      "odoo_point": "ai.session._resume_pending_interaction",
+      "observed": {
+        "choice": "confirm_once",
+        "auto_confirm": false
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:05",
+      "case": "iap/native_confirmed_write",
+      "order": 5,
+      "type": "write_verification",
+      "odoo_point": "native tool result and independent PostgreSQL query",
+      "observed": {
+        "success": true,
+        "committed_value": "INV00 IAP b7d2e86e verified",
+        "requester_matches_write_uid": true,
+        "call_id": "call_110281551912195470"
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "iap/native_confirmed_write:06",
+      "case": "iap/native_confirmed_write",
+      "order": 6,
+      "type": "final_response",
+      "odoo_point": "second IAP completion and ai.session._finish_exchange",
+      "observed": {
+        "state": "ready",
+        "published": true
+      },
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "id": "mcp/oauth_read:01",
+      "case": "mcp/oauth_read",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "POST /mcp",
+      "observed": {
+        "without_credentials": 401
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:02",
+      "case": "mcp/oauth_read",
+      "order": 2,
+      "type": "discovery",
+      "odoo_point": "OAuth protected-resource and authorization-server metadata",
+      "observed": {
+        "resource": 200,
+        "authorization_server": 200
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:03",
+      "case": "mcp/oauth_read",
+      "order": 3,
+      "type": "authorization",
+      "odoo_point": "OAuth authorization and token",
+      "observed": {
+        "pkce": "S256",
+        "scope": "mcp",
+        "authorization_code_reuse_status": 400
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:04",
+      "case": "mcp/oauth_read",
+      "order": 4,
+      "type": "catalog",
+      "odoo_point": "ai.mcp.request.dispatcher._mcp_tools_list",
+      "observed": {
+        "status": 200,
+        "tools": 7
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:05",
+      "case": "mcp/oauth_read",
+      "order": 5,
+      "type": "tool_execution",
+      "odoo_point": "ai.mcp.request.dispatcher._mcp_tools_call",
+      "observed": {
+        "tool": "ai_tool_get_fields",
+        "principal": "token owner",
+        "status": 200,
+        "is_error": false
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:06",
+      "case": "mcp/oauth_read",
+      "order": 6,
+      "type": "read_verification",
+      "odoo_point": "MCP response",
+      "observed": {
+        "model": "res.currency",
+        "field_count": 17,
+        "business_write": false
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "mcp/oauth_read:07",
+      "case": "mcp/oauth_read",
+      "order": 7,
+      "type": "revocation",
+      "odoo_point": "OAuth revocation and MCP retry",
+      "observed": {
+        "revocation": 200,
+        "after_revocation": 401
+      },
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "id": "subagent/delegated_confirmation:01",
+      "case": "subagent/delegated_confirmation",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "TestAISession.test_tool_confirmation_request",
+      "observed": {
+        "model_response": "simulated"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "subagent/delegated_confirmation:02",
+      "case": "subagent/delegated_confirmation",
+      "order": 2,
+      "type": "delegation",
+      "odoo_point": "ai_tool_start_session",
+      "observed": {
+        "child_linked": true,
+        "parent_state": "waiting_child"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "subagent/delegated_confirmation:03",
+      "case": "subagent/delegated_confirmation",
+      "order": 3,
+      "type": "child_confirmation",
+      "odoo_point": "ai.session pending tool",
+      "observed": {
+        "child_state": "waiting_confirmation"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "subagent/delegated_confirmation:04",
+      "case": "subagent/delegated_confirmation",
+      "order": 4,
+      "type": "resume_parent",
+      "odoo_point": "child confirmation and result delivery",
+      "observed": {
+        "parent_state": "ready",
+        "child_state": "ready"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "livechat/guest_callback:01",
+      "case": "livechat/guest_callback",
+      "order": 1,
+      "type": "trigger",
+      "odoo_point": "TestAILivechatCors.test_cors_start_and_callback_as_guest",
+      "observed": {
+        "model_response": "simulated"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "livechat/guest_callback:02",
+      "case": "livechat/guest_callback",
+      "order": 2,
+      "type": "model_request",
+      "odoo_point": "POST /ai/cors/start_session_advance",
+      "observed": {
+        "status": 200,
+        "state": "waiting_model"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "livechat/guest_callback:03",
+      "case": "livechat/guest_callback",
+      "order": 3,
+      "type": "callback",
+      "odoo_point": "POST /ai/completion_result_ready",
+      "observed": {
+        "status": 200,
+        "restored_identity": "public user with original guest",
+        "tool_handler": "simulated by native test"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "id": "livechat/guest_callback:04",
+      "case": "livechat/guest_callback",
+      "order": 4,
+      "type": "channel_notification",
+      "odoo_point": "discuss.channel._bus_send",
+      "observed": {
+        "target": "expected original channel",
+        "state": "ready"
+      },
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chat/confirmed:01",
+      "to": "chat/confirmed:02",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:02",
+      "to": "chat/confirmed:03",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:03",
+      "to": "chat/confirmed:04",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:04",
+      "to": "chat/confirmed:05",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:05",
+      "to": "chat/confirmed:06",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:04",
+      "to": "chat/confirmed:06",
+      "type": "same_tool_call",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:06",
+      "to": "chat/confirmed:07",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:07",
+      "to": "chat/confirmed:08",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/confirmed:08",
+      "to": "chat/confirmed:09",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/confirmed"
+    },
+    {
+      "from": "chat/permission_revoked:01",
+      "to": "chat/permission_revoked:02",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:02",
+      "to": "chat/permission_revoked:03",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:03",
+      "to": "chat/permission_revoked:04",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:04",
+      "to": "chat/permission_revoked:05",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:05",
+      "to": "chat/permission_revoked:06",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:04",
+      "to": "chat/permission_revoked:06",
+      "type": "same_tool_call",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:06",
+      "to": "chat/permission_revoked:07",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:07",
+      "to": "chat/permission_revoked:08",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "chat/permission_revoked:08",
+      "to": "chat/permission_revoked:09",
+      "type": "followed_by",
+      "evidence": "native-turn.json#cases/permission_revoked"
+    },
+    {
+      "from": "automation/record_change_confirmed:01",
+      "to": "automation/record_change_confirmed:02",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:02",
+      "to": "automation/record_change_confirmed:03",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:03",
+      "to": "automation/record_change_confirmed:04",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:04",
+      "to": "automation/record_change_confirmed:05",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:05",
+      "to": "automation/record_change_confirmed:06",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:06",
+      "to": "automation/record_change_confirmed:07",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:07",
+      "to": "automation/record_change_confirmed:08",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:08",
+      "to": "automation/record_change_confirmed:09",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:09",
+      "to": "automation/record_change_confirmed:10",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:10",
+      "to": "automation/record_change_confirmed:11",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/record_change_confirmed:11",
+      "to": "automation/record_change_confirmed:12",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/record_change_confirmed"
+    },
+    {
+      "from": "automation/company_revoked:01",
+      "to": "automation/company_revoked:02",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "from": "automation/company_revoked:02",
+      "to": "automation/company_revoked:03",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "from": "automation/company_revoked:03",
+      "to": "automation/company_revoked:04",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "from": "automation/company_revoked:04",
+      "to": "automation/company_revoked:05",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "from": "automation/company_revoked:05",
+      "to": "automation/company_revoked:06",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/company_revoked"
+    },
+    {
+      "from": "automation/schedule_confirmed:01",
+      "to": "automation/schedule_confirmed:02",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:02",
+      "to": "automation/schedule_confirmed:03",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:03",
+      "to": "automation/schedule_confirmed:04",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:04",
+      "to": "automation/schedule_confirmed:05",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:05",
+      "to": "automation/schedule_confirmed:06",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:06",
+      "to": "automation/schedule_confirmed:07",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:07",
+      "to": "automation/schedule_confirmed:08",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:08",
+      "to": "automation/schedule_confirmed:09",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:09",
+      "to": "automation/schedule_confirmed:10",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:10",
+      "to": "automation/schedule_confirmed:11",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:11",
+      "to": "automation/schedule_confirmed:12",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "automation/schedule_confirmed:12",
+      "to": "automation/schedule_confirmed:13",
+      "type": "followed_by",
+      "evidence": "automation-turns.json#cases/schedule_confirmed"
+    },
+    {
+      "from": "direct/synchronous_server_action:01",
+      "to": "direct/synchronous_server_action:02",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "from": "direct/synchronous_server_action:02",
+      "to": "direct/synchronous_server_action:03",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "from": "direct/synchronous_server_action:03",
+      "to": "direct/synchronous_server_action:04",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/synchronous_server_action"
+    },
+    {
+      "from": "direct/ai_field:01",
+      "to": "direct/ai_field:02",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "from": "direct/ai_field:02",
+      "to": "direct/ai_field:03",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "from": "direct/ai_field:03",
+      "to": "direct/ai_field:04",
+      "type": "followed_by",
+      "evidence": "direct-paths.json#cases/ai_field"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:01",
+      "to": "automation/worker_cron_confirmed:02",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:02",
+      "to": "automation/worker_cron_confirmed:03",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:03",
+      "to": "automation/worker_cron_confirmed:04",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:04",
+      "to": "automation/worker_cron_confirmed:05",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:05",
+      "to": "automation/worker_cron_confirmed:06",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:06",
+      "to": "automation/worker_cron_confirmed:07",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:07",
+      "to": "automation/worker_cron_confirmed:08",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "automation/worker_cron_confirmed:08",
+      "to": "automation/worker_cron_confirmed:09",
+      "type": "followed_by",
+      "evidence": "worker-cron.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:01",
+      "to": "iap/native_confirmed_write:02",
+      "type": "followed_by",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:02",
+      "to": "iap/native_confirmed_write:03",
+      "type": "followed_by",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:02",
+      "to": "iap/native_confirmed_write:03",
+      "type": "same_tool_call",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:03",
+      "to": "iap/native_confirmed_write:04",
+      "type": "followed_by",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:04",
+      "to": "iap/native_confirmed_write:05",
+      "type": "followed_by",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:03",
+      "to": "iap/native_confirmed_write:05",
+      "type": "same_tool_call",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "iap/native_confirmed_write:05",
+      "to": "iap/native_confirmed_write:06",
+      "type": "followed_by",
+      "evidence": "iap-confirmed-turn.json"
+    },
+    {
+      "from": "mcp/oauth_read:01",
+      "to": "mcp/oauth_read:02",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "mcp/oauth_read:02",
+      "to": "mcp/oauth_read:03",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "mcp/oauth_read:03",
+      "to": "mcp/oauth_read:04",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "mcp/oauth_read:04",
+      "to": "mcp/oauth_read:05",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "mcp/oauth_read:05",
+      "to": "mcp/oauth_read:06",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "mcp/oauth_read:06",
+      "to": "mcp/oauth_read:07",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#7-verificar-oauth-mediante-descubrimiento"
+    },
+    {
+      "from": "subagent/delegated_confirmation:01",
+      "to": "subagent/delegated_confirmation:02",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "from": "subagent/delegated_confirmation:02",
+      "to": "subagent/delegated_confirmation:03",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "from": "subagent/delegated_confirmation:03",
+      "to": "subagent/delegated_confirmation:04",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "from": "livechat/guest_callback:01",
+      "to": "livechat/guest_callback:02",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "from": "livechat/guest_callback:02",
+      "to": "livechat/guest_callback:03",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    },
+    {
+      "from": "livechat/guest_callback:03",
+      "to": "livechat/guest_callback:04",
+      "type": "followed_by",
+      "evidence": "../quickstart.md#9-verificar-identidad-y-permisos-locales"
+    }
+  ],
+  "blocked": []
+}

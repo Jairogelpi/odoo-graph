@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-10",
+  "status": "native_real_inference_confirmed_write_verified",
+  "method": "Odoo ORM iap.account.get_credits('odoo_ai') without exposing account tokens",
+  "inv00_lab": {
+    "database": "inv00_lab",
+    "odoo_version": "20.0+e-20261202",
+    "endpoint": "official Odoo IAP",
+    "configured_accounts": 1,
+    "initial_observed_credits": 10.0,
+    "latest_observed_credits": 9.8626,
+    "latest_observation_local": "2026-12-10, E31 postcheck",
+    "aggregate_interval_delta": 0.1374,
+    "aggregate_delta_is_per_call_cost": false,
+    "real_read_only_inference_verified": true,
+    "native_embeddings_and_retrieval_verified": true,
+    "remote_read_tool_selection_verified": "ai_tool_get_fields",
+    "stateful_confirmation_and_write_verified": true,
+    "temporary_users_remaining": 0,
+    "temporary_sources_remaining": 0,
+    "baseline_ai_agents": 3,
+    "purchase_made": false
+  },
+  "experiments": [
+    {
+      "id": "E27",
+      "type": "native_real_iap_read_only_turn",
+      "balance_before": 10.0,
+      "immediate_after_reported_balance": 10.0,
+      "later_orm_balance": 9.9951,
+      "observed_interval_delta": 0.0049,
+      "effects": "Synthetic source retrieved; remote model selected ai_tool_get_fields for res.currency; Odoo executed a read and returned a cited response.",
+      "business_write": false,
+      "status": "verified"
+    },
+    {
+      "id": "E30-stateful-attempt",
+      "type": "native_iap_stateful_attempt",
+      "balance_before": 9.9951,
+      "balance_after_attempt": 9.8728,
+      "observed_interval_delta": 0.1223,
+      "terminal_session_state": "ready",
+      "waiting_confirmation_reached": false,
+      "business_write": false,
+      "temporary_rows_reverted": true,
+      "status": "attempted_without_confirmation_or_write"
+    },
+    {
+      "id": "E30-balance-check",
+      "type": "read_only_balance_and_cleanup_check",
+      "observed_credits": 9.869,
+      "iap_account_count": 1,
+      "ai_agent_count": 3,
+      "temporary_user_count": 0,
+      "temporary_source_count": 0,
+      "provider_inference_started": false,
+      "status": "verified"
+    },
+    {
+      "id": "E31",
+      "type": "native_iap_stateful_confirmed_write",
+      "balance_before": 9.869,
+      "balance_after": 9.8626,
+      "observed_interval_delta": 0.0064,
+      "terminal_session_state": "ready",
+      "waiting_confirmation_reached": true,
+      "business_write": "synthetic category verified in independent PostgreSQL connection",
+      "evidence": "iap-confirmed-turn.json",
+      "status": "verified"
+    }
+  ],
+  "odoosh_build_check": {
+    "date": "2026-12-10",
+    "access": "authenticated SSH and native Odoo ORM shell",
+    "odoo_version": "20.0",
+    "postgresql_version": "16.16",
+    "installed_ai_modules": [
+      "ai",
+      "ai_agentic",
+      "ai_artifact",
+      "ai_auto_install",
+      "ai_fields",
+      "ai_mcp",
+      "ai_portal",
+      "ai_server_actions",
+      "iap",
+      "iap_mail"
+    ],
+    "integration_coverage_note": "Optional channel integrations beyond the installed module list were not tested on this Odoo.sh build.",
+    "iap_service": "odoo_ai",
+    "available_credits": 0,
+    "public_postgresql_port": "not exposed; ORM query used through Odoo shell",
+    "real_inference_started": false,
+    "purchase_made": false,
+    "status": "verified_zero_credits",
+    "build": "reference development build"
+  },
+  "public_service_catalog": {
+    "checked_date": "2026-12-10",
+    "catalog_url": "https://iap.odoo.com/iap/all-in-app-services",
+    "service_url": "https://iap.odoo.com/iap/in-app-services/867",
+    "service": "Odoo AI",
+    "displayed_free_credits": 20,
+    "listed_price_per_credit_eur": 1.0,
+    "paid_packs": [
+      {
+        "credits": 10,
+        "price_eur": 10
+      },
+      {
+        "credits": 100,
+        "price_eur": 100
+      },
+      {
+        "credits": 500,
+        "price_eur": 500
+      },
+      {
+        "credits": 1000,
+        "price_eur": 1000
+      }
+    ],
+    "credit_scope": "A service account associated with one database",
+    "does_not_prove_a_specific_database_balance": true
+  },
+  "limits": [
+    "The aggregate balance delta cannot be attributed to individual inference or embedding requests.",
+    "E31 used the native session continuation from Odoo Shell with synchronous transport. The public webhook and browser confirmation endpoint were covered separately with a simulated provider.",
+    "Private Odoo Online tenants and additional Odoo.sh builds or permission/channel combinations were not exercised."
+  ],
+  "evidence": [
+    "../research.md#evidencia-y-decisiones",
+    "iap-native-turn.json",
+    "iap-confirmed-turn.json",
+    "../compatibility/README.md#u3--identidad-canales-y-alojamiento"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "inv00.security.matrix.v1",
+  "reference": {
+    "database": "inv00_lab",
+    "odoo_version": "20.0+e-20261202",
+    "environment": "Docker local",
+    "date": "2026-12-10"
+  },
+  "assessment": {
+    "status": "architecture_characterization_complete_for_local_reference",
+    "type": "architecture review with selected native runtime checks; not a penetration test",
+    "production_business_data_changed": false,
+    "synthetic_test_records_reverted": true,
+    "evidence_index": "../research.md#evidencia-y-decisiones",
+    "report": "README.md"
+  },
+  "principals": [
+    {
+      "id": "system_administrator",
+      "identity": "active internal res.users with base.group_system",
+      "capabilities": ["configure agent models, sources and skills", "manage technical AI records and OAuth clients"],
+      "evidence": ["ai/security/ir.access.csv", "ai_agentic/security/ir.access.csv"],
+      "confidence": "static source and native access tests"
+    },
+    {
+      "id": "internal_user",
+      "identity": "requesting internal res.users",
+      "capabilities": ["read agent configuration", "invoke tools permitted to the current user"],
+      "controls": ["ir.access", "record restrictions", "server action group", "company context", "channel membership"],
+      "evidence": ["E13", "E17", "E29"],
+      "confidence": "static source and selected runtime tests"
+    },
+    {
+      "id": "portal_user",
+      "identity": "portal res.users",
+      "capabilities": ["no access to tested direct-response route"],
+      "evidence": ["ai/tests/test_ai_access.py::test_direct_response_portal"],
+      "confidence": "native HTTP test"
+    },
+    {
+      "id": "automation_user",
+      "identity": "user captured by the automation execution environment",
+      "capabilities": ["execute configured action under saved user and allowed companies"],
+      "controls": ["request_context snapshot", "su=False on completion environment", "company revalidation"],
+      "evidence": ["E13", "E18", "E19"],
+      "confidence": "selected runtime traces"
+    },
+    {
+      "id": "livechat_guest",
+      "identity": "public user with original mail.guest and livechat channel context",
+      "capabilities": ["guest conversation and access to supplied original attachments"],
+      "controls": ["force_guest route", "channel binding", "original-input attachment check", "ORM access"],
+      "evidence": ["E13", "E23", "E29"],
+      "confidence": "native tests and synthetic search check"
+    },
+    {
+      "id": "oauth_mcp_owner",
+      "identity": "active internal user who consented and owns the generated API key",
+      "capabilities": ["call enabled MCP tools under token owner's action and model access"],
+      "controls": ["OAuth consent", "PKCE S256", "bearer scope mcp", "expiration", "revocation"],
+      "evidence": ["E10", "E11", "E28", "ai_mcp/utils/oauth_utils.py"],
+      "confidence": "local runtime and HTTP verification"
+    }
+  ],
+  "control_points": [
+    {
+      "id": "ACL-AGENT-CONFIG",
+      "boundary": "configuration models",
+      "control": "internal users have read; system users have CRUD for core agent/source/skill/embedding records; sessions/events are system-only at model ACL",
+      "evidence": ["ai/security/ir.access.csv", "ai/tests/test_ai_access.py"],
+      "status": "verified"
+    },
+    {
+      "id": "ACL-ORM-TOOLS",
+      "boundary": "record read and write tools",
+      "control": "model access, record restrictions and current environment apply; core create/update tools use sudo(False); empty broad update domains are rejected",
+      "evidence": ["ai/models/ai_tool.py", "ai/tests/test_tool_create_records.py", "ai/tests/test_tool_update_records.py", "ai_mcp/tests/test_mcp_access.py"],
+      "status": "verified in representative cases"
+    },
+    {
+      "id": "TOOL-SERVER-ACTION-GROUPS",
+      "boundary": "configured ir.actions.server exposure",
+      "control": "action execution access and action group membership filter MCP tool availability",
+      "evidence": ["ai_mcp/models/ai_mcp_request_dispatcher.py", "ai_mcp/tests/test_mcp_access.py"],
+      "status": "verified",
+      "warning": "Action group membership may authorize an action even without direct access to its model; inspect configured action code and groups."
+    },
+    {
+      "id": "CONFIRMATION",
+      "boundary": "interactive chat mutations",
+      "control": "create/update tools produce a preview and wait when tool_request_confirmed is false",
+      "evidence": ["ai/models/ai_tool.py", "E15"],
+      "status": "verified for native chat test",
+      "limitations": ["MCP dispatcher passes confirmation as granted", "automation may auto-confirm", "some dedicated channel tools write directly"]
+    },
+    {
+      "id": "SESSION-IDENTITY",
+      "boundary": "asynchronous completion and resumption",
+      "control": "requester, allowed companies, guest and channel context are captured; completion restores requester with su=False; removed company access blocks continuation",
+      "evidence": ["ai/models/ai_session.py", "ai/controllers/thread.py", "E13", "E18"],
+      "status": "verified in selected local cases"
+    },
+    {
+      "id": "MCP-OAUTH",
+      "boundary": "remote MCP client",
+      "control": "internal active user consent, exact redirect validation, PKCE S256, bearer scope mcp, expiry and revocation",
+      "evidence": ["ai_mcp/controllers/mcp_controller.py", "ai_mcp/controllers/oauth_server_controller.py", "ai_mcp/utils/oauth_utils.py", "E11", "E28"],
+      "status": "verified in local lab"
+    },
+    {
+      "id": "MCP-CIMD",
+      "boundary": "remote client metadata retrieval",
+      "control": "HTTPS client ID, exact configured allowlist, document client_id consistency; external HTTPS fetch executed with synthetic metadata",
+      "evidence": ["ai_mcp/utils/oauth_utils.py", "ai_mcp/tests/test_cimd.py", "E28"],
+      "status": "verified in isolated local lab"
+    },
+    {
+      "id": "GUEST-LIVECHAT",
+      "boundary": "public cross-origin livechat session",
+      "control": "force_guest context, channel/session binding, resume token compared with constant-time comparison, attachment IDs limited to original guest input",
+      "evidence": ["ai_livechat/controllers/cors/ai_controller.py", "ai/controllers/thread.py", "ai/models/ai_tool.py", "E13", "E29"],
+      "status": "verified in selected cases",
+      "limitations": ["CORS is wildcard by design; rate limiting and abuse controls were not measured"]
+    },
+    {
+      "id": "MULTI-COMPANY",
+      "boundary": "record access across company context",
+      "control": "company IDs are intersected with requester company membership and revalidated when the completion returns",
+      "evidence": ["ai/models/ai_session.py", "E13", "E18"],
+      "status": "verified in synthetic automation case"
+    },
+    {
+      "id": "DATA-EGRESS",
+      "boundary": "context sent outside the Odoo database",
+      "control": "current code builds user/company/record/source context; tool/model permissions govern available reads",
+      "evidence": ["context/README.md", "effects/README.md", "E27"],
+      "status": "architecture mapped",
+      "limitations": ["provider retention, regional processing, DLP, and per-field minimization are not verified here"]
+    }
+  ],
+  "risk_surfaces": [
+    {
+      "id": "RISK-MCP-WRITE-WITHOUT-CHAT-CONFIRMATION",
+      "priority": "high",
+      "condition": "write tool is enabled for MCP and the token owner can execute its action",
+      "impact": "business write without the chat confirmation prompt",
+      "control": "owner's model/action permission still applies; server action configuration controls exposure",
+      "evidence": ["ai_mcp/models/ai_mcp_request_dispatcher.py", "effects/README.md", "E24"],
+      "status": "confirmed design characteristic, not an observed production write"
+    },
+    {
+      "id": "RISK-CUSTOM-SERVER-ACTION",
+      "priority": "high",
+      "condition": "custom server action is enabled for AI/MCP and granted to a user's group",
+      "impact": "action code may perform effects beyond ordinary generic ORM tools",
+      "control": "action group and executable-access checks",
+      "evidence": ["ai_mcp/tests/test_mcp_access.py", "E29"],
+      "status": "confirmed capability; customer-specific actions not audited"
+    },
+    {
+      "id": "RISK-EXTERNAL-CONTEXT-EGRESS",
+      "priority": "high",
+      "condition": "readable business records, sources, files or web content are included in a model request",
+      "impact": "confidentiality exposure beyond PostgreSQL; local rollback cannot undo the transmission",
+      "control": "Odoo access checks and tool configuration; no general DLP guarantee demonstrated",
+      "evidence": ["context/README.md", "effects/README.md", "E27"],
+      "status": "boundary confirmed; provider policy not assessed"
+    },
+    {
+      "id": "RISK-AUTOMATION-AUTO-CONFIRM",
+      "priority": "medium-high",
+      "condition": "automation or session config enables unattended execution",
+      "impact": "actions can run without interactive approval at execution time",
+      "control": "saved requester identity, ORM access, company checks, automation configuration",
+      "evidence": ["ai_agentic/models/ai_session.py", "E18", "E19"],
+      "status": "confirmed capability"
+    },
+    {
+      "id": "RISK-LIVECHAT-PUBLIC-CORS",
+      "priority": "medium-high",
+      "condition": "livechat public cross-origin endpoints are reachable",
+      "impact": "abuse or data exposure if channel, guest, token or attachment validation regresses",
+      "control": "force_guest, channel binding, resume token, constrained attachment forwarding, ORM rules",
+      "evidence": ["ai_livechat/controllers/cors/ai_controller.py", "E13", "E29"],
+      "status": "surface confirmed; rate limiting not measured"
+    },
+    {
+      "id": "RISK-URL-SOURCE-ACCESS",
+      "priority": "medium",
+      "condition": "an agent source is a URL and the agent is available to a public channel",
+      "impact": "URL-source content may enter a guest model context",
+      "control": "source/agent/channel configuration and other route controls",
+      "evidence": ["ai/models/ai_agent_source.py", "ai/models/ai_session.py", "E29"],
+      "status": "potential exposure; no leak demonstrated"
+    },
+    {
+      "id": "RISK-DCR-CIMD",
+      "priority": "medium",
+      "condition": "DCR is enabled or an administrator allowlists a CIMD URL",
+      "impact": "public client registration or external metadata fetch",
+      "control": "DCR feature switch, admin-only URL setting, HTTPS requirement, exact URL allowlist",
+      "evidence": ["ai_mcp/controllers/oauth_server_controller.py", "ai_mcp/models/res_config_settings.py", "E28"],
+      "status": "controls verified; DCR disabled in current lab"
+    }
+  ],
+  "coverage_limits": [
+    "E33 verified the public Odoo Online demo. No private Online test tenant or tenant-specific permission matrix was available.",
+    "Odoo.sh was inspected by SSH and ORM, but AI channel add-ons beyond those installed on that build remain untested.",
+    "Not every model, record rule, server action, third-party addon, or permission combination was executed.",
+    "Prompt-injection red teaming, fuzzing, race testing, rate-limit testing, provider retention, and external DLP were outside this architecture investigation."
+  ]
+}

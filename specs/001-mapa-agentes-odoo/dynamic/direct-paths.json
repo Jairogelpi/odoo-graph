@@ -1,0 +1,39 @@
+{
+  "database": "inv00_worker_20261210",
+  "cases": [
+    {
+      "case": "synchronous_server_action",
+      "dispatches": [
+        {
+          "name": "inv00_sync_rename",
+          "session_id": null,
+          "agent_id": null,
+          "technical_action_sudo": true,
+          "actor_matches": true
+        }
+      ],
+      "tool_history": [
+        {
+          "tool": "inv00_sync_rename",
+          "error": false,
+          "result": "Laboratory category renamed"
+        }
+      ],
+      "model": "res.partner.category",
+      "before": "INV00 synchronous initial",
+      "after": "INV00 synchronous verified",
+      "write_uid_matches": true,
+      "persistent_session_created": false
+    },
+    {
+      "case": "ai_field",
+      "field": "x_inv00_dynamic_ai_field",
+      "model": "res.partner",
+      "before": false,
+      "after": "INV00 AI field verified",
+      "tool_dispatches": 0,
+      "write_uid_matches": true,
+      "persistent_session_created": false
+    }
+  ]
+}

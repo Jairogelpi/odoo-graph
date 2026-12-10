@@ -1,0 +1,7 @@
+2026-12-10 10:49:24,198 7102 INFO inv00_audit_v3ozq26h odoo.tests.result: 0 failed, 0 error(s) of 23 tests when loading database 'inv00_audit_v3ozq26h'
+2026-12-10 10:51:48,199 7388 INFO inv00_audit_v3ozq26h inv00.audit: INV00_EXTERNAL waited=true wrong_call_id_ignored=true marker_alone_no_write=true confirmed_result=true target_written=true
+2026-12-10 10:51:49,424 7388 INFO inv00_audit_v3ozq26h inv00.audit: INV00_REVOCATION preview=waiting_confirmation actor_revoked=true result_success=false tag_unchanged=true resume_token_consumed=true
+2026-12-10 10:51:49,951 7388 INFO inv00_audit_v3ozq26h inv00.audit: INV00_PARTIAL first_success=true second_success=false both_business_values_written=true postgres_verified=true
+2026-12-10 10:51:52,221 7388 INFO inv00_audit_v3ozq26h inv00.audit: INV00_CIMD discovery=true metadata_https_fetch_mocked=true pkce=true metadata_read=true revoked_denied=true
+2026-12-10 10:51:52,865 7388 INFO inv00_audit_v3ozq26h inv00.audit: INV00_DCR discovery=true dynamically_registered=true pkce=true metadata_read=true revoked_denied=true
+2026-12-10 10:51:57,535 7388 INFO inv00_audit_v3ozq26h odoo.tests.result: 0 failed, 0 error(s) of 15 tests when loading database 'inv00_audit_v3ozq26h'
