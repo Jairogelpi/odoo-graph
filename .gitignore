@@ -1,0 +1,14 @@
+﻿# Claude Code: ajustes locales y credenciales
+.claude/settings.local.json
+.claude/*.local.*
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
