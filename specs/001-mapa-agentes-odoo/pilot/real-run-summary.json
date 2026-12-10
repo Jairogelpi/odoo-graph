@@ -1,0 +1,526 @@
+{
+  "schema": "odoograph.synthetic_pilot_result.v1",
+  "phase": "exploratory_synthetic_pilot",
+  "date": "2026-12-10",
+  "audited_project_baseline": "9e280647bc08bed93b84da99e8891261ef406e0d",
+  "source_sha256": "f36d84daf121fa0ff86c6f8c5b377afca393e2f0b576619c6c0089d2187fa48f",
+  "raw_evidence_storage": "LOCALAPPDATA/Odoograph/evidence/inv00-real-pilot-fovihh_8/results.jsonl",
+  "manifest": {
+    "kind": "manifest",
+    "model": "claude-haiku-4-5-20251001",
+    "task_count": 6,
+    "corpus_sha256": "520da6dad456958558bf593915edf43a8bd9bfceb8c1e5efa0302941c8b93031",
+    "tasks_sha256": "5b5c387e6c0aed14a0d42e0812b9504f5ce91fd19ae47ccb3a5f74d3f7555fdd",
+    "budget_usd": "1",
+    "orders": [
+      "CBA",
+      "CAB",
+      "ACB",
+      "BAC",
+      "BCA",
+      "ABC"
+    ],
+    "order_seed": 184303,
+    "local_corpus_load_seconds": 0.08563040000444744,
+    "manual_graph_authoring_cost_usd": null,
+    "measured_graph_maintenance_cost_usd": null,
+    "input_rate_usd_per_token": "0.000001",
+    "output_rate_usd_per_token": "0.000005"
+  },
+  "authorized_limit_usd": "1",
+  "estimated_inference_cost_usd_from_provider_tokens": "0.094071",
+  "invoice_verified": false,
+  "token_count_calls": 56,
+  "strict": {
+    "scoring_mode": "preregistered_strict",
+    "complete": true,
+    "by_arm": {
+      "A": {
+        "attempts": 6,
+        "correct": 0,
+        "coverage_facts": 0,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "invalid_json": 6
+        },
+        "input_tokens_reported": 21510,
+        "output_tokens_reported": 2185,
+        "inference_calls_reported": 20,
+        "tool_calls": 29,
+        "tools_by_name": {
+          "list_documents": 3,
+          "search_text": 17,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4794,
+        "elapsed_median_seconds": 4.926078000004054,
+        "cost_usd_reported": "0.032435",
+        "cost_per_correct_usd": null,
+        "errors": {}
+      },
+      "B": {
+        "attempts": 6,
+        "correct": 0,
+        "coverage_facts": 0,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "invalid_json": 6
+        },
+        "input_tokens_reported": 20367,
+        "output_tokens_reported": 2004,
+        "inference_calls_reported": 18,
+        "tool_calls": 25,
+        "tools_by_name": {
+          "search_text": 16,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4307,
+        "elapsed_median_seconds": 4.543212749995291,
+        "cost_usd_reported": "0.030387",
+        "cost_per_correct_usd": null,
+        "errors": {}
+      },
+      "C": {
+        "attempts": 6,
+        "correct": 0,
+        "coverage_facts": 0,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "invalid_json": 6
+        },
+        "input_tokens_reported": 21344,
+        "output_tokens_reported": 1981,
+        "inference_calls_reported": 18,
+        "tool_calls": 24,
+        "tools_by_name": {
+          "search_text": 15,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4209,
+        "elapsed_median_seconds": 4.476888799996232,
+        "cost_usd_reported": "0.031249",
+        "cost_per_correct_usd": null,
+        "errors": {}
+      }
+    },
+    "scores": [
+      {
+        "task": "PILOT-01",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-01",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-01",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 3,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 0,
+        "required": 2,
+        "citations_match": null
+      }
+    ]
+  },
+  "posthoc_diagnostic": {
+    "scoring_mode": "posthoc_single_json_wrapper",
+    "complete": true,
+    "by_arm": {
+      "A": {
+        "attempts": 6,
+        "correct": 3,
+        "coverage_facts": 11,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "valid_fields": 6
+        },
+        "input_tokens_reported": 21510,
+        "output_tokens_reported": 2185,
+        "inference_calls_reported": 20,
+        "tool_calls": 29,
+        "tools_by_name": {
+          "list_documents": 3,
+          "search_text": 17,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4794,
+        "elapsed_median_seconds": 4.926078000004054,
+        "cost_usd_reported": "0.032435",
+        "cost_per_correct_usd": "0.01081166666666666666666666667",
+        "errors": {}
+      },
+      "B": {
+        "attempts": 6,
+        "correct": 3,
+        "coverage_facts": 11,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "valid_fields": 6
+        },
+        "input_tokens_reported": 20367,
+        "output_tokens_reported": 2004,
+        "inference_calls_reported": 18,
+        "tool_calls": 25,
+        "tools_by_name": {
+          "search_text": 16,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4307,
+        "elapsed_median_seconds": 4.543212749995291,
+        "cost_usd_reported": "0.030387",
+        "cost_per_correct_usd": "0.010129",
+        "errors": {}
+      },
+      "C": {
+        "attempts": 6,
+        "correct": 3,
+        "coverage_facts": 11,
+        "required_facts": 14,
+        "status_counts": {
+          "end_turn": 6
+        },
+        "answer_formats": {
+          "valid_fields": 6
+        },
+        "input_tokens_reported": 21344,
+        "output_tokens_reported": 1981,
+        "inference_calls_reported": 18,
+        "tool_calls": 24,
+        "tools_by_name": {
+          "search_text": 15,
+          "read_document": 9
+        },
+        "tool_return_bytes": 4209,
+        "elapsed_median_seconds": 4.476888799996232,
+        "cost_usd_reported": "0.031249",
+        "cost_per_correct_usd": "0.01041633333333333333333333333",
+        "errors": {}
+      }
+    },
+    "scores": [
+      {
+        "task": "PILOT-01",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-01",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-01",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-02",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 3,
+        "required": 3,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 2,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 2,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-03",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": true,
+        "covered": 2,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-04",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-05",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "A",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "B",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      },
+      {
+        "task": "PILOT-06",
+        "arm": "C",
+        "status": "end_turn",
+        "correct": false,
+        "covered": 1,
+        "required": 2,
+        "citations_match": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"id":"PILOT-01","family":"execution","question":"Which exact stages run from the warranty desk entry to the decision?","slots":["entry","scheduled_task","decision_stage"]},
+  {"id":"PILOT-02","family":"permissions","question":"For tenant Rivera, which role and company are needed to write equipment_note? Can an auditor write it?","slots":["role","company","auditor_write"]},
+  {"id":"PILOT-03","family":"concurrency","question":"If the preview and current revisions differ during a rename of a service tag, what outcome is returned and does the record change?","slots":["outcome","record_changed"]},
+  {"id":"PILOT-04","family":"effects","question":"What does a carrier callback success prove? Which artifact is needed to show the actual effect?","slots":["proved","effect_evidence"]},
+  {"id":"PILOT-05","family":"insufficient_evidence","question":"Was an authenticated read proved in a private tenant? Identify what was proved in the public demo.","slots":["private_authenticated_read","demo_proved"]},
+  {"id":"PILOT-06","family":"versioning","question":"What does snapshot rollback restore in lab-17 and can it recall sent notifications?","slots":["restores","recalls_notification"]}
+]

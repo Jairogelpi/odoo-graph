@@ -1,0 +1,2398 @@
+{
+  "fixture_sha256": "3db8a2afeba992bb1829b03446c51282932db8ccae3232e161b5efa0ab6ca702",
+  "revision": "c40c6db67087d1766d1e64bf8e650ee941076f9d",
+  "files": 484,
+  "source_sha256": "5d9f1b5f1c55644912dcf911b31b4f515e05f48238edd9e732a08dcb232b54be",
+  "model": "claude-haiku-4-5-20251001",
+  "context_limit_bytes": 4800,
+  "typed_build_seconds": 6.7587,
+  "typed_nodes": 4829,
+  "typed_edges": {
+    "inherits": 35,
+    "calls": 5625,
+    "unresolved_call": 21187
+  },
+  "trials": [
+    {
+      "task": "ERP-05",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 7186,
+      "query_details": null,
+      "retrieval_seconds": 1.0512,
+      "context_bytes": 4645,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 472,
+          "stop": 488
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/material_request/material_request.py",
+          "start": 364,
+          "stop": 380
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+          "start": 195,
+          "stop": 211
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 374,
+          "stop": 390
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+          "start": 288,
+          "stop": 304
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+          "start": 635,
+          "stop": 651
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+          "start": 707,
+          "stop": 723
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/supplier_quotation/supplier_quotation.py",
+          "start": 133,
+          "stop": 149
+        }
+      ],
+      "coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": false,
+        "bin_helper": false
+      },
+      "usage": {
+        "input_tokens": 2453,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 58,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002743",
+      "model_seconds": 3.027,
+      "stop_reason": "end_turn",
+      "scores": {
+        "purchase_order_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_requested_qty",
+          "citations": [
+            "E1"
+          ]
+        },
+        "inherited_owner": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "bin_helper": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": true,
+        "bin_helper": true
+      }
+    },
+    {
+      "task": "ERP-05",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 65,
+      "query_details": [
+        "Start (given): ['.on_submit()']",
+        "68 nodes found"
+      ],
+      "retrieval_seconds": 1.7954,
+      "context_bytes": 4791,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 472,
+          "stop": 488
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 32,
+          "stop": 48
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/material_request/material_request.py",
+          "start": 364,
+          "stop": 380
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/buying/doctype/purchase_order_item/purchase_order_item.py",
+          "start": 9,
+          "stop": 25
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 374,
+          "stop": 390
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/controllers/buying_controller.py",
+          "start": 1818,
+          "stop": 1834
+        },
+        {
+          "id": "E9",
+          "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+          "start": 231,
+          "stop": 247
+        }
+      ],
+      "coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": false,
+        "bin_helper": false
+      },
+      "usage": {
+        "input_tokens": 2438,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 65,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002763",
+      "model_seconds": 3.2595,
+      "stop_reason": "end_turn",
+      "scores": {
+        "purchase_order_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_requested_qty",
+          "citations": [
+            "E1"
+          ]
+        },
+        "inherited_owner": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "BuyingController",
+          "citations": [
+            "E2"
+          ]
+        },
+        "bin_helper": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": true,
+        "bin_helper": false
+      }
+    },
+    {
+      "task": "ERP-05",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 98,
+      "query_details": 27,
+      "retrieval_seconds": 0.0068,
+      "context_bytes": 4779,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 472,
+          "stop": 488
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 482,
+          "stop": 498
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 495,
+          "stop": 511
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/controllers/buying_controller.py",
+          "start": 1826,
+          "stop": 1842
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+          "start": 136,
+          "stop": 152
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/stock_balance.py",
+          "start": 185,
+          "stop": 201
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+          "start": 9,
+          "stop": 25
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+          "start": 247,
+          "stop": 263
+        }
+      ],
+      "coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": false,
+        "bin_helper": false
+      },
+      "usage": {
+        "input_tokens": 2454,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 62,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002764",
+      "model_seconds": 1.8816,
+      "stop_reason": "end_turn",
+      "scores": {
+        "purchase_order_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_requested_qty",
+          "citations": [
+            "E1",
+            "E2"
+          ]
+        },
+        "inherited_owner": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "bin_helper": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "purchase_order_method": true,
+        "inherited_owner": false,
+        "bin_helper": false
+      }
+    },
+    {
+      "task": "ERP-06",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 91,
+      "query_details": [
+        "Start (given): ['.on_cancel()']",
+        "32 nodes found"
+      ],
+      "retrieval_seconds": 4.2882,
+      "context_bytes": 4609,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 606,
+          "stop": 622
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 587,
+          "stop": 603
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 570,
+          "stop": 586
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+          "start": 2211,
+          "stop": 2227
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 245,
+          "stop": 261
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/buying/utils.py",
+          "start": 122,
+          "stop": 138
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 333,
+          "stop": 349
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/stock/doctype/pick_list/pick_list.py",
+          "start": 1253,
+          "stop": 1269
+        }
+      ],
+      "coverage": {
+        "stock_method": true,
+        "gl_method": true,
+        "checked_doctype": false
+      },
+      "usage": {
+        "input_tokens": 2384,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 70,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002734",
+      "model_seconds": 3.3603,
+      "stop_reason": "end_turn",
+      "scores": {
+        "stock_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_stock_ledger",
+          "citations": [
+            "E2"
+          ]
+        },
+        "gl_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "make_gl_entries_on_cancel",
+          "citations": [
+            "E2"
+          ]
+        },
+        "checked_doctype": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "stock_method": true,
+        "gl_method": true,
+        "checked_doctype": false
+      }
+    },
+    {
+      "task": "ERP-06",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 246,
+      "query_details": 55,
+      "retrieval_seconds": 0.0116,
+      "context_bytes": 4433,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 570,
+          "stop": 586
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 606,
+          "stop": 622
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 580,
+          "stop": 596
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 261,
+          "stop": 277
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/controllers/subcontracting_inward_controller.py",
+          "start": 59,
+          "stop": 75
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+          "start": 2211,
+          "stop": 2227
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+          "start": 2227,
+          "stop": 2243
+        }
+      ],
+      "coverage": {
+        "stock_method": true,
+        "gl_method": false,
+        "checked_doctype": false
+      },
+      "usage": {
+        "input_tokens": 2350,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 59,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002645",
+      "model_seconds": 3.5336,
+      "stop_reason": "end_turn",
+      "scores": {
+        "stock_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_stock_ledger",
+          "citations": [
+            "E3"
+          ]
+        },
+        "gl_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "checked_doctype": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "stock_method": true,
+        "gl_method": true,
+        "checked_doctype": false
+      }
+    },
+    {
+      "task": "ERP-06",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 8551,
+      "query_details": null,
+      "retrieval_seconds": 1.2489,
+      "context_bytes": 4703,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 570,
+          "stop": 586
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_ledger_entry/stock_ledger_entry.py",
+          "start": 442,
+          "stop": 458
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.py",
+          "start": 213,
+          "stop": 229
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+          "start": 142,
+          "stop": 158
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py",
+          "start": 229,
+          "stop": 245
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 497,
+          "stop": 513
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/buying/doctype/request_for_quotation/request_for_quotation.py",
+          "start": 211,
+          "stop": 227
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/supplier_quotation/supplier_quotation.py",
+          "start": 137,
+          "stop": 153
+        }
+      ],
+      "coverage": {
+        "stock_method": false,
+        "gl_method": false,
+        "checked_doctype": false
+      },
+      "usage": {
+        "input_tokens": 2426,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 49,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002671",
+      "model_seconds": 1.6159,
+      "stop_reason": "end_turn",
+      "scores": {
+        "stock_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "gl_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "checked_doctype": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "stock_method": true,
+        "gl_method": true,
+        "checked_doctype": true
+      }
+    },
+    {
+      "task": "ERP-01",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 219,
+      "query_details": 48,
+      "retrieval_seconds": 0.0104,
+      "context_bytes": 4725,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 540,
+          "stop": 556
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 550,
+          "stop": 566
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 563,
+          "stop": 579
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 261,
+          "stop": 277
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/controllers/subcontracting_inward_controller.py",
+          "start": 24,
+          "stop": 40
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 294,
+          "stop": 310
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 386,
+          "stop": 402
+        }
+      ],
+      "coverage": {
+        "submit_method": true,
+        "source_callable": false,
+        "target_method": false
+      },
+      "usage": {
+        "input_tokens": 2419,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 79,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002814",
+      "model_seconds": 3.5347,
+      "stop_reason": "end_turn",
+      "scores": {
+        "submit_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_stock_ledger",
+          "citations": [
+            "E1",
+            "E2"
+          ]
+        },
+        "source_callable": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "erpnext.stock.stock_ledger.make_entry",
+          "citations": [
+            "E6"
+          ]
+        },
+        "target_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "submit_method": true,
+        "source_callable": true,
+        "target_method": true
+      }
+    },
+    {
+      "task": "ERP-01",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 13034,
+      "query_details": null,
+      "retrieval_seconds": 1.802,
+      "context_bytes": 4728,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 540,
+          "stop": 556
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_ledger_entry/stock_ledger_entry.py",
+          "start": 292,
+          "stop": 308
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.py",
+          "start": 206,
+          "stop": 222
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+          "start": 125,
+          "stop": 141
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 69,
+          "stop": 85
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 2485,
+          "stop": 2501
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py",
+          "start": 146,
+          "stop": 162
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+          "start": 343,
+          "stop": 348
+        }
+      ],
+      "coverage": {
+        "submit_method": true,
+        "source_callable": false,
+        "target_method": false
+      },
+      "usage": {
+        "input_tokens": 2383,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 75,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002758",
+      "model_seconds": 3.5947,
+      "stop_reason": "end_turn",
+      "scores": {
+        "submit_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_stock_ledger",
+          "citations": [
+            "E1"
+          ]
+        },
+        "source_callable": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "erpnext.stock.stock_ledger.StockLedger",
+          "citations": []
+        },
+        "target_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "submit_method": true,
+        "source_callable": true,
+        "target_method": true
+      }
+    },
+    {
+      "task": "ERP-01",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 98,
+      "query_details": [
+        "Start (given): ['.on_submit()']",
+        "33 nodes found"
+      ],
+      "retrieval_seconds": 1.7633,
+      "context_bytes": 4376,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 1495,
+          "stop": 1511
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 550,
+          "stop": 566
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 540,
+          "stop": 556
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+          "start": 544,
+          "stop": 560
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+          "start": 554,
+          "stop": 570
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+          "start": 1,
+          "stop": 12
+        }
+      ],
+      "coverage": {
+        "submit_method": true,
+        "source_callable": false,
+        "target_method": false
+      },
+      "usage": {
+        "input_tokens": 2187,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 85,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002612",
+      "model_seconds": 3.8868,
+      "stop_reason": "end_turn",
+      "scores": {
+        "submit_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_stock_ledger",
+          "citations": [
+            "E3"
+          ]
+        },
+        "source_callable": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "erpnext.stock.stock_ledger.make_sl_entries",
+          "citations": [
+            "E1"
+          ]
+        },
+        "target_method": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "make_sl_entries",
+          "citations": [
+            "E1"
+          ]
+        }
+      },
+      "candidate_coverage": {
+        "submit_method": true,
+        "source_callable": true,
+        "target_method": true
+      }
+    },
+    {
+      "task": "ERP-02",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 8521,
+      "query_details": null,
+      "retrieval_seconds": 1.322,
+      "context_bytes": 4704,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 374,
+          "stop": 390
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_ledger_entry/stock_ledger_entry.py",
+          "start": 292,
+          "stop": 308
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "start": 472,
+          "stop": 488
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/controllers/buying_controller.py",
+          "start": 1818,
+          "stop": 1834
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.py",
+          "start": 206,
+          "stop": 222
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 540,
+          "stop": 556
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py",
+          "start": 146,
+          "stop": 162
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/supplier_quotation/supplier_quotation.py",
+          "start": 133,
+          "stop": 149
+        }
+      ],
+      "coverage": {
+        "update_owner": false,
+        "posting_owner": false,
+        "service_class": false
+      },
+      "usage": {
+        "input_tokens": 2393,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 65,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002718",
+      "model_seconds": 3.3888,
+      "stop_reason": "end_turn",
+      "scores": {
+        "update_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "BuyingController",
+          "citations": [
+            "E1",
+            "E4"
+          ]
+        },
+        "posting_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "StockController",
+          "citations": [
+            "E1"
+          ]
+        },
+        "service_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "update_owner": true,
+        "posting_owner": true,
+        "service_class": true
+      }
+    },
+    {
+      "task": "ERP-02",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 76,
+      "query_details": 20,
+      "retrieval_seconds": 0.0053,
+      "context_bytes": 4771,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 374,
+          "stop": 390
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 397,
+          "stop": 413
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+          "start": 13,
+          "stop": 29
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 505,
+          "stop": 521
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/controllers/buying_controller.py",
+          "start": 1818,
+          "stop": 1834
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+          "start": 17,
+          "stop": 33
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+          "start": 34,
+          "stop": 50
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+          "start": 50,
+          "stop": 64
+        }
+      ],
+      "coverage": {
+        "update_owner": false,
+        "posting_owner": false,
+        "service_class": false
+      },
+      "usage": {
+        "input_tokens": 2439,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 61,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002744",
+      "model_seconds": 1.9755,
+      "stop_reason": "end_turn",
+      "scores": {
+        "update_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "BuyingController",
+          "citations": [
+            "E5"
+          ]
+        },
+        "posting_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "StockController",
+          "citations": [
+            "E2"
+          ]
+        },
+        "service_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "update_owner": false,
+        "posting_owner": false,
+        "service_class": false
+      }
+    },
+    {
+      "task": "ERP-02",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 65,
+      "query_details": [
+        "Start (given): ['.on_submit()']",
+        "83 nodes found"
+      ],
+      "retrieval_seconds": 2.3298,
+      "context_bytes": 4631,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 374,
+          "stop": 390
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+          "start": 8,
+          "stop": 24
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/services/stock_ledger_service.py",
+          "start": 16,
+          "stop": 32
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 31,
+          "stop": 47
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/purchase_receipt/services/gl_composer.py",
+          "start": 17,
+          "stop": 33
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.py",
+          "start": 3,
+          "stop": 19
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/controllers/stock_controller.py",
+          "start": 60,
+          "stop": 76
+        }
+      ],
+      "coverage": {
+        "update_owner": false,
+        "posting_owner": false,
+        "service_class": false
+      },
+      "usage": {
+        "input_tokens": 2298,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 70,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002648",
+      "model_seconds": 1.8795,
+      "stop_reason": "end_turn",
+      "scores": {
+        "update_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "BuyingController",
+          "citations": [
+            "E4"
+          ]
+        },
+        "posting_owner": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "StockController",
+          "citations": [
+            "E8"
+          ]
+        },
+        "service_class": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "StockLedgerService",
+          "citations": [
+            "E3"
+          ]
+        }
+      },
+      "candidate_coverage": {
+        "update_owner": false,
+        "posting_owner": false,
+        "service_class": false
+      }
+    },
+    {
+      "task": "ERP-03",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 69,
+      "query_details": [
+        "Start (given): ['make_sl_entries()']",
+        "87 nodes found"
+      ],
+      "retrieval_seconds": 2.1448,
+      "context_bytes": 4646,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 245,
+          "stop": 261
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/report/stock_ledger_entries_of_cancelled_vouchers/stock_ledger_entries_of_cancelled_vouchers.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/services/stock_ledger_service.py",
+          "start": 199,
+          "stop": 215
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/controllers/stock_controller.py",
+          "start": 451,
+          "stop": 467
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/services/stock_ledger_service.py",
+          "start": 1,
+          "stop": 12
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/services/stock_ledger_service.py",
+          "start": 16,
+          "stop": 32
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/stock/utils.py",
+          "start": 321,
+          "stop": 337
+        }
+      ],
+      "coverage": {
+        "repost_helper": false,
+        "quantity_helper": false,
+        "write_call": false
+      },
+      "usage": {
+        "input_tokens": 2342,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 65,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002667",
+      "model_seconds": 3.0945,
+      "stop_reason": "end_turn",
+      "scores": {
+        "repost_helper": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "quantity_helper": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "update_batch_qty",
+          "citations": [
+            "E3"
+          ]
+        },
+        "write_call": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "frappe.db.set_value",
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "repost_helper": false,
+        "quantity_helper": false,
+        "write_call": false
+      }
+    },
+    {
+      "task": "ERP-03",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 24764,
+      "query_details": null,
+      "retrieval_seconds": 3.2788,
+      "context_bytes": 4717,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/services/stock_ledger_service.py",
+          "start": 199,
+          "stop": 215
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 245,
+          "stop": 261
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/controllers/stock_controller.py",
+          "start": 451,
+          "stop": 467
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 1511,
+          "stop": 1527
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/report/stock_ledger/stock_ledger.py",
+          "start": 30,
+          "stop": 46
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 2744,
+          "stop": 2760
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/report/stock_ledger/stock_ledger.py",
+          "start": 486,
+          "stop": 502
+        }
+      ],
+      "coverage": {
+        "repost_helper": false,
+        "quantity_helper": false,
+        "write_call": false
+      },
+      "usage": {
+        "input_tokens": 2434,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 69,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002779",
+      "model_seconds": 3.1361,
+      "stop_reason": "end_turn",
+      "scores": {
+        "repost_helper": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "repost_current_voucher",
+          "citations": []
+        },
+        "quantity_helper": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "update_bin_qty",
+          "citations": []
+        },
+        "write_call": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "frappe.db.set_value",
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "repost_helper": true,
+        "quantity_helper": true,
+        "write_call": true
+      }
+    },
+    {
+      "task": "ERP-03",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 280,
+      "query_details": 44,
+      "retrieval_seconds": 0.0164,
+      "context_bytes": 4784,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 245,
+          "stop": 261
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 307,
+          "stop": 323
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/stock_ledger.py",
+          "start": 261,
+          "stop": 277
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/controllers/stock_controller.py",
+          "start": 1264,
+          "stop": 1280
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/utils.py",
+          "start": 321,
+          "stop": 337
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/bin/bin.py",
+          "start": 259,
+          "stop": 275
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/bin/bin.py",
+          "start": 302,
+          "stop": 318
+        }
+      ],
+      "coverage": {
+        "repost_helper": true,
+        "quantity_helper": true,
+        "write_call": true
+      },
+      "usage": {
+        "input_tokens": 2413,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 81,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002818",
+      "model_seconds": 2.0176,
+      "stop_reason": "end_turn",
+      "scores": {
+        "repost_helper": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "repost_current_voucher",
+          "citations": [
+            "E2"
+          ]
+        },
+        "quantity_helper": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "update_qty_from_sle",
+          "citations": [
+            "E2"
+          ]
+        },
+        "write_call": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "frappe.db.set_value",
+          "citations": [
+            "E7"
+          ]
+        }
+      },
+      "candidate_coverage": {
+        "repost_helper": true,
+        "quantity_helper": true,
+        "write_call": true
+      }
+    },
+    {
+      "task": "ERP-04",
+      "arm": "C",
+      "retriever_calls": 1,
+      "locations_available": 371,
+      "query_details": 85,
+      "retrieval_seconds": 0.0155,
+      "context_bytes": 4797,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 373,
+          "stop": 389
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 404,
+          "stop": 420
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 443,
+          "stop": 459
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/controllers/subcontracting_inward_controller.py",
+          "start": 598,
+          "stop": 614
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/item/item.py",
+          "start": 1820,
+          "stop": 1836
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/putaway_rule/putaway_rule.py",
+          "start": 480,
+          "stop": 496
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/controllers/subcontracting_inward_controller.py",
+          "start": 16,
+          "stop": 32
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/stock/doctype/item/item.py",
+          "start": 1837,
+          "stop": 1853
+        }
+      ],
+      "coverage": {
+        "controller_method": true,
+        "service_class": false,
+        "exception_class": false
+      },
+      "usage": {
+        "input_tokens": 2455,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 55,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002730",
+      "model_seconds": 3.3193,
+      "stop_reason": "end_turn",
+      "scores": {
+        "controller_method": {
+          "correct": true,
+          "null": false,
+          "supported": true,
+          "valid_ids": true,
+          "answer": "validate_inspection",
+          "citations": [
+            "E3"
+          ]
+        },
+        "service_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "exception_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "controller_method": true,
+        "service_class": false,
+        "exception_class": false
+      }
+    },
+    {
+      "task": "ERP-04",
+      "arm": "B",
+      "retriever_calls": 1,
+      "locations_available": 66,
+      "query_details": [
+        "Start (given): ['.validate()']",
+        "204 nodes found"
+      ],
+      "retrieval_seconds": 2.2482,
+      "context_bytes": 4401,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 705,
+          "stop": 721
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 373,
+          "stop": 389
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 122,
+          "stop": 138
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/stock_entry/services/disassemble.py",
+          "start": 41,
+          "stop": 57
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+          "start": 16,
+          "stop": 32
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+          "start": 663,
+          "stop": 679
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+          "start": 260,
+          "stop": 276
+        }
+      ],
+      "coverage": {
+        "controller_method": false,
+        "service_class": false,
+        "exception_class": false
+      },
+      "usage": {
+        "input_tokens": 2233,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 48,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002473",
+      "model_seconds": 3.0193,
+      "stop_reason": "end_turn",
+      "scores": {
+        "controller_method": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "service_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        },
+        "exception_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "controller_method": false,
+        "service_class": false,
+        "exception_class": false
+      }
+    },
+    {
+      "task": "ERP-04",
+      "arm": "A",
+      "retriever_calls": 1,
+      "locations_available": 9739,
+      "query_details": null,
+      "retrieval_seconds": 1.361,
+      "context_bytes": 4795,
+      "excerpts": [
+        {
+          "id": "E1",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 373,
+          "stop": 389
+        },
+        {
+          "id": "E2",
+          "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+          "start": 69,
+          "stop": 85
+        },
+        {
+          "id": "E3",
+          "path": "erpnext/stock/services/quality_inspection_service.py",
+          "start": 104,
+          "stop": 120
+        },
+        {
+          "id": "E4",
+          "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+          "start": 72,
+          "stop": 88
+        },
+        {
+          "id": "E5",
+          "path": "erpnext/stock/doctype/quality_inspection_template/quality_inspection_template.py",
+          "start": 23,
+          "stop": 39
+        },
+        {
+          "id": "E6",
+          "path": "erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.py",
+          "start": 131,
+          "stop": 147
+        },
+        {
+          "id": "E7",
+          "path": "erpnext/stock/doctype/stock_entry_type/stock_entry_type.py",
+          "start": 42,
+          "stop": 58
+        },
+        {
+          "id": "E8",
+          "path": "erpnext/buying/doctype/supplier_scorecard_variable/supplier_scorecard_variable.py",
+          "start": 31,
+          "stop": 47
+        }
+      ],
+      "coverage": {
+        "controller_method": false,
+        "service_class": false,
+        "exception_class": false
+      },
+      "usage": {
+        "input_tokens": 2371,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 62,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.002681",
+      "model_seconds": 1.8766,
+      "stop_reason": "end_turn",
+      "scores": {
+        "controller_method": {
+          "correct": false,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "validate",
+          "citations": [
+            "E1"
+          ]
+        },
+        "service_class": {
+          "correct": true,
+          "null": false,
+          "supported": false,
+          "valid_ids": true,
+          "answer": "QualityInspectionService",
+          "citations": [
+            "E3"
+          ]
+        },
+        "exception_class": {
+          "correct": false,
+          "null": true,
+          "supported": false,
+          "valid_ids": true,
+          "answer": null,
+          "citations": []
+        }
+      },
+      "candidate_coverage": {
+        "controller_method": true,
+        "service_class": true,
+        "exception_class": true
+      }
+    }
+  ],
+  "cost_usd": "0.048762",
+  "token_count_requests": 18,
+  "raw_run_sha256": "b27882c842d99f262f8bebf59e1cf7e378c170c1dc115b079ae0259509579bc2",
+  "graphify": {
+    "package": "graphifyy",
+    "version": "0.9.129",
+    "build_seconds": 58.6592,
+    "nodes": 6851,
+    "edges": 16466,
+    "graph_sha256": "61914abfa01db8ab8a335c51ecf53dcff223287381a5f83ff8a655da05b9b37f"
+  },
+  "aggregate": {
+    "A": {
+      "trials": 6,
+      "facts": 18,
+      "candidate_coverage": 18,
+      "coverage": 2,
+      "correct": 7,
+      "supported": 2,
+      "null": 8,
+      "wrong_nonnull": 3,
+      "invalid_id": 0,
+      "fully_supported_tasks": 0,
+      "context_bytes": 28292,
+      "input_tokens": 14460,
+      "output_tokens": 378,
+      "median_retrieval_seconds": 1.3415,
+      "median_messages_seconds": 3.0816,
+      "cost_usd": "0.016350"
+    },
+    "B": {
+      "trials": 6,
+      "facts": 18,
+      "candidate_coverage": 7,
+      "coverage": 4,
+      "correct": 10,
+      "supported": 4,
+      "null": 6,
+      "wrong_nonnull": 2,
+      "invalid_id": 0,
+      "fully_supported_tasks": 0,
+      "context_bytes": 27454,
+      "input_tokens": 13882,
+      "output_tokens": 403,
+      "median_retrieval_seconds": 2.1965,
+      "median_messages_seconds": 3.177,
+      "cost_usd": "0.015897"
+    },
+    "C": {
+      "trials": 6,
+      "facts": 18,
+      "candidate_coverage": 10,
+      "coverage": 7,
+      "correct": 9,
+      "supported": 6,
+      "null": 8,
+      "wrong_nonnull": 1,
+      "invalid_id": 0,
+      "fully_supported_tasks": 0,
+      "context_bytes": 28289,
+      "input_tokens": 14530,
+      "output_tokens": 397,
+      "median_retrieval_seconds": 0.011,
+      "median_messages_seconds": 2.6684,
+      "cost_usd": "0.016515"
+    }
+  },
+  "verification": {
+    "git_blobs": 484,
+    "dry_live_matching_trials": 18,
+    "provider_errors": 0,
+    "output_contract_errors": 0
+  },
+  "discarded_first_pass": {
+    "reason": "Tie order from ripgrep changed snippet selection between dry run and live run",
+    "raw_run_sha256": "d4b4e849c1b765408cea8513b960b6df2a8e28a6b06ff87d971cd7ce24ed53e9",
+    "cost_usd": "0.050244",
+    "trials": 18,
+    "different_contexts": 6,
+    "scores_by_trial": [
+      {
+        "task": "ERP-05",
+        "arm": "A",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-05",
+        "arm": "B",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-05",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-06",
+        "arm": "B",
+        "coverage": 2,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-06",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-06",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-01",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-01",
+        "arm": "A",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-01",
+        "arm": "B",
+        "coverage": 1,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "C",
+        "coverage": 0,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 3,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "C",
+        "coverage": 3,
+        "correct": 3,
+        "supported": 2
+      },
+      {
+        "task": "ERP-04",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-04",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-04",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      }
+    ]
+  },
+  "discarded_second_pass": {
+    "reason": "Free-string citation schema allowed prose after excerpt IDs",
+    "raw_run_sha256": "9aa5d01f67cc3295deca226814b415f8f9914b8f9e1c4c3904388a1bff26879d",
+    "cost_usd": "0.049862",
+    "trials": 18,
+    "invalid_citations": 25,
+    "scores_by_trial": [
+      {
+        "task": "ERP-05",
+        "arm": "A",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-05",
+        "arm": "B",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-05",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-06",
+        "arm": "B",
+        "coverage": 2,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-06",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-06",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-01",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-01",
+        "arm": "A",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-01",
+        "arm": "B",
+        "coverage": 1,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "C",
+        "coverage": 0,
+        "correct": 2,
+        "supported": 0
+      },
+      {
+        "task": "ERP-02",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 3,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 1,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-03",
+        "arm": "C",
+        "coverage": 3,
+        "correct": 3,
+        "supported": 2
+      },
+      {
+        "task": "ERP-04",
+        "arm": "C",
+        "coverage": 1,
+        "correct": 1,
+        "supported": 1
+      },
+      {
+        "task": "ERP-04",
+        "arm": "B",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      {
+        "task": "ERP-04",
+        "arm": "A",
+        "coverage": 0,
+        "correct": 0,
+        "supported": 0
+      }
+    ]
+  },
+  "all_passes_usd": "0.148868"
+}

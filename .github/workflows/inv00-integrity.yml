@@ -5,11 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      require_publication_clearance:
-        description: Require recorded redistribution clearance
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -26,6 +21,9 @@ jobs:
         run: python3 tools/verify_inv00.py
       - name: Smoke-test evidence retrieval paths with public fixtures
         run: python3 tools/benchmark_preflight.py
-      - name: Require authorized publication scope
-        if: github.event_name == 'workflow_dispatch' && inputs.require_publication_clearance
-        run: python3 tools/verify_inv00.py --publication
+      - name: Verify the graph migration and reject invalid fixtures
+        run: python3 tools/test_inv00_migration.py
+      - name: Validate pilot protocol without model calls
+        run: |
+          python3 tools/run_inv00_pilot.py --dry-run
+          python3 tools/test_inv00_pilot.py

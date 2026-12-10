@@ -1,0 +1,18 @@
+name: INV-00 publication clearance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clearance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require recorded authorization for each publication group
+        run: python3 tools/verify_inv00.py --publication

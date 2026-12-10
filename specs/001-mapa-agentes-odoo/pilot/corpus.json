@@ -1,0 +1,45 @@
+{
+  "schema": "odoograph.synthetic_pilot_corpus.v1",
+  "provenance": "Original fictional fixtures for Odoo-like reasoning, written for this pilot. No Odoo source code, actual customer data or Enterprise captures.",
+  "documents": {
+    "warranty/routing.txt": [
+      {"id":"P01","text":"The warranty desk starts in route gate_review. gate_review schedules task inspect_request. inspect_request hands the ticket to policy_stage, which emits the decision."},
+      {"id":"P02","text":"The workshop fast lane starts at stock_forecast. It never uses the warranty gate."}
+    ],
+    "access/tenant.txt": [
+      {"id":"P03","text":"For tenant Rivera, write access to equipment_note requires the maintainer role and current company Norte. An auditor may read a Norte note and cannot write it."},
+      {"id":"P04","text":"The global nameplate editor uses editor_role for a different object, equipment_label."}
+    ],
+    "approval/refresh.txt": [
+      {"id":"P05","text":"A request to rename a service tag stores a preview of its label. Confirmation compares current_revision with the revision from the preview; a mismatch leaves the record unchanged and returns stale."},
+      {"id":"P06","text":"The importer has no preview. Imports of route templates use last-write-wins."}
+    ],
+    "transport/delivery.txt": [
+      {"id":"P07","text":"The outbound carrier callback returns success for message acceptance. A separate delivery_receipt proves actual delivery. The acceptance event alone does not establish completion."},
+      {"id":"P08","text":"Local state on a delivery line may change after the queue, while the callback remains pending."}
+    ],
+    "deployment/coverage.txt": [
+      {"id":"P09","text":"The public demo proved discovery of the protocol and rejection without a credential. The records contain no authenticated read from a private tenant."},
+      {"id":"P10","text":"A successful authenticated read is listed in the Docker fixture notes. It concerns a separate installation."}
+    ],
+    "index/versioning.txt": [
+      {"id":"P11","text":"In the fictional build lab-17, a snapshot captures the notification template and its linked skill version. Rolling back that snapshot restores configuration only."},
+      {"id":"P12","text":"Sent notifications are external effects. A snapshot rollback does not recall a delivered notification."}
+    ]
+  },
+  "nodes": {
+    "warranty_desk":["P01"],"gate_review":["P01"],"inspect_request":["P01"],"policy_stage":["P01"],"fast_lane":["P02"],
+    "equipment_note":["P03"],"maintainer":["P03"],"Norte":["P03"],"auditor":["P03"],"equipment_label":["P04"],
+    "service_tag":["P05"],"current_revision":["P05"],"stale":["P05"],"route_template":["P06"],
+    "carrier_callback":["P07"],"delivery_receipt":["P07"],"delivery_line":["P08"],
+    "public_demo":["P09"],"private_tenant":["P09"],"docker_fixture":["P10"],
+    "snapshot":["P11"],"skill_version":["P11"],"sent_notification":["P12"]
+  },
+  "relations": [
+    ["warranty_desk","starts","gate_review"],["gate_review","schedules","inspect_request"],["inspect_request","hands_off","policy_stage"],
+    ["equipment_note","write_role","maintainer"],["equipment_note","company","Norte"],["auditor","reads","equipment_note"],
+    ["service_tag","checks","current_revision"],["current_revision","mismatch_yields","stale"],
+    ["carrier_callback","distinct_from","delivery_receipt"],["public_demo","distinct_from","private_tenant"],
+    ["snapshot","captures","skill_version"],["snapshot","cannot_recall","sent_notification"]
+  ]
+}

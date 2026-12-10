@@ -1,0 +1,8 @@
+{
+  "PILOT-01":{"entry":"gate_review","scheduled_task":"inspect_request","decision_stage":"policy_stage","citations":["P01"]},
+  "PILOT-02":{"role":"maintainer","company":"Norte","auditor_write":false,"citations":["P03"]},
+  "PILOT-03":{"outcome":"stale","record_changed":false,"citations":["P05"]},
+  "PILOT-04":{"proved":"acceptance","effect_evidence":"delivery_receipt","citations":["P07"]},
+  "PILOT-05":{"private_authenticated_read":null,"demo_proved":"discovery and rejection without credentials","citations":["P09"]},
+  "PILOT-06":{"restores":"configuration","recalls_notification":false,"citations":["P11","P12"]}
+}

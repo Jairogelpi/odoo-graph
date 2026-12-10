@@ -1,0 +1,71 @@
+{
+  "revision": "c40c6db67087d1766d1e64bf8e650ee941076f9d",
+  "tasks": [
+    {
+      "id": "ERP-01",
+      "focus": "StockEntry.on_submit",
+      "query": "StockEntry on_submit source target warehouse stock ledger",
+      "question": "Trace the inventory part of Stock Entry submission. Give the stock ledger update method called by on_submit, the qualified callable used directly for the source entries (use its full import path), and the method called on self for the target entries.",
+      "facts": {
+        "submit_method": ["update_stock_ledger", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 555]]],
+        "source_callable": ["erpnext.stock.stock_ledger.make_sl_entries", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 1516], ["erpnext/stock/stock_ledger.py", 250]]],
+        "target_method": ["make_sl_entries", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 1524]]]
+      }
+    },
+    {
+      "id": "ERP-02",
+      "focus": "PurchaseReceipt.on_submit",
+      "query": "PurchaseReceipt on_submit stock ledger inherited controller service",
+      "question": "Follow Purchase Receipt submission to stock ledger posting. Name the class defining the inherited update method invoked by on_submit, the class defining the inherited posting wrapper that this update invokes, and the service class to which that wrapper delegates.",
+      "facts": {
+        "update_owner": ["BuyingController", [["erpnext/stock/doctype/purchase_receipt/purchase_receipt.py", 398], ["erpnext/controllers/buying_controller.py", 1626]]],
+        "posting_owner": ["StockController", [["erpnext/controllers/buying_controller.py", 1760], ["erpnext/controllers/stock_controller.py", 456]]],
+        "service_class": ["StockLedgerService", [["erpnext/controllers/stock_controller.py", 459], ["erpnext/stock/services/stock_ledger_service.py", 204]]]
+      }
+    },
+    {
+      "id": "ERP-03",
+      "focus": "stock_ledger.make_sl_entries",
+      "query": "stock_ledger make_sl_entries stock item voucher Bin quantity persistence",
+      "question": "In the core stock ledger posting function, identify the helper that reposts the current voucher for stock items, the helper that recomputes quantities for the Bin, and the qualified database call that persists those quantities in the Bin helper.",
+      "facts": {
+        "repost_helper": ["repost_current_voucher", [["erpnext/stock/stock_ledger.py", 314]]],
+        "quantity_helper": ["update_qty_from_sle", [["erpnext/stock/stock_ledger.py", 317]]],
+        "write_call": ["frappe.db.set_value", [["erpnext/stock/stock_ledger.py", 317], ["erpnext/stock/doctype/bin/bin.py", 310]]]
+      }
+    },
+    {
+      "id": "ERP-04",
+      "focus": "StockEntry.validate",
+      "query": "StockEntry validate quality inspection missing required on submit",
+      "question": "Trace required Quality Inspection validation from Stock Entry validate. Give the inherited method used for inspection, the service class it delegates to, and the exception class thrown by that service when an inspection is required but missing on submission.",
+      "facts": {
+        "controller_method": ["validate_inspection", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 443]]],
+        "service_class": ["QualityInspectionService", [["erpnext/controllers/stock_controller.py", 592]]],
+        "exception_class": ["QualityInspectionRequiredError", [["erpnext/stock/services/quality_inspection_service.py", 133]]]
+      }
+    },
+    {
+      "id": "ERP-05",
+      "focus": "PurchaseOrder.on_submit",
+      "query": "PurchaseOrder on_submit inherited material request requested quantity update",
+      "question": "When a Purchase Order is submitted, which method refreshes requested quantities, which class defines the inherited method that loads the linked Material Request, and which unqualified helper does the linked Material Request call to update the Bin?",
+      "facts": {
+        "purchase_order_method": ["update_requested_qty", [["erpnext/buying/doctype/purchase_order/purchase_order.py", 487]]],
+        "inherited_owner": ["SubcontractingController", [["erpnext/controllers/subcontracting_controller.py", 1919]]],
+        "bin_helper": ["update_bin_qty", [["erpnext/stock/doctype/material_request/material_request.py", 608], ["erpnext/stock/stock_balance.py", 281]]]
+      }
+    },
+    {
+      "id": "ERP-06",
+      "focus": "StockEntry.on_cancel",
+      "query": "StockEntry on_cancel stock ledger general ledger linked documents",
+      "question": "Trace ledger updates on Stock Entry cancellation. Give the update method for the stock ledger, the method used to handle GL entries on cancellation, and the DocType that method checks for existence before calling make_gl_entries.",
+      "facts": {
+        "stock_method": ["update_stock_ledger", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 592]]],
+        "gl_method": ["make_gl_entries_on_cancel", [["erpnext/stock/doctype/stock_entry/stock_entry.py", 602]]],
+        "checked_doctype": ["GL Entry", [["erpnext/controllers/stock_controller.py", 466]]]
+      }
+    }
+  ]
+}

@@ -145,6 +145,8 @@ class EvidenceResolver:
                 item for item in rows if str(item["id"]) == identifier
             )
             return row[field] if separator else row
+        if filename == "cross-graph.json" and fragment.startswith("cases/"):
+            return next(row for row in document["cases"] if row["dynamic"] == fragment.removeprefix("cases/"))
         if fragment.startswith(("tools/", "cases/")):
             collection, key = fragment.split("/", 1)
             identifier, separator, field = key.partition(".")
@@ -271,7 +273,7 @@ def check_closure(base, semantic, dynamic):
 
 
 def check_report_links(base):
-    for folder in ("audit", "closure"):
+    for folder in ("audit", "closure", "pilot"):
         for document in (base / folder).glob("*.md"):
             for link in re.findall(r"\[[^\]\n]+\]\(([^)]+)\)", read(document)):
                 if re.match(r"\w+:", link):
