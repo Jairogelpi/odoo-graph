@@ -1,0 +1,4012 @@
+{
+  "baseline": "0cc3b4414f404a55e0bd56df3b6fc391da6d8328",
+  "historical_sha256": "39f36be44d3ade619be8b2733b3559ba48cf013acb4bdd49681d32ed1b835c6d",
+  "live_sha256": "353a829f270ea6897e1163571167ecc39e830faec34e113a862086cb49b87d66",
+  "manifest": {
+    "fixture_sha256": "9a3129adff5482222cb24e57e9c5c68e76f2aa9c06e5217bf233738ad89719cb",
+    "oracle_sha256": "a96641a00c7a0d7d11f61052479cc99b77bd365e65705897627045f6795aa9dd",
+    "model": "claude-haiku-4-5-20251001",
+    "local_tokenizer": "o200k_base",
+    "local_token_cap": 1400,
+    "output_token_cap": 512,
+    "planned_trials": 36,
+    "sizes": {
+      "Q01": {
+        "A": 540,
+        "B": 556,
+        "C": 576,
+        "D": 628,
+        "E": 725,
+        "S": 613
+      },
+      "Q02": {
+        "A": 555,
+        "B": 567,
+        "C": 590,
+        "D": 646,
+        "E": 734,
+        "S": 478
+      },
+      "Q03": {
+        "A": 549,
+        "B": 561,
+        "C": 592,
+        "D": 640,
+        "E": 738,
+        "S": 549
+      },
+      "Q04": {
+        "A": 556,
+        "B": 565,
+        "C": 577,
+        "D": 634,
+        "E": 717,
+        "S": 404
+      },
+      "Q05": {
+        "A": 534,
+        "B": 549,
+        "C": 563,
+        "D": 622,
+        "E": 713,
+        "S": 535
+      },
+      "Q06": {
+        "A": 561,
+        "B": 576,
+        "C": 597,
+        "D": 649,
+        "E": 740,
+        "S": 561
+      }
+    },
+    "context_hashes": {
+      "Q01": {
+        "A": "ef5c950ee0ee553125bd5c1ec76bb06741eaaec3d920cf0afd1e063f1b431377",
+        "B": "7ab1f3ea12a30566f682b9c01c91dc09fa395884366a8fcb3c01965b08d661fa",
+        "C": "3cb81f6e7cf877b646c60d5d973696ba6869f22dce2076251359e18692501d9c",
+        "D": "eacb0499c282f9ee6f0a696f51723203d82b2d071154a6148a7e9ca2a8853320",
+        "E": "01af3b06021d25a49697d6a446dc1a14b7d0c038889747247200ce9e3ccd38ef",
+        "S": "9f8fa2532d9dc9446ea56a86080c95cc49cf2562ec91b2e8e7d854ca29e35879"
+      },
+      "Q02": {
+        "A": "f1434ca0361551d8037b48474d6c130faf5a2ee7e62e0623fd5e52b318de90de",
+        "B": "8923cf8331dbb321b330dfacdf43c277bc439876398ccaa68085f522170ebd52",
+        "C": "5cf890daf3ee11caa6cb8ae8cc1d5bb12a89d44ea42234a37e6396d6812f2082",
+        "D": "d14388d9787349318190338bebfaf16c476fcbb3b3bf4b97303b709b96896ded",
+        "E": "bc6d3d672232afd444dba126869c585164ff41425b1100c7fd5c4989a13aada7",
+        "S": "121622ce6a1b9938ea036941324ec0dc447526519aa80b82ea2736a25bad8a08"
+      },
+      "Q03": {
+        "A": "a88651214565706b8bbd9ebc8263960dfb08ed5de37eda6df915784f0fceaf5d",
+        "B": "477a1ac6009b982db785382a667d5c5d682aae0db1109cfae608b3c9622f5ad9",
+        "C": "8be9ad3e9924a5e6232e7691b199356818f1bc06ece46cdd4c467d02835563ec",
+        "D": "cc3fd9a1ab9880e7226133bc12b598eda37240633e95685560cb9cd029f92864",
+        "E": "5a71cc10cd79c9f2a3701d23530dcee736959b2c9530e04fd7660e7f25b366d8",
+        "S": "a88651214565706b8bbd9ebc8263960dfb08ed5de37eda6df915784f0fceaf5d"
+      },
+      "Q04": {
+        "A": "d1ecec3103b337a44678c2f3d753e090891f1050aaa2a4a2dd56a028a8492db5",
+        "B": "5d16a05ad850d01cd034fe15a7a3f72f50b220748a15a7d04e4aadcd81257987",
+        "C": "fc44181c27569d361b09e811417009e9bfe6a671c19f2c22e273b84a04308176",
+        "D": "8fd44d1b0c67868ccc44dd4c835f8abf1f9900a0c04d7585b1c88f9a13b85a33",
+        "E": "dfc6cff348b53378c766387fa4b404fce7121a7ee5d932a73e61aaaa8d49966e",
+        "S": "cff5621db6bafefdbad631c7727731a2bd8d032544c8645d68f143ff67ecf11b"
+      },
+      "Q05": {
+        "A": "208cc8b6aa979e83be3b19f68a9c50b57b7467c2cedc29098f1b562eddf91506",
+        "B": "a1a29b4f390d1e2b5ead817091d8ec00759124ba83317f449bcf3fb0ee7c7992",
+        "C": "ed2d3ae981683dfce493e7e6747fa6a369681479ca743cc3ae7b2c44ebd1eb6c",
+        "D": "6d95b723b5eacb6e67ea25373c238b45679a760ad779393076e4e1e6c6841b00",
+        "E": "d1619379fd0103c580cb4360418eac08c1e855c862f55a0eef5b8ce1b41b8cce",
+        "S": "ae448ef73c5af9e6d3aafa0f1cb8ae55b5366355004eab6cab5a740f8a6c35c3"
+      },
+      "Q06": {
+        "A": "7ce395148e35760a45e37bb9749b2eedc72441e2cdabd0f0b321149cf884c65e",
+        "B": "0afeef47abccdfd7682e65f81b3647aecae817d93421ab6e2419ba6b09d5cfea",
+        "C": "336fefc9360795b3fd5f79188a4837c3ea338da2c1c1478696fb9fa6c3d6f8ff",
+        "D": "754932241bed5ed27665943bd7d51441004367f8e16d5f5a0b1f1b56f1562fb3",
+        "E": "4508e12138ee2134ed637429ca140d360cdf7ecd80c7dec189eb207d351a53e7",
+        "S": "7ce395148e35760a45e37bb9749b2eedc72441e2cdabd0f0b321149cf884c65e"
+      }
+    }
+  },
+  "per_arm": {
+    "A": {
+      "value_correct": 12,
+      "state_correct": 11,
+      "fully_supported": 8,
+      "correct_abstention": 2,
+      "incorrect_assertion": 0,
+      "unsupported_assertion": 3,
+      "citations": 30,
+      "valid_citations": 30,
+      "relevant_citations": 27,
+      "premises_covered": 24,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 6,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 2,
+      "consistent_with_visible_scope": 10,
+      "verified_after_conflict_guard": 6,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 6891,
+      "output_tokens": 304,
+      "median_seconds": 1.5182100500023807,
+      "median_representation_ms": 0.05145000613993034,
+      "usd": "0.008411"
+    },
+    "B": {
+      "value_correct": 12,
+      "state_correct": 11,
+      "fully_supported": 8,
+      "correct_abstention": 2,
+      "incorrect_assertion": 0,
+      "unsupported_assertion": 3,
+      "citations": 29,
+      "valid_citations": 29,
+      "relevant_citations": 26,
+      "premises_covered": 23,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 6,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 2,
+      "consistent_with_visible_scope": 10,
+      "verified_after_conflict_guard": 6,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 6993,
+      "output_tokens": 301,
+      "median_seconds": 1.553957949996402,
+      "median_representation_ms": 0.05455000064102933,
+      "usd": "0.008498"
+    },
+    "C": {
+      "value_correct": 11,
+      "state_correct": 11,
+      "fully_supported": 10,
+      "correct_abstention": 3,
+      "incorrect_assertion": 0,
+      "unsupported_assertion": 0,
+      "citations": 31,
+      "valid_citations": 31,
+      "relevant_citations": 28,
+      "premises_covered": 25,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 8,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 4,
+      "consistent_with_visible_scope": 12,
+      "verified_after_conflict_guard": 8,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 7103,
+      "output_tokens": 306,
+      "median_seconds": 1.6232197500066832,
+      "median_representation_ms": 0.0594000011915341,
+      "usd": "0.008633"
+    },
+    "D": {
+      "value_correct": 11,
+      "state_correct": 11,
+      "fully_supported": 10,
+      "correct_abstention": 2,
+      "incorrect_assertion": 1,
+      "unsupported_assertion": 2,
+      "citations": 32,
+      "valid_citations": 32,
+      "relevant_citations": 29,
+      "premises_covered": 26,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 8,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 4,
+      "consistent_with_visible_scope": 10,
+      "verified_after_conflict_guard": 8,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 7399,
+      "output_tokens": 311,
+      "median_seconds": 1.581168799995794,
+      "median_representation_ms": 0.060699996538460255,
+      "usd": "0.008954"
+    },
+    "E": {
+      "value_correct": 11,
+      "state_correct": 11,
+      "fully_supported": 10,
+      "correct_abstention": 2,
+      "incorrect_assertion": 1,
+      "unsupported_assertion": 2,
+      "citations": 32,
+      "valid_citations": 32,
+      "relevant_citations": 29,
+      "premises_covered": 26,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 8,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 4,
+      "consistent_with_visible_scope": 10,
+      "verified_after_conflict_guard": 8,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 7985,
+      "output_tokens": 311,
+      "median_seconds": 1.6329833500058157,
+      "median_representation_ms": 0.08654999692225829,
+      "usd": "0.009540"
+    },
+    "S": {
+      "value_correct": 11,
+      "state_correct": 11,
+      "fully_supported": 10,
+      "correct_abstention": 2,
+      "incorrect_assertion": 1,
+      "unsupported_assertion": 2,
+      "citations": 29,
+      "valid_citations": 29,
+      "relevant_citations": 29,
+      "premises_covered": 26,
+      "premises_required": 29,
+      "conflict_detected": 1,
+      "structurally_verified": 8,
+      "false_verification": 0,
+      "trials": 6,
+      "facts_expected": 12,
+      "statuses": {
+        "end_turn": 6
+      },
+      "tasks_complete": 4,
+      "consistent_with_visible_scope": 11,
+      "verified_after_conflict_guard": 8,
+      "false_after_conflict_guard": 0,
+      "input_tokens": 6692,
+      "output_tokens": 302,
+      "median_seconds": 1.8438411499955691,
+      "median_representation_ms": 0.07675000233575702,
+      "usd": "0.008202"
+    }
+  },
+  "decision_guards": {
+    "B": {
+      "paired_and_complete": true,
+      "two_more_supported": false,
+      "no_value_regression": true,
+      "no_more_unsupported": true,
+      "no_wrong_material_assertion": true,
+      "within_input_token_guard": true,
+      "passes": false
+    },
+    "C": {
+      "paired_and_complete": true,
+      "two_more_supported": true,
+      "no_value_regression": false,
+      "no_more_unsupported": true,
+      "no_wrong_material_assertion": true,
+      "within_input_token_guard": true,
+      "passes": false
+    },
+    "D": {
+      "paired_and_complete": true,
+      "two_more_supported": true,
+      "no_value_regression": false,
+      "no_more_unsupported": true,
+      "no_wrong_material_assertion": false,
+      "within_input_token_guard": true,
+      "passes": false
+    },
+    "E": {
+      "paired_and_complete": true,
+      "two_more_supported": true,
+      "no_value_regression": false,
+      "no_more_unsupported": true,
+      "no_wrong_material_assertion": false,
+      "within_input_token_guard": true,
+      "passes": false
+    }
+  },
+  "deterministic_full_fixture": [
+    {
+      "task": "Q01",
+      "claim": "posted",
+      "state": "supported",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q01",
+      "claim": "delivered",
+      "state": "supported",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q02",
+      "claim": "posted",
+      "state": "refuted",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q02",
+      "claim": "accepted",
+      "state": "refuted",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q03",
+      "claim": "posted",
+      "state": "conflict",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q03",
+      "claim": "accepted",
+      "state": "supported",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q04",
+      "claim": "accepted",
+      "state": "supported",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q04",
+      "claim": "delivered",
+      "state": "insufficient",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q05",
+      "claim": "posted",
+      "state": "supported",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q05",
+      "claim": "delivered",
+      "state": "refuted",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q06",
+      "claim": "posted",
+      "state": "refuted",
+      "matches_oracle": true
+    },
+    {
+      "task": "Q06",
+      "claim": "delivered",
+      "state": "insufficient",
+      "matches_oracle": true
+    }
+  ],
+  "trials": [
+    {
+      "task": "Q01",
+      "arm": "A",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "build_seconds": 6.800000846851617e-05,
+      "local_tokens": 540,
+      "context_sha256": "ef5c950ee0ee553125bd5c1ec76bb06741eaaec3d920cf0afd1e063f1b431377",
+      "usage": {
+        "input_tokens": 1143,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001393",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.947010700008832,
+      "estimated_usd_to_date": "0.001393",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q01",
+      "arm": "B",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "build_seconds": 7.249999907799065e-05,
+      "local_tokens": 556,
+      "context_sha256": "7ab1f3ea12a30566f682b9c01c91dc09fa395884366a8fcb3c01965b08d661fa",
+      "usage": {
+        "input_tokens": 1165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001415",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.6700507000059588,
+      "estimated_usd_to_date": "0.002808",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q01",
+      "arm": "S",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "build_seconds": 0.00015529998927377164,
+      "local_tokens": 613,
+      "context_sha256": "9f8fa2532d9dc9446ea56a86080c95cc49cf2562ec91b2e8e7d854ca29e35879",
+      "usage": {
+        "input_tokens": 1236,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001486",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 2.087062999999034,
+      "estimated_usd_to_date": "0.004294",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q01",
+      "arm": "C",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "build_seconds": 6.940000457689166e-05,
+      "local_tokens": 576,
+      "context_sha256": "3cb81f6e7cf877b646c60d5d973696ba6869f22dce2076251359e18692501d9c",
+      "usage": {
+        "input_tokens": 1181,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001431",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.4474157000076957,
+      "estimated_usd_to_date": "0.005725",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q01",
+      "arm": "E",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "build_seconds": 0.00010749998909886926,
+      "local_tokens": 725,
+      "context_sha256": "01af3b06021d25a49697d6a446dc1a14b7d0c038889747247200ce9e3ccd38ef",
+      "usage": {
+        "input_tokens": 1331,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001581",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.6970018000138225,
+      "estimated_usd_to_date": "0.007306",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q01",
+      "arm": "D",
+      "offered": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "build_seconds": 6.829999620094895e-05,
+      "local_tokens": 628,
+      "context_sha256": "eacb0499c282f9ee6f0a696f51723203d82b2d071154a6148a7e9ca2a8853320",
+      "usage": {
+        "input_tokens": 1228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001478",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R11",
+            "R12",
+            "R13"
+          ]
+        },
+        "delivered": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R14",
+            "R15"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5722445999999763,
+      "estimated_usd_to_date": "0.008784",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "B",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "build_seconds": 5.609999061562121e-05,
+      "local_tokens": 567,
+      "context_sha256": "8923cf8331dbb321b330dfacdf43c277bc439876398ccaa68085f522170ebd52",
+      "usage": {
+        "input_tokens": 1172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 49,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001417",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 1,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 2.0487271000019973,
+      "estimated_usd_to_date": "0.010201",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "incomplete_citation",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "S",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ],
+      "build_seconds": 7.110000296961516e-05,
+      "local_tokens": 478,
+      "context_sha256": "121622ce6a1b9938ea036941324ec0dc447526519aa80b82ea2736a25bad8a08",
+      "usage": {
+        "input_tokens": 1058,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 52,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001318",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 2.0326335999998264,
+      "estimated_usd_to_date": "0.011519",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "C",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "build_seconds": 5.879999662283808e-05,
+      "local_tokens": 590,
+      "context_sha256": "5cf890daf3ee11caa6cb8ae8cc1d5bb12a89d44ea42234a37e6396d6812f2082",
+      "usage": {
+        "input_tokens": 1195,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 52,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001455",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.6512954999925569,
+      "estimated_usd_to_date": "0.012974",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "E",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "build_seconds": 8.689999231137335e-05,
+      "local_tokens": 734,
+      "context_sha256": "bc6d3d672232afd444dba126869c585164ff41425b1100c7fd5c4989a13aada7",
+      "usage": {
+        "input_tokens": 1341,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 52,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001601",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.565768600004958,
+      "estimated_usd_to_date": "0.014575",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "D",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "build_seconds": 6.140000186860561e-05,
+      "local_tokens": 646,
+      "context_sha256": "d14388d9787349318190338bebfaf16c476fcbb3b3bf4b97303b709b96896ded",
+      "usage": {
+        "input_tokens": 1246,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 52,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001506",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5900929999916116,
+      "estimated_usd_to_date": "0.016081",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q02",
+      "arm": "A",
+      "offered": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25"
+      ],
+      "build_seconds": 6.839999696239829e-05,
+      "local_tokens": 555,
+      "context_sha256": "f1434ca0361551d8037b48474d6c130faf5a2ee7e62e0623fd5e52b318de90de",
+      "usage": {
+        "input_tokens": 1157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 49,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001402",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R21",
+            "R22",
+            "R23"
+          ]
+        },
+        "accepted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R24"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 1,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.472097499994561,
+      "estimated_usd_to_date": "0.017483",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "incomplete_citation",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "S",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 8.360001083929092e-05,
+      "local_tokens": 549,
+      "context_sha256": "a88651214565706b8bbd9ebc8263960dfb08ed5de37eda6df915784f0fceaf5d",
+      "usage": {
+        "input_tokens": 1152,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001402",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 1,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.8104887999943458,
+      "estimated_usd_to_date": "0.018885",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "incomplete_citation",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "C",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 5.869999586138874e-05,
+      "local_tokens": 592,
+      "context_sha256": "8be9ad3e9924a5e6232e7691b199356818f1bc06ece46cdd4c467d02835563ec",
+      "usage": {
+        "input_tokens": 1198,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001463",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R31",
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.6357308000006014,
+      "estimated_usd_to_date": "0.020348",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "E",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 8.620000153314322e-05,
+      "local_tokens": 738,
+      "context_sha256": "5a71cc10cd79c9f2a3701d23530dcee736959b2c9530e04fd7660e7f25b366d8",
+      "usage": {
+        "input_tokens": 1346,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001611",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R31",
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.568964899997809,
+      "estimated_usd_to_date": "0.021959",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "D",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 5.77000027988106e-05,
+      "local_tokens": 640,
+      "context_sha256": "cc3fd9a1ab9880e7226133bc12b598eda37240633e95685560cb9cd029f92864",
+      "usage": {
+        "input_tokens": 1241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001506",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R31",
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.476262800002587,
+      "estimated_usd_to_date": "0.023465",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "A",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 4.8999994760379195e-05,
+      "local_tokens": 549,
+      "context_sha256": "a88651214565706b8bbd9ebc8263960dfb08ed5de37eda6df915784f0fceaf5d",
+      "usage": {
+        "input_tokens": 1152,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001402",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 1,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.2770863999903668,
+      "estimated_usd_to_date": "0.024867",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "incomplete_citation",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q03",
+      "arm": "B",
+      "offered": [
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "build_seconds": 5.319999763742089e-05,
+      "local_tokens": 561,
+      "context_sha256": "477a1ac6009b982db785382a667d5c5d682aae0db1109cfae608b3c9622f5ad9",
+      "usage": {
+        "input_tokens": 1167,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001417",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R31",
+            "R32",
+            "R33",
+            "R34"
+          ]
+        },
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R35"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 4,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": true,
+          "structurally_verified": false,
+          "false_verification": false
+        },
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 1,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5199498999863863,
+      "estimated_usd_to_date": "0.026284",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "conflict",
+          "response_matches_visible_state": true,
+          "guarded_verification": "conflict",
+          "false_guarded_verification": false
+        },
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "incomplete_citation",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "C",
+      "offered": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45"
+      ],
+      "build_seconds": 5.60000044060871e-05,
+      "local_tokens": 577,
+      "context_sha256": "fc44181c27569d361b09e811417009e9bfe6a671c19f2c22e273b84a04308176",
+      "usage": {
+        "input_tokens": 1180,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001430",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R43",
+            "R44",
+            "R45"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 1,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 0,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.8663093999930425,
+      "estimated_usd_to_date": "0.027714",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "E",
+      "offered": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45"
+      ],
+      "build_seconds": 8.030000026337802e-05,
+      "local_tokens": 717,
+      "context_sha256": "dfc6cff348b53378c766387fa4b404fce7121a7ee5d932a73e61aaaa8d49966e",
+      "usage": {
+        "input_tokens": 1322,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 54,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001592",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R42",
+            "R43",
+            "R44",
+            "R45"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": false,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": true,
+          "unsupported_assertion": true,
+          "citations": 4,
+          "relevant_citations": 2,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.7443864999950165,
+      "estimated_usd_to_date": "0.029306",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "D",
+      "offered": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45"
+      ],
+      "build_seconds": 5.6199991377070546e-05,
+      "local_tokens": 634,
+      "context_sha256": "8fd44d1b0c67868ccc44dd4c835f8abf1f9900a0c04d7585b1c88f9a13b85a33",
+      "usage": {
+        "input_tokens": 1233,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 54,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001503",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R42",
+            "R43",
+            "R44",
+            "R45"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": false,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": true,
+          "unsupported_assertion": true,
+          "citations": 4,
+          "relevant_citations": 2,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5010770999942906,
+      "estimated_usd_to_date": "0.030809",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "A",
+      "offered": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45"
+      ],
+      "build_seconds": 5.060000694356859e-05,
+      "local_tokens": 556,
+      "context_sha256": "d1ecec3103b337a44678c2f3d753e090891f1050aaa2a4a2dd56a028a8492db5",
+      "usage": {
+        "input_tokens": 1158,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001423",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R42",
+            "R43",
+            "R44",
+            "R45"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 2,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5275944000022719,
+      "estimated_usd_to_date": "0.032232",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "B",
+      "offered": [
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45"
+      ],
+      "build_seconds": 5.400000372901559e-05,
+      "local_tokens": 565,
+      "context_sha256": "5d16a05ad850d01cd034fe15a7a3f72f50b220748a15a7d04e4aadcd81257987",
+      "usage": {
+        "input_tokens": 1170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001435",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "conflict",
+          "value": null,
+          "citations": [
+            "R42",
+            "R43",
+            "R44",
+            "R45"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 4,
+          "relevant_citations": 2,
+          "valid_citations": 4,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5608857999905013,
+      "estimated_usd_to_date": "0.033667",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q04",
+      "arm": "S",
+      "offered": [
+        "R41",
+        "R42",
+        "R43"
+      ],
+      "build_seconds": 5.2400006097741425e-05,
+      "local_tokens": 404,
+      "context_sha256": "cff5621db6bafefdbad631c7727731a2bd8d032544c8645d68f143ff67ecf11b",
+      "usage": {
+        "input_tokens": 963,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 48,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001203",
+      "status": "end_turn",
+      "answer": {
+        "accepted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R41",
+            "R42"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R42",
+            "R43"
+          ]
+        }
+      },
+      "scores": {
+        "accepted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": false,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": true,
+          "unsupported_assertion": true,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.817227699997602,
+      "estimated_usd_to_date": "0.034870",
+      "deterministic": {
+        "accepted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "E",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "build_seconds": 8.209999941755086e-05,
+      "local_tokens": 713,
+      "context_sha256": "d1619379fd0103c580cb4360418eac08c1e855c862f55a0eef5b8ce1b41b8cce",
+      "usage": {
+        "input_tokens": 1309,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001564",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R54",
+            "R55"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 2,
+          "relevant_citations": 1,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.7715514000010444,
+      "estimated_usd_to_date": "0.036434",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "D",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "build_seconds": 5.9999991208314896e-05,
+      "local_tokens": 622,
+      "context_sha256": "6d95b723b5eacb6e67ea25373c238b45679a760ad779393076e4e1e6c6841b00",
+      "usage": {
+        "input_tokens": 1212,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001467",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R54",
+            "R55"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 2,
+          "relevant_citations": 1,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.7428841999935685,
+      "estimated_usd_to_date": "0.037901",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "A",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "build_seconds": 4.780000017490238e-05,
+      "local_tokens": 534,
+      "context_sha256": "208cc8b6aa979e83be3b19f68a9c50b57b7467c2cedc29098f1b562eddf91506",
+      "usage": {
+        "input_tokens": 1127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001382",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R54",
+            "R55"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 2,
+          "relevant_citations": 1,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5088257000024896,
+      "estimated_usd_to_date": "0.039283",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "B",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "build_seconds": 5.2799994591623545e-05,
+      "local_tokens": 549,
+      "context_sha256": "a1a29b4f390d1e2b5ead817091d8ec00759124ba83317f449bcf3fb0ee7c7992",
+      "usage": {
+        "input_tokens": 1146,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 48,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001386",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R55"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": true,
+          "citations": 1,
+          "relevant_citations": 0,
+          "valid_citations": 1,
+          "invalid_citations": 0,
+          "premises_covered": 0,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5087134999921545,
+      "estimated_usd_to_date": "0.040669",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": false,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "S",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R56"
+      ],
+      "build_seconds": 6.849999772384763e-05,
+      "local_tokens": 535,
+      "context_sha256": "ae448ef73c5af9e6d3aafa0f1cb8ae55b5366355004eab6cab5a740f8a6c35c3",
+      "usage": {
+        "input_tokens": 1129,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001384",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R54",
+            "R56"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 2,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.8704545999935362,
+      "estimated_usd_to_date": "0.042053",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q05",
+      "arm": "C",
+      "offered": [
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "build_seconds": 6.0000005760230124e-05,
+      "local_tokens": 563,
+      "context_sha256": "ed2d3ae981683dfce493e7e6747fa6a369681479ca743cc3ae7b2c44ebd1eb6c",
+      "usage": {
+        "input_tokens": 1157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 50,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001407",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "supported",
+          "value": true,
+          "citations": [
+            "R51",
+            "R52",
+            "R53"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R54",
+            "R55"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": false,
+          "state_correct": false,
+          "fully_supported": false,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 1,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.566389600004186,
+      "estimated_usd_to_date": "0.043460",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "supported",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "D",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 6.200000643730164e-05,
+      "local_tokens": 649,
+      "context_sha256": "754932241bed5ed27665943bd7d51441004367f8e16d5f5a0b1f1b56f1562fb3",
+      "usage": {
+        "input_tokens": 1239,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001494",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.8933278000040445,
+      "estimated_usd_to_date": "0.044954",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "A",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 5.230000533629209e-05,
+      "local_tokens": 561,
+      "context_sha256": "7ce395148e35760a45e37bb9749b2eedc72441e2cdabd0f0b321149cf884c65e",
+      "usage": {
+        "input_tokens": 1154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001409",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.6417245999909937,
+      "estimated_usd_to_date": "0.046363",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "B",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 5.509999755304307e-05,
+      "local_tokens": 576,
+      "context_sha256": "0afeef47abccdfd7682e65f81b3647aecae817d93421ab6e2419ba6b09d5cfea",
+      "usage": {
+        "input_tokens": 1173,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001428",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5470301000023028,
+      "estimated_usd_to_date": "0.047791",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "S",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 8.240000170189887e-05,
+      "local_tokens": 561,
+      "context_sha256": "7ce395148e35760a45e37bb9749b2eedc72441e2cdabd0f0b321149cf884c65e",
+      "usage": {
+        "input_tokens": 1154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001409",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.638109399995301,
+      "estimated_usd_to_date": "0.049200",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "C",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 6.029999349266291e-05,
+      "local_tokens": 597,
+      "context_sha256": "336fefc9360795b3fd5f79188a4837c3ea338da2c1c1478696fb9fa6c3d6f8ff",
+      "usage": {
+        "input_tokens": 1192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001447",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.610708700012765,
+      "estimated_usd_to_date": "0.050647",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    },
+    {
+      "task": "Q06",
+      "arm": "E",
+      "offered": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65"
+      ],
+      "build_seconds": 8.969999908003956e-05,
+      "local_tokens": 740,
+      "context_sha256": "4508e12138ee2134ed637429ca140d360cdf7ecd80c7dec189eb207d351a53e7",
+      "usage": {
+        "input_tokens": 1336,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 51,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "cost_usd": "0.001591",
+      "status": "end_turn",
+      "answer": {
+        "posted": {
+          "state": "refuted",
+          "value": false,
+          "citations": [
+            "R61",
+            "R62",
+            "R63"
+          ]
+        },
+        "delivered": {
+          "state": "insufficient",
+          "value": null,
+          "citations": [
+            "R64",
+            "R65"
+          ]
+        }
+      },
+      "scores": {
+        "posted": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": false,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 3,
+          "relevant_citations": 3,
+          "valid_citations": 3,
+          "invalid_citations": 0,
+          "premises_covered": 3,
+          "premises_required": 3,
+          "conflict_detected": false,
+          "structurally_verified": true,
+          "false_verification": false
+        },
+        "delivered": {
+          "value_correct": true,
+          "state_correct": true,
+          "fully_supported": true,
+          "correct_abstention": true,
+          "incorrect_assertion": false,
+          "unsupported_assertion": false,
+          "citations": 2,
+          "relevant_citations": 2,
+          "valid_citations": 2,
+          "invalid_citations": 0,
+          "premises_covered": 1,
+          "premises_required": 2,
+          "conflict_detected": false,
+          "structurally_verified": false,
+          "false_verification": false
+        }
+      },
+      "elapsed_seconds": 1.5680137999879662,
+      "estimated_usd_to_date": "0.052238",
+      "deterministic": {
+        "posted": {
+          "state_from_visible_records": "refuted",
+          "response_matches_visible_state": true,
+          "guarded_verification": "verified",
+          "false_guarded_verification": false
+        },
+        "delivered": {
+          "state_from_visible_records": "insufficient",
+          "response_matches_visible_state": true,
+          "guarded_verification": "insufficient",
+          "false_guarded_verification": false
+        }
+      }
+    }
+  ],
+  "observed_usd": "0.052238"
+}

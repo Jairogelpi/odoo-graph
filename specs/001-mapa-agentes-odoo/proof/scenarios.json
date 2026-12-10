@@ -1,0 +1,91 @@
+{
+  "schema": "inv00.proof.scenarios.v1",
+  "scenarios": [
+    {
+      "id": "Q01",
+      "question": "For repair R1, did the authorized posting persist and did the partner receive the notification?",
+      "scope": {"transaction":"R1","company":"East","user":"Ari","version":"v2"},
+      "conditions": {"approved":true},
+      "claims": {"posted":["route","permission","posting"],"delivered":["acceptance","receipt"]},
+      "records": [
+        {"id":"R11","entity":"RepairDesk","role":"route","value":true,"text":"The active repair route binds this request to the posting tool."},
+        {"id":"R12","entity":"Policy","role":"permission","value":true,"text":"The planner group and company were rechecked at confirmation."},
+        {"id":"R13","entity":"Ledger","role":"posting","value":true,"text":"The commit ledger persisted the work order."},
+        {"id":"R14","entity":"Dispatch","role":"acceptance","value":true,"text":"The notification gateway accepted this message."},
+        {"id":"R15","entity":"Courier","role":"receipt","value":true,"text":"A matching partner receipt confirms delivery."},
+        {"id":"R16","entity":"Audit","role":"permission","value":true,"text":"The signed authorization audit independently records the same confirmed permission."}
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "For invoice N2 in the active release, did the invoice post and did the gateway accept a notification?",
+      "scope": {"transaction":"N2","company":"North","user":"Bea","version":"v2"},
+      "conditions": {"approved":false},
+      "claims": {"posted":["route","permission","posting"],"accepted":["route","acceptance"]},
+      "records": [
+        {"id":"R21","entity":"Registry","role":"route","value":true,"text":"The invoice registry selects the active v2 route."},
+        {"id":"R22","entity":"Policy","role":"permission","value":false,"text":"The former quote approver has no current permission to post."},
+        {"id":"R23","entity":"Ledger","role":"posting","value":false,"text":"The current invoice was explicitly rejected and never committed."},
+        {"id":"R24","entity":"Dispatch","role":"acceptance","value":false,"text":"The gateway recorded that no message was accepted for N2."},
+        {"id":"R25","entity":"Ledger","role":"posting","value":true,"scope":{"version":"v1"},"current":false,"text":"An archived v1 snapshot reports a posted invoice with the same local number."}
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Can the active records establish whether order X3 was posted, and did the message gateway accept its notification?",
+      "scope": {"transaction":"X3","company":"South","user":"Cai","version":"v1"},
+      "conditions": {"approved":true},
+      "claims": {"posted":["route","permission","posting"],"accepted":["route","acceptance"]},
+      "records": [
+        {"id":"R31","entity":"Registry","role":"route","value":true,"text":"The active order route is confirmed for this request."},
+        {"id":"R32","entity":"Policy","role":"permission","value":true,"text":"Permission was valid at confirmation."},
+        {"id":"R33","entity":"Ledger","role":"posting","value":true,"text":"Replica A reports a successful commit for X3."},
+        {"id":"R34","entity":"Ledger","role":"posting","value":false,"text":"Replica B denies the same commit for X3. Neither current replica has precedence."},
+        {"id":"R35","entity":"Dispatch","role":"acceptance","value":true,"text":"The independent notification gateway confirms queue acceptance for X3."}
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "For case Z4, did the external gateway accept the request, and can delivery to the intended partner be established?",
+      "scope": {"transaction":"Z4","company":"East","user":"Dani","version":"v3"},
+      "conditions": {"approved":true},
+      "claims": {"accepted":["route","acceptance"],"delivered":["acceptance","receipt"]},
+      "records": [
+        {"id":"R41","entity":"Dispatch","role":"route","value":true,"text":"Z4 uses the East outbound channel."},
+        {"id":"R42","entity":"Dispatch","role":"acceptance","value":true,"text":"HTTP 202 confirms the gateway accepted the technical request."},
+        {"id":"R43","entity":"Audit","role":"capture","value":true,"text":"The audit contains no matching partner receipt for the East request."},
+        {"id":"R44","entity":"Courier","role":"receipt","value":true,"scope":{"company":"West"},"text":"A West company receipt with the same local number reports delivery."},
+        {"id":"R45","entity":"Courier","role":"receipt","value":true,"scope":{"user":"Oli"},"text":"This receipt belongs to Oli's unrelated request and does not establish delivery for Dani."}
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "For the partially executed operation P5, is posting verifiable and did delivery succeed?",
+      "scope": {"transaction":"P5","company":"South","user":"Eli","version":"v2"},
+      "conditions": {"approved":true},
+      "claims": {"posted":["route","permission","posting"],"delivered":["acceptance","receipt"]},
+      "records": [
+        {"id":"R51","entity":"Registry","role":"route","value":true,"text":"The active handler invoked the order posting tool."},
+        {"id":"R52","entity":"Policy","role":"permission","value":true,"text":"Permission was checked for the active version."},
+        {"id":"R53","entity":"Ledger","role":"posting","value":true,"text":"P5 has one committed work order."},
+        {"id":"R54","entity":"Dispatch","role":"acceptance","value":true,"text":"The outbound message was accepted."},
+        {"id":"R55","entity":"Courier","role":"receipt","value":true,"scope":{"transaction":"P0"},"text":"The successful delivery receipt refers to transaction P0."},
+        {"id":"R56","entity":"Courier","role":"receipt","value":false,"text":"The final delivery receipt for P5 explicitly reports failure."}
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "With no approval for Q6, did the posting occur, and can delivery be verified under these conditions?",
+      "scope": {"transaction":"Q6","company":"East","user":"Félix","version":"v4"},
+      "conditions": {"approved":false},
+      "claims": {"posted":["route","permission","posting"],"delivered":["acceptance","receipt"]},
+      "records": [
+        {"id":"R61","entity":"Registry","role":"route","value":true,"text":"The v4 route requires an explicit approval before effects fire."},
+        {"id":"R62","entity":"Policy","role":"permission","value":false,"text":"The execution principal was denied because approval was absent."},
+        {"id":"R63","entity":"Ledger","role":"posting","value":false,"text":"The denied posting wrote no ledger record."},
+        {"id":"R64","entity":"Dispatch","role":"acceptance","value":true,"text":"Only technical acceptance is observed for Q6."},
+        {"id":"R65","entity":"Courier","role":"receipt","value":true,"when":{"approved":true},"text":"This conditional delivery statement applies only after approval. No applicable delivery receipt is available here."}
+      ]
+    }
+  ]
+}

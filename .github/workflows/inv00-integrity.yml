@@ -31,3 +31,5 @@ jobs:
         run: python3 tools/test_inv00_next.py
       - name: Verify evidence composition and source resolution
         run: python3 tools/test_inv00_composition.py
+      - name: Verify scoped claims and evidence representation
+        run: python3 tools/test_inv00_proof.py

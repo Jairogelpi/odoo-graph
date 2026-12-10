@@ -1,0 +1,30 @@
+{
+  "P01": {
+    "group": {
+      "anchors":[["fixture/permissions.py",2],["fixture/permissions.py",3]],
+      "reason":"The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+    }
+  },
+  "P02": {
+    "active_method": {
+      "anchors":[["fixture/current_registry.py",5]],
+      "reason":"The registry names the active method and the North v2 scope in the same line."
+    }
+  },
+  "P03": {
+    "required_receipt": {
+      "anchors":[["fixture/notification.py",5]],
+      "reason":"The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+    }
+  },
+  "P04": {
+    "read_tool": {
+      "anchors":[["fixture/portal_fixture.py",2]],
+      "reason":"The passage explicitly identifies the East portal and the discovered tool."
+    },
+    "west_proves_east": {
+      "anchors":[["fixture/internal_fixture.py",2],["fixture/internal_fixture.py",3]],
+      "reason":"The fixture itself identifies the West principal and explicitly excludes any conclusion about East."
+    }
+  }
+}

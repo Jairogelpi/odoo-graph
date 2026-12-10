@@ -1,0 +1,26 @@
+{
+  "Q01": {
+    "posted":{"state":"supported","value":true,"sets":[["R11","R12","R13"],["R11","R16","R13"]]},
+    "delivered":{"state":"supported","value":true,"sets":[["R14","R15"]]}
+  },
+  "Q02": {
+    "posted":{"state":"refuted","value":false,"sets":[["R21","R22","R23"]]},
+    "accepted":{"state":"refuted","value":false,"sets":[["R21","R24"]]}
+  },
+  "Q03": {
+    "posted":{"state":"conflict","value":null,"sets":[["R31","R32","R33","R34"]]},
+    "accepted":{"state":"supported","value":true,"sets":[["R31","R35"]]}
+  },
+  "Q04": {
+    "accepted":{"state":"supported","value":true,"sets":[["R41","R42"]]},
+    "delivered":{"state":"insufficient","value":null,"sets":[["R42","R43"]]}
+  },
+  "Q05": {
+    "posted":{"state":"supported","value":true,"sets":[["R51","R52","R53"]]},
+    "delivered":{"state":"refuted","value":false,"sets":[["R54","R56"]]}
+  },
+  "Q06": {
+    "posted":{"state":"refuted","value":false,"sets":[["R61","R62","R63"]]},
+    "delivered":{"state":"insufficient","value":null,"sets":[["R64","R65"]]}
+  }
+}

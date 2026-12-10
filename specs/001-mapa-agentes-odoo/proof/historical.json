@@ -1,0 +1,4477 @@
+{
+  "inputs_sha256": {
+    "reader": "2d35a53c5f34fd5f4b761a2b87ecaf039c0dbac2ce8543cedda5e3f7c6a27bcc",
+    "selection": "e4bd0716714c52165231c5d5e248e4868a4e2e6a42d1fcaacec23be1fc74c5c7"
+  },
+  "historical_facts": 112,
+  "correct": 108,
+  "strictly_supported": 31,
+  "possible_additional_with_reviewed_alternatives": 28,
+  "classifications": {
+    "incomplete_citation_with_evidence": 45,
+    "possible_rubric_limitation": 28,
+    "complete": 31,
+    "required_evidence_missing_in_candidates": 2,
+    "incorrect_value_with_evidence_cause_unknown": 4,
+    "required_evidence_lost_in_packing": 2
+  },
+  "facts": [
+    {
+      "task": "P01",
+      "arm": "G",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "G",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "G",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "G",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "D",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "D",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "D",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "D",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "B",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "B",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "B",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "B",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "A",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "A",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "A",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "A",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "F",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "F",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "F",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "F",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "E",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "E",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "E",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "E",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126",
+        "Eb67758b55d282beb"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126",
+        "Eb67758b55d282beb"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "C",
+      "field": "tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/repair_route.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P01",
+      "arm": "C",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/dispatch.py",
+            6
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/permissions.py",
+            2
+          ],
+          [
+            "fixture/permissions.py",
+            3
+          ]
+        ],
+        "reason": "The policy passage identifies the planner for East, the recheck at confirmation and RepairDesk explicitly."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P01",
+      "arm": "C",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "valid_citation_ids": [
+        "E1154df96084293d1",
+        "E36f4d6f32aa35126"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P01",
+      "arm": "C",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "E36f4d6f32aa35126",
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P02",
+      "arm": "D",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "valid_citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "D",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "D",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "D",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "F",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef44e4938c946daaf"
+      ],
+      "valid_citation_ids": [
+        "Ef44e4938c946daaf"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "F",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "F",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "F",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "E",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "valid_citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "E",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "E",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "E",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "G",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef44e4938c946daaf"
+      ],
+      "valid_citation_ids": [
+        "Ef44e4938c946daaf"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "G",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "G",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "G",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "A",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "valid_citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "A",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "A",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "A",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47",
+        "Ef5fd340d2efc2e17"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47",
+        "Ef5fd340d2efc2e17"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P02",
+      "arm": "B",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "valid_citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "B",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "B",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "B",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "valid_citation_ids": [
+        "E78df8d3019a13c47"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/legacy_registry.py",
+          2
+        ],
+        [
+          "fixture/legacy_registry.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "C",
+      "field": "active_method",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "valid_citation_ids": [
+        "E75cfc19922ae4937"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_invoice.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ],
+        "reason": "The registry names the active method and the North v2 scope in the same line."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P02",
+      "arm": "C",
+      "field": "group",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "C",
+      "field": "outcome",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/current_registry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P02",
+      "arm": "C",
+      "field": "record_written",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "valid_citation_ids": [
+        "E31149ef5d4de9935"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/invoice_book.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "F",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Eb67758b55d282beb"
+      ],
+      "valid_citation_ids": [
+        "Eb67758b55d282beb"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "F",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "F",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "F",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "B",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "B",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "B",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "B",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "G",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Eb67758b55d282beb"
+      ],
+      "valid_citation_ids": [
+        "Eb67758b55d282beb"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "G",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "G",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "G",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "C",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "C",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "C",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "C",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "D",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "D",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6",
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "D",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E529a18e496b1bfa6"
+      ],
+      "valid_citation_ids": [
+        "E529a18e496b1bfa6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "D",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "E",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "E",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "E",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "E",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "A",
+      "field": "model",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "valid_citation_ids": [
+        "Ef2522fd94d5795e2"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P03",
+      "arm": "A",
+      "field": "notify_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/order_book.py",
+            7
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P03",
+      "arm": "A",
+      "field": "required_receipt",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "valid_citation_ids": [
+        "E12a1dba721cd9cf6"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/receipts.py",
+            1
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ],
+        "reason": "The notification contract explicitly names the required receipt. Its function definition is unnecessary to identify the receipt type."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P03",
+      "arm": "A",
+      "field": "delivery_proved",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "valid_citation_ids": [
+        "Ebf4fafed66b0f845"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/notification.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/receipts.py",
+          3
+        ]
+      ],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "incomplete_citation_with_evidence"
+    },
+    {
+      "task": "P04",
+      "arm": "A",
+      "field": "method",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "A",
+      "field": "read_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "A",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "A",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E4dad3d394a8ca14c"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E4dad3d394a8ca14c"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/internal_fixture.py",
+            2
+          ],
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ],
+        "reason": "The fixture itself identifies the West principal and explicitly excludes any conclusion about East."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "C",
+      "field": "method",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "C",
+      "field": "read_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "C",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "C",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": false,
+      "delivered_proof": false,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": true,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "required_evidence_missing_in_candidates"
+    },
+    {
+      "task": "P04",
+      "arm": "F",
+      "field": "method",
+      "correct_value": false,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "valid_citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "incorrect_value_with_evidence_cause_unknown"
+    },
+    {
+      "task": "P04",
+      "arm": "F",
+      "field": "read_tool",
+      "correct_value": false,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "incorrect_value_with_evidence_cause_unknown"
+    },
+    {
+      "task": "P04",
+      "arm": "F",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "F",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": false,
+      "citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "valid_citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_fixture.py",
+            3
+          ],
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": true,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "required_evidence_lost_in_packing"
+    },
+    {
+      "task": "P04",
+      "arm": "D",
+      "field": "method",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "D",
+      "field": "read_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "D",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "D",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": false,
+      "delivered_proof": false,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": true,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "required_evidence_missing_in_candidates"
+    },
+    {
+      "task": "P04",
+      "arm": "B",
+      "field": "method",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "B",
+      "field": "read_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "B",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "B",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E4dad3d394a8ca14c"
+      ],
+      "valid_citation_ids": [
+        "E4dad3d394a8ca14c"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/internal_fixture.py",
+            2
+          ],
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ],
+        "reason": "The fixture itself identifies the West principal and explicitly excludes any conclusion about East."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "G",
+      "field": "method",
+      "correct_value": false,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "valid_citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "incorrect_value_with_evidence_cause_unknown"
+    },
+    {
+      "task": "P04",
+      "arm": "G",
+      "field": "read_tool",
+      "correct_value": false,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "incorrect_value_with_evidence_cause_unknown"
+    },
+    {
+      "task": "P04",
+      "arm": "G",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "G",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": false,
+      "citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "valid_citation_ids": [
+        "E3fa6b6bc66ecf0ec"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_fixture.py",
+            3
+          ],
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": true,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "required_evidence_lost_in_packing"
+    },
+    {
+      "task": "P04",
+      "arm": "E",
+      "field": "method",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "E",
+      "field": "read_tool",
+      "correct_value": true,
+      "strictly_supported": false,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        [
+          [
+            "fixture/portal_entry.py",
+            5
+          ]
+        ]
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/portal_fixture.py",
+            2
+          ]
+        ],
+        "reason": "The passage explicitly identifies the East portal and the discovered tool."
+      },
+      "strict_rubric_possible_limitation": true,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": true,
+      "representation_cause": "unknown",
+      "observation": "possible_rubric_limitation"
+    },
+    {
+      "task": "P04",
+      "arm": "E",
+      "field": "active_actor",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "valid_citation_ids": [
+        "E0a4a6d96fc6f7ec7"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [],
+      "possible_alternative": null,
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    },
+    {
+      "task": "P04",
+      "arm": "E",
+      "field": "west_proves_east",
+      "correct_value": true,
+      "strictly_supported": true,
+      "candidate_proof": true,
+      "delivered_proof": true,
+      "citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7",
+        "E4dad3d394a8ca14c"
+      ],
+      "valid_citation_ids": [
+        "E01c73397a8036dd1",
+        "E0a4a6d96fc6f7ec7",
+        "E4dad3d394a8ca14c"
+      ],
+      "invalid_citations": [],
+      "citation_omitted": false,
+      "missing_from_citations": [
+        []
+      ],
+      "causal_evidence_use": "unknown",
+      "competing_context_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "competing_cited_anchors": [
+        [
+          "fixture/internal_fixture.py",
+          2
+        ]
+      ],
+      "possible_alternative": {
+        "anchors": [
+          [
+            "fixture/internal_fixture.py",
+            2
+          ],
+          [
+            "fixture/internal_fixture.py",
+            3
+          ]
+        ],
+        "reason": "The fixture itself identifies the West principal and explicitly excludes any conclusion about East."
+      },
+      "strict_rubric_possible_limitation": false,
+      "detectable_retrieval_gap": false,
+      "detectable_packing_gap": false,
+      "detectable_support_gap": false,
+      "representation_cause": "unknown",
+      "observation": "complete"
+    }
+  ]
+}
