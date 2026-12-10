@@ -35,3 +35,5 @@ jobs:
         run: python3 tools/test_inv00_proof.py
       - name: Verify business fact extraction and attribution guards
         run: python3 tools/test_inv00_business_facts.py
+      - name: Verify read-only execution projection and evidence links
+        run: python3 tools/test_inv00_vertical.py

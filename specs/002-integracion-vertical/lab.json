@@ -1,0 +1,235 @@
+{
+  "schema": "odoograph.vertical.lab.v1",
+  "database": "inv00_lab",
+  "build": "20.0+e-20261202",
+  "cases": [
+    {
+      "id": "sales_confirmed",
+      "model": "sale.order",
+      "record_id": "record-1",
+      "operation": "write",
+      "field": "client_order_ref",
+      "actor_id": "actor-1",
+      "company_id": "company-1",
+      "tx": "tx-1",
+      "before": {
+        "value": "fixture sales initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 1.900156
+      },
+      "target_value": "fixture sales approved",
+      "effective_access": true,
+      "error": null,
+      "staged": {
+        "value": "fixture sales approved",
+        "state": "draft",
+        "writer": "actor-1",
+        "row_xid": "tx-3"
+      },
+      "commit_called": true,
+      "witness_after": {
+        "value": "fixture sales approved",
+        "state": "draft",
+        "writer": "actor-1",
+        "row_xid": "tx-3",
+        "witness_ms": 1.062732
+      },
+      "source": "native laboratory experiment",
+      "family": "native_chat",
+      "agent_id": "agent-1",
+      "session_id": "session-1",
+      "call_id": 1,
+      "tool": "ai_tool_update_records",
+      "confirmation": "confirm_once",
+      "provider": "controlled completion",
+      "configuration": {
+        "company_id": "company-1",
+        "skill_id": "skill-1",
+        "scope": "synthetic tool only"
+      },
+      "capture_ms": 808.645213,
+      "external": {
+        "http_status": 202,
+        "receipt_matches": true,
+        "state": "unknown",
+        "scope": "loopback inbox receipt; no application witness"
+      }
+    },
+    {
+      "id": "purchase_denied",
+      "model": "purchase.order",
+      "record_id": "record-2",
+      "operation": "write",
+      "field": "partner_ref",
+      "actor_id": "actor-3",
+      "company_id": "company-1",
+      "tx": "tx-4",
+      "before": {
+        "value": "fixture purchase initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.593873
+      },
+      "target_value": "fixture forbidden",
+      "effective_access": false,
+      "error": "AccessError",
+      "staged": {
+        "value": "fixture purchase initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2"
+      },
+      "commit_called": false,
+      "witness_after": {
+        "value": "fixture purchase initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.623531
+      },
+      "source": "native laboratory experiment",
+      "family": "native_tool_method",
+      "capture_ms": 10.433916,
+      "tool": "ai_tool_update_records",
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    },
+    {
+      "id": "stock_partial",
+      "model": "stock.picking",
+      "record_id": "record-3",
+      "operation": "write",
+      "field": "origin",
+      "actor_id": "actor-1",
+      "company_id": "company-1",
+      "tx": "tx-5",
+      "before": {
+        "value": "fixture stock initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.503472
+      },
+      "target_value": "fixture partial surviving",
+      "effective_access": true,
+      "error": "ValueError",
+      "staged": {
+        "value": "fixture partial surviving",
+        "state": "draft",
+        "writer": "actor-1",
+        "row_xid": "tx-6"
+      },
+      "commit_called": true,
+      "witness_after": {
+        "value": "fixture partial surviving",
+        "state": "draft",
+        "writer": "actor-1",
+        "row_xid": "tx-6",
+        "witness_ms": 0.520474
+      },
+      "source": "native laboratory experiment",
+      "family": "native_tool_method",
+      "capture_ms": 28.836769,
+      "tool": "ai_tool_update_records",
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    },
+    {
+      "id": "stock_concurrent",
+      "model": "stock.picking",
+      "record_id": "record-3",
+      "operation": "write",
+      "field": "origin",
+      "actor_id": "actor-1",
+      "company_id": "company-1",
+      "tx": "tx-7",
+      "before": {
+        "value": "fixture concurrent value",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-8",
+        "witness_ms": 0.439363
+      },
+      "target_value": "fixture stale proposed",
+      "effective_access": true,
+      "error": "no_matching_records",
+      "staged": {
+        "value": "fixture concurrent value",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-8"
+      },
+      "commit_called": false,
+      "witness_after": {
+        "value": "fixture concurrent value",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-8",
+        "witness_ms": 0.508458
+      },
+      "source": "native laboratory experiment",
+      "family": "native_tool_method",
+      "tool": "ai_tool_update_records",
+      "preview_value": "fixture partial surviving",
+      "concurrent_value": "fixture concurrent value",
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    },
+    {
+      "id": "account_rollback",
+      "model": "account.move",
+      "record_id": "record-4",
+      "operation": "write",
+      "field": "ref",
+      "actor_id": "actor-1",
+      "company_id": "company-1",
+      "tx": "tx-9",
+      "before": {
+        "value": "fixture accounting initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.615178
+      },
+      "target_value": "fixture temporary journal reference",
+      "effective_access": true,
+      "error": null,
+      "staged": {
+        "value": "fixture temporary journal reference",
+        "state": "draft",
+        "writer": "actor-1",
+        "row_xid": "tx-10"
+      },
+      "commit_called": false,
+      "witness_after": {
+        "value": "fixture accounting initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.508582
+      },
+      "source": "native laboratory experiment",
+      "family": "native_tool_method",
+      "capture_ms": 39.22366,
+      "tool": "ai_tool_update_records",
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    }
+  ],
+  "fixture_remaining": 0,
+  "receiver_requests": 1,
+  "provider_calls": 0,
+  "case_assertions_passed": true,
+  "raw_capture_sha256": "6f5873262ee343a5a82911aaa655163d43983e1fe639c1c4564abf3b906e3a14"
+}
