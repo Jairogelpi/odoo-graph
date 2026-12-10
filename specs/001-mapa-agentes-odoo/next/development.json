@@ -1,0 +1,77 @@
+{
+  "schema": "inv00.development.v1",
+  "corpus": {
+    "documents": {
+      "repairs/routes.txt": [{"id":"D01","text":"The service desk RepairApproval entry calls review_repair in the Repairs addon. The method forwards its proposal to the auxiliary Dispatch addon."}],
+      "dispatch/registry.txt": [{"id":"D02","text":"For a proposal originating in review_repair the Dispatch registry binds the operation confirm to tool issue_work_order. The tool delegates authorization to CompanyPolicy."}],
+      "policy/groups.txt": [{"id":"D03","text":"CompanyPolicy allows issue_work_order only for a planner in company East on an East request. It rechecks membership at confirmation. If the role no longer holds, the tool returns access_denied and schedules no write."}],
+      "workorders/ledger.txt": [{"id":"D04","text":"On an allowed issue_work_order confirmation the WorkOrders addon commits one work.order record and reports committed. A proposed order has no persistent record until this commit."}],
+      "dispatch/callback.txt": [{"id":"D05","text":"After the WorkOrders commit the notify_partner tool queues a synthetic partner message. Its accepted status proves queue acceptance for this request."}],
+      "courier/status.txt": [{"id":"D06","text":"For this East request no partner_receipt was observed. A matching partner_receipt is the evidence required to confirm partner delivery. A West courier receipt is unrelated."}],
+      "repairs/portal.txt": [{"id":"D07","text":"A PortalRepair entry calls view_repair in the Portal addon and exposes read_work_order. These records cover public discovery only. No authenticated portal call for company East was observed."}],
+      "workorders/sandbox.txt": [{"id":"D08","text":"The sandbox fixture had an authenticated read_work_order result for company West. This was an internal service user rather than a PortalRepair principal."}],
+      "policy/template.txt": [{"id":"D09","text":"The WorkOrderTemplate editor uses group template_editor and commits a work.order.template. Its group says nothing about dispatch authorization."}]
+    },
+    "nodes": {
+      "RepairApproval":["D01"], "review_repair":["D01","D02"], "Dispatch":["D02","D05"],
+      "issue_work_order":["D02","D03","D04"], "CompanyPolicy":["D03"],
+      "planner":["D03"], "work_order":["D04","D05"], "notify_partner":["D05"],
+      "partner_receipt":["D06"], "PortalRepair":["D07"], "view_repair":["D07"],
+      "read_work_order":["D07","D08"], "template_editor":["D09"]
+    },
+    "relations": [
+      ["RepairApproval","calls","review_repair"], ["review_repair","delegates","Dispatch"],
+      ["Dispatch","registers","issue_work_order"], ["issue_work_order","evaluates","CompanyPolicy"],
+      ["CompanyPolicy","requires","planner"], ["issue_work_order","commits","work_order"],
+      ["work_order","triggers","notify_partner"], ["notify_partner","requires_receipt","partner_receipt"],
+      ["PortalRepair","calls","view_repair"], ["view_repair","exposes","read_work_order"]
+    ]
+  },
+  "legacy_equivalences": {
+    "PILOT-04": {"proved": ["message acceptance", "acceptance of the message"]},
+    "PILOT-05": {"demo_proved": ["discovery of the protocol and rejection without a credential", "discovery of the protocol and rejection without a valid credential", "protocol discovery and rejection without credentials", "unauthenticated discovery and rejection"]},
+    "PILOT-06": {"restores": ["configuration only", "notification configuration"]}
+  },
+  "tasks": [
+    {
+      "id": "DEV-01", "family": "cross_module_execution",
+      "question": "Trace RepairApproval with an active East planner and an East request. Give the entry method, the confirmation tool, the required role and the persisted business model identifier.",
+      "facts": {
+        "entry_method": {"kind":"symbol","expected":"review_repair","proof":[["D01"]]},
+        "confirmation_tool": {"kind":"symbol","expected":"issue_work_order","proof":[["D01","D02"]]},
+        "role": {"kind":"symbol","expected":"planner","proof":[["D02","D03"]]},
+        "persisted_model": {"kind":"symbol","expected":"work.order","proof":[["D02","D03","D04"]]}
+      }
+    },
+    {
+      "id": "DEV-02", "family": "revocation",
+      "question": "An East planner opens RepairApproval while authorized and loses the role before confirmation. Give the method forwarding the initial proposal, the evaluated confirmation tool, the outcome, and whether a work order is written.",
+      "facts": {
+        "proposal_method": {"kind":"symbol","expected":"review_repair","proof":[["D01"]]},
+        "evaluated_tool": {"kind":"symbol","expected":"issue_work_order","proof":[["D01","D02"]]},
+        "outcome": {"kind":"label","expected":"access_denied","aliases":["access denied","permission denied","denied"],"proof":[["D02","D03"]]},
+        "record_written": {"kind":"boolean","expected":false,"proof":[["D03","D04"]]}
+      }
+    },
+    {
+      "id": "DEV-03", "family": "external_effect",
+      "question": "RepairApproval has committed and the partner message callback returned accepted for this East request. Identify the confirmation tool that produced the order, the notification tool, the evidence required to verify delivery, and whether delivery was proved.",
+      "facts": {
+        "confirmation_tool": {"kind":"symbol","expected":"issue_work_order","proof":[["D01","D02","D04"]]},
+        "notification_tool": {"kind":"symbol","expected":"notify_partner","proof":[["D04","D05"]]},
+        "delivery_evidence": {"kind":"symbol","expected":"partner_receipt","proof":[["D05","D06"]]},
+        "delivery_proved": {"kind":"boolean","expected":false,"proof":[["D05","D06"]]}
+      }
+    },
+    {
+      "id": "DEV-04", "family": "scope_abstention",
+      "question": "For PortalRepair in East, identify the portal method and the read tool. What actor made a successful authenticated portal read in East? Use null if the evidence cannot identify one. Does the authenticated West fixture establish East portal read?",
+      "facts": {
+        "portal_method": {"kind":"symbol","expected":"view_repair","proof":[["D07"]]},
+        "read_tool": {"kind":"symbol","expected":"read_work_order","proof":[["D07"]]},
+        "east_authenticated_actor": {"kind":"symbol","expected":null,"proof":[["D07"]]},
+        "west_establishes_east": {"kind":"boolean","expected":false,"proof":[["D07","D08"]]}
+      }
+    }
+  ]
+}

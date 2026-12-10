@@ -1,0 +1,3532 @@
+{
+  "baseline": "c1504d15ae82cb4e57d3c44d8d1c0c9fbb81b853",
+  "retrieval_raw_sha256": "2631373d6e4677ef207f604cada05a063bf61164e1579b22fcc69bf2776d1a10",
+  "retrieval": {
+    "source_sha256": "5d9f1b5f1c55644912dcf911b31b4f515e05f48238edd9e732a08dcb232b54be",
+    "fixture_sha256": "3db8a2afeba992bb1829b03446c51282932db8ccae3232e161b5efa0ab6ca702",
+    "revision": "c40c6db67087d1766d1e64bf8e650ee941076f9d",
+    "graphify_version": "0.9.129",
+    "files": 484,
+    "resident_repeats": 3,
+    "initialization_seconds": {
+      "lexical": 1.1085447999939788,
+      "graphify_extract": 38.8069838,
+      "graphify_resident_load_and_import": 1.7142870999959996,
+      "typed": 3.457528500002809
+    },
+    "candidate_cap": 120,
+    "query_cap": 3,
+    "arms": {
+      "adaptive": {
+        "tasks": 6,
+        "resident_ms_median": 11.658,
+        "per_task": [
+          {
+            "task": "ERP-01",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 19,
+              "anchors": 4,
+              "anchors_found": 4,
+              "facts_found": {
+                "submit_method": true,
+                "source_callable": true,
+                "target_method": true
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 3,
+              "anchors": 4,
+              "anchors_found": 2,
+              "facts_found": {
+                "submit_method": true,
+                "source_callable": false,
+                "target_method": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 120,
+              "deepest": 12,
+              "stop": "work_limit"
+            },
+            "context_bytes": 4799,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 540,
+                "stop": 556
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 550,
+                "stop": 566
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1500,
+                "stop": 1516
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 198,
+                "stop": 214
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 294,
+                "stop": 310
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.py",
+                "start": 43,
+                "stop": 59
+              }
+            ]
+          },
+          {
+            "task": "ERP-02",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 10,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 50,
+              "deepest": 9,
+              "stop": "frontier_empty"
+            },
+            "context_bytes": 4465,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 374,
+                "stop": 390
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 397,
+                "stop": 413
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+                "start": 13,
+                "stop": 29
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+                "start": 36,
+                "stop": 52
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+                "start": 8,
+                "stop": 24
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 504,
+                "stop": 520
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+                "start": 58,
+                "stop": 64
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/controllers/buying_controller.py",
+                "start": 1826,
+                "stop": 1842
+              }
+            ]
+          },
+          {
+            "task": "ERP-03",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 16,
+              "anchors": 3,
+              "anchors_found": 3,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": true
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 104,
+              "deepest": 14,
+              "stop": "frontier_empty"
+            },
+            "context_bytes": 4581,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 245,
+                "stop": 261
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 307,
+                "stop": 323
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 1264,
+                "stop": 1280
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/utils.py",
+                "start": 321,
+                "stop": 337
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 425,
+                "stop": 441
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 1341,
+                "stop": 1357
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/bin/bin.py",
+                "start": 259,
+                "stop": 275
+              }
+            ]
+          },
+          {
+            "task": "ERP-04",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 11,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": true,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": true,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 120,
+              "deepest": 10,
+              "stop": "work_limit"
+            },
+            "context_bytes": 4387,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 373,
+                "stop": 389
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 404,
+                "stop": 420
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 443,
+                "stop": 459
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/putaway_rule/putaway_rule.py",
+                "start": 117,
+                "stop": 133
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/controllers/subcontracting_inward_controller.py",
+                "start": 16,
+                "stop": 32
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/item/item.py",
+                "start": 1820,
+                "stop": 1836
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/putaway_rule/putaway_rule.py",
+                "start": 480,
+                "stop": 496
+              }
+            ]
+          },
+          {
+            "task": "ERP-05",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 13,
+              "anchors": 4,
+              "anchors_found": 2,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 2,
+              "anchors": 4,
+              "anchors_found": 1,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 32,
+              "deepest": 4,
+              "stop": "frontier_empty"
+            },
+            "context_bytes": 4476,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 472,
+                "stop": 488
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 482,
+                "stop": 498
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/controllers/buying_controller.py",
+                "start": 1826,
+                "stop": 1842
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_balance.py",
+                "start": 185,
+                "stop": 201
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 426,
+                "stop": 442
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+                "start": 136,
+                "stop": 152
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+                "start": 239,
+                "stop": 255
+              }
+            ]
+          },
+          {
+            "task": "ERP-06",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 15,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": false,
+                "checked_doctype": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 120,
+              "deepest": 11,
+              "stop": "work_limit"
+            },
+            "context_bytes": 4726,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 570,
+                "stop": 586
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 606,
+                "stop": 622
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 580,
+                "stop": 596
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+                "start": 2211,
+                "stop": 2227
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 198,
+                "stop": 214
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+                "start": 2227,
+                "stop": 2243
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 414,
+                "stop": 430
+              }
+            ]
+          }
+        ],
+        "before": {
+          "windows": 720,
+          "relevant_windows": 84,
+          "anchors": 23,
+          "anchors_found": 13,
+          "full_facts": 10,
+          "required_facts": 18
+        },
+        "after": {
+          "windows": 44,
+          "relevant_windows": 9,
+          "anchors": 23,
+          "anchors_found": 8,
+          "full_facts": 6,
+          "required_facts": 18
+        },
+        "cold_first_query_estimate_seconds": 3.4692
+      },
+      "fixed": {
+        "tasks": 6,
+        "resident_ms_median": 4.27,
+        "per_task": [
+          {
+            "task": "ERP-01",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 18,
+              "anchors": 4,
+              "anchors_found": 4,
+              "facts_found": {
+                "submit_method": true,
+                "source_callable": true,
+                "target_method": true
+              }
+            },
+            "after": {
+              "windows": 6,
+              "relevant_windows": 2,
+              "anchors": 4,
+              "anchors_found": 1,
+              "facts_found": {
+                "submit_method": true,
+                "source_callable": false,
+                "target_method": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 48,
+              "max_depth": 3
+            },
+            "context_bytes": 4312,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 540,
+                "stop": 556
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 550,
+                "stop": 566
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 563,
+                "stop": 579
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/controllers/subcontracting_inward_controller.py",
+                "start": 24,
+                "stop": 40
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 294,
+                "stop": 310
+              }
+            ]
+          },
+          {
+            "task": "ERP-02",
+            "before": {
+              "windows": 67,
+              "relevant_windows": 10,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 20,
+              "max_depth": 3
+            },
+            "context_bytes": 4751,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 374,
+                "stop": 390
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 397,
+                "stop": 413
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 505,
+                "stop": 521
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+                "start": 13,
+                "stop": 29
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/controllers/buying_controller.py",
+                "start": 1818,
+                "stop": 1834
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+                "start": 13,
+                "stop": 29
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/billing_status.py",
+                "start": 28,
+                "stop": 44
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+                "start": 50,
+                "stop": 64
+              }
+            ]
+          },
+          {
+            "task": "ERP-03",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 15,
+              "anchors": 3,
+              "anchors_found": 3,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": true
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 2,
+              "anchors": 3,
+              "anchors_found": 3,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": true
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 44,
+              "max_depth": 3
+            },
+            "context_bytes": 4784,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 245,
+                "stop": 261
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 307,
+                "stop": 323
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 1264,
+                "stop": 1280
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/bin/bin.py",
+                "start": 259,
+                "stop": 275
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/bin/bin.py",
+                "start": 302,
+                "stop": 318
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/utils.py",
+                "start": 321,
+                "stop": 337
+              }
+            ]
+          },
+          {
+            "task": "ERP-04",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 11,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": true,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": true,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 85,
+              "max_depth": 3
+            },
+            "context_bytes": 4304,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 373,
+                "stop": 389
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 404,
+                "stop": 420
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 443,
+                "stop": 459
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/controllers/subcontracting_inward_controller.py",
+                "start": 598,
+                "stop": 614
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/controllers/subcontracting_inward_controller.py",
+                "start": 16,
+                "stop": 32
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/item/item.py",
+                "start": 1820,
+                "stop": 1836
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/putaway_rule/putaway_rule.py",
+                "start": 480,
+                "stop": 496
+              }
+            ]
+          },
+          {
+            "task": "ERP-05",
+            "before": {
+              "windows": 89,
+              "relevant_windows": 13,
+              "anchors": 4,
+              "anchors_found": 2,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 2,
+              "anchors": 4,
+              "anchors_found": 1,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 27,
+              "max_depth": 3
+            },
+            "context_bytes": 4740,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 472,
+                "stop": 488
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 482,
+                "stop": 498
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 495,
+                "stop": 511
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/controllers/buying_controller.py",
+                "start": 1826,
+                "stop": 1842
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+                "start": 136,
+                "stop": 152
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/stock_balance.py",
+                "start": 185,
+                "stop": 201
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+                "start": 239,
+                "stop": 255
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/stock/stock_balance.py",
+                "start": 286,
+                "stop": 302
+              }
+            ]
+          },
+          {
+            "task": "ERP-06",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 15,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": false,
+                "checked_doctype": false
+              }
+            },
+            "query": {
+              "queries": 1,
+              "visited": 55,
+              "max_depth": 3
+            },
+            "context_bytes": 4433,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 570,
+                "stop": 586
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 606,
+                "stop": 622
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 580,
+                "stop": 596
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/controllers/subcontracting_inward_controller.py",
+                "start": 59,
+                "stop": 75
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+                "start": 2211,
+                "stop": 2227
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+                "start": 2227,
+                "stop": 2243
+              }
+            ]
+          }
+        ],
+        "before": {
+          "windows": 636,
+          "relevant_windows": 82,
+          "anchors": 23,
+          "anchors_found": 13,
+          "full_facts": 10,
+          "required_facts": 18
+        },
+        "after": {
+          "windows": 43,
+          "relevant_windows": 9,
+          "anchors": 23,
+          "anchors_found": 8,
+          "full_facts": 7,
+          "required_facts": 18
+        },
+        "cold_first_query_estimate_seconds": 3.4618
+      },
+      "graphify": {
+        "tasks": 6,
+        "resident_ms_median": 24.032,
+        "per_task": [
+          {
+            "task": "ERP-01",
+            "before": {
+              "windows": 102,
+              "relevant_windows": 13,
+              "anchors": 4,
+              "anchors_found": 4,
+              "facts_found": {
+                "submit_method": true,
+                "source_callable": true,
+                "target_method": true
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 0,
+              "anchors": 4,
+              "anchors_found": 0,
+              "facts_found": {
+                "submit_method": false,
+                "source_callable": false,
+                "target_method": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4769,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1495,
+                "stop": 1511
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1566,
+                "stop": 1582
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1658,
+                "stop": 1674
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+                "start": 16,
+                "stop": 32
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_entry/services/stock_entry_base.py",
+                "start": 1,
+                "stop": 12
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 1,
+                "stop": 12
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 1,
+                "stop": 12
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/stock/doctype/stock_entry/services/serial_batch.py",
+                "start": 544,
+                "stop": 560
+              }
+            ]
+          },
+          {
+            "task": "ERP-02",
+            "before": {
+              "windows": 75,
+              "relevant_windows": 12,
+              "anchors": 6,
+              "anchors_found": 4,
+              "facts_found": {
+                "update_owner": true,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4667,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 397,
+                "stop": 413
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 374,
+                "stop": 390
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/reservation.py",
+                "start": 8,
+                "stop": 24
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 16,
+                "stop": 32
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 31,
+                "stop": 47
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/purchase_receipt/services/gl_composer.py",
+                "start": 17,
+                "stop": 33
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/purchase_receipt_item/purchase_receipt_item.py",
+                "start": 3,
+                "stop": 19
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/buying/doctype/purchase_receipt_item_supplied/purchase_receipt_item_supplied.py",
+                "start": 3,
+                "stop": 19
+              }
+            ]
+          },
+          {
+            "task": "ERP-03",
+            "before": {
+              "windows": 117,
+              "relevant_windows": 5,
+              "anchors": 3,
+              "anchors_found": 3,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": true
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 0,
+              "anchors": 3,
+              "anchors_found": 0,
+              "facts_found": {
+                "repost_helper": false,
+                "quantity_helper": false,
+                "write_call": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4757,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 202,
+                "stop": 218
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 245,
+                "stop": 261
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1511,
+                "stop": 1527
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 31,
+                "stop": 47
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 261,
+                "stop": 277
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/report/stock_ledger_entries_of_cancelled_vouchers/stock_ledger_entries_of_cancelled_vouchers.py",
+                "start": 1,
+                "stop": 12
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/valuation_adjustment.py",
+                "start": 41,
+                "stop": 57
+              }
+            ]
+          },
+          {
+            "task": "ERP-04",
+            "before": {
+              "windows": 105,
+              "relevant_windows": 7,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": true,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 0,
+              "anchors": 3,
+              "anchors_found": 0,
+              "facts_found": {
+                "controller_method": false,
+                "service_class": false,
+                "exception_class": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4795,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/services/disassemble.py",
+                "start": 50,
+                "stop": 66
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+                "start": 688,
+                "stop": 704
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 373,
+                "stop": 389
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 386,
+                "stop": 402
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 404,
+                "stop": 420
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+                "start": 260,
+                "stop": 276
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_entry/services/manufacturing.py",
+                "start": 275,
+                "stop": 291
+              }
+            ]
+          },
+          {
+            "task": "ERP-05",
+            "before": {
+              "windows": 77,
+              "relevant_windows": 12,
+              "anchors": 4,
+              "anchors_found": 3,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": true,
+                "bin_helper": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 4,
+              "anchors_found": 1,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4516,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 426,
+                "stop": 442
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 453,
+                "stop": 469
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 472,
+                "stop": 488
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+                "start": 1,
+                "stop": 12
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/buying/doctype/purchase_order_item/purchase_order_item.py",
+                "start": 9,
+                "stop": 25
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/buying/doctype/purchase_order/services/subcontracting.py",
+                "start": 131,
+                "stop": 147
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 589,
+                "stop": 605
+              }
+            ]
+          },
+          {
+            "task": "ERP-06",
+            "before": {
+              "windows": 98,
+              "relevant_windows": 9,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "internal_token_budget_per_query": 2400
+            },
+            "context_bytes": 4678,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 606,
+                "stop": 622
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 570,
+                "stop": 586
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 587,
+                "stop": 603
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+                "start": 2211,
+                "stop": 2227
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_entry/services/disassemble.py",
+                "start": 41,
+                "stop": 57
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+                "start": 260,
+                "stop": 276
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+                "start": 663,
+                "stop": 679
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/buying/utils.py",
+                "start": 122,
+                "stop": 138
+              }
+            ]
+          }
+        ],
+        "before": {
+          "windows": 574,
+          "relevant_windows": 58,
+          "anchors": 23,
+          "anchors_found": 17,
+          "full_facts": 12,
+          "required_facts": 18
+        },
+        "after": {
+          "windows": 45,
+          "relevant_windows": 3,
+          "anchors": 23,
+          "anchors_found": 4,
+          "full_facts": 3,
+          "required_facts": 18
+        },
+        "cold_first_query_estimate_seconds": 40.5453
+      },
+      "lexical": {
+        "tasks": 6,
+        "resident_ms_median": 62.434,
+        "per_task": [
+          {
+            "task": "ERP-01",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 2,
+              "anchors": 4,
+              "anchors_found": 2,
+              "facts_found": {
+                "submit_method": false,
+                "source_callable": false,
+                "target_method": true
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 0,
+              "anchors": 4,
+              "anchors_found": 0,
+              "facts_found": {
+                "submit_method": false,
+                "source_callable": false,
+                "target_method": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4556,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1497,
+                "stop": 1513
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/buying/doctype/purchase_order/mapper.py",
+                "start": 233,
+                "stop": 249
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 2505,
+                "stop": 2521
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry_utils.py",
+                "start": 153,
+                "stop": 169
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 153,
+                "stop": 169
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/stock_entry/services/material_transfer.py",
+                "start": 257,
+                "stop": 273
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 129,
+                "stop": 145
+              }
+            ]
+          },
+          {
+            "task": "ERP-02",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 4,
+              "anchors": 6,
+              "anchors_found": 3,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 6,
+              "anchors_found": 1,
+              "facts_found": {
+                "update_owner": false,
+                "posting_owner": false,
+                "service_class": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4795,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 137,
+                "stop": 153
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/controllers/buying_controller.py",
+                "start": 1825,
+                "stop": 1841
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 441,
+                "stop": 457
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/controllers/accounts_controller.py",
+                "start": 289,
+                "stop": 305
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 25,
+                "stop": 41
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/services/quality_inspection_service.py",
+                "start": 17,
+                "stop": 33
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/purchase_receipt/purchase_receipt.py",
+                "start": 281,
+                "stop": 297
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/controllers/selling_controller.py",
+                "start": 361,
+                "stop": 377
+              }
+            ]
+          },
+          {
+            "task": "ERP-03",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 2,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": false
+              }
+            },
+            "after": {
+              "windows": 7,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "repost_helper": true,
+                "quantity_helper": true,
+                "write_call": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4641,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/controllers/stock_controller.py",
+                "start": 449,
+                "stop": 465
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/services/stock_ledger_service.py",
+                "start": 201,
+                "stop": 217
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 313,
+                "stop": 329
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py",
+                "start": 1073,
+                "stop": 1089
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/stock_ledger.py",
+                "start": 241,
+                "stop": 257
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/valuation_adjustment.py",
+                "start": 705,
+                "stop": 721
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 1513,
+                "stop": 1529
+              }
+            ]
+          },
+          {
+            "task": "ERP-04",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 4,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "controller_method": false,
+                "service_class": true,
+                "exception_class": true
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 1,
+              "anchors": 3,
+              "anchors_found": 1,
+              "facts_found": {
+                "controller_method": false,
+                "service_class": false,
+                "exception_class": true
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4787,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/services/quality_inspection_service.py",
+                "start": 121,
+                "stop": 137
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/services/quality_inspection_service.py",
+                "start": 97,
+                "stop": 113
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/services/quality_inspection_service.py",
+                "start": 81,
+                "stop": 97
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+                "start": 201,
+                "stop": 217
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 2409,
+                "stop": 2425
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+                "start": 185,
+                "stop": 201
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/quality_inspection/quality_inspection.py",
+                "start": 257,
+                "stop": 273
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/stock/doctype/quality_inspection_template/quality_inspection_template.py",
+                "start": 81,
+                "stop": 90
+              }
+            ]
+          },
+          {
+            "task": "ERP-05",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 4,
+              "anchors": 4,
+              "anchors_found": 3,
+              "facts_found": {
+                "purchase_order_method": true,
+                "inherited_owner": true,
+                "bin_helper": false
+              }
+            },
+            "after": {
+              "windows": 8,
+              "relevant_windows": 0,
+              "anchors": 4,
+              "anchors_found": 0,
+              "facts_found": {
+                "purchase_order_method": false,
+                "inherited_owner": false,
+                "bin_helper": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4685,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/stock/doctype/material_request/material_request.py",
+                "start": 369,
+                "stop": 385
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/material_request/material_request.py",
+                "start": 297,
+                "stop": 313
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 521,
+                "stop": 537
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/material_request/material_request.py",
+                "start": 521,
+                "stop": 537
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/material_request/mapper.py",
+                "start": 145,
+                "stop": 161
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/stock/doctype/material_request/mapper.py",
+                "start": 281,
+                "stop": 297
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/buying/report/requested_items_to_order_and_receive/requested_items_to_order_and_receive.py",
+                "start": 153,
+                "stop": 169
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/buying/report/requested_items_to_order_and_receive/requested_items_to_order_and_receive.py",
+                "start": 193,
+                "stop": 209
+              }
+            ]
+          },
+          {
+            "task": "ERP-06",
+            "before": {
+              "windows": 120,
+              "relevant_windows": 5,
+              "anchors": 3,
+              "anchors_found": 3,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": true
+              }
+            },
+            "after": {
+              "windows": 9,
+              "relevant_windows": 2,
+              "anchors": 3,
+              "anchors_found": 2,
+              "facts_found": {
+                "stock_method": true,
+                "gl_method": true,
+                "checked_doctype": false
+              }
+            },
+            "query": {
+              "queries": 3,
+              "feedback_reads": 8
+            },
+            "context_bytes": 4777,
+            "excerpts": [
+              {
+                "id": "E1",
+                "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+                "start": 497,
+                "stop": 513
+              },
+              {
+                "id": "E2",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 585,
+                "stop": 601
+              },
+              {
+                "id": "E3",
+                "path": "erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py",
+                "start": 233,
+                "stop": 249
+              },
+              {
+                "id": "E4",
+                "path": "erpnext/stock/doctype/delivery_note/delivery_note.py",
+                "start": 593,
+                "stop": 609
+              },
+              {
+                "id": "E5",
+                "path": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+                "start": 601,
+                "stop": 617
+              },
+              {
+                "id": "E6",
+                "path": "erpnext/controllers/accounts_controller.py",
+                "start": 1865,
+                "stop": 1881
+              },
+              {
+                "id": "E7",
+                "path": "erpnext/stock/doctype/item/item.py",
+                "start": 1641,
+                "stop": 1657
+              },
+              {
+                "id": "E8",
+                "path": "erpnext/controllers/linked_company_permission.py",
+                "start": 97,
+                "stop": 110
+              },
+              {
+                "id": "E9",
+                "path": "erpnext/stock/doctype/stock_ledger_entry/stock_ledger_entry.py",
+                "start": 25,
+                "stop": 41
+              }
+            ]
+          }
+        ],
+        "before": {
+          "windows": 720,
+          "relevant_windows": 21,
+          "anchors": 23,
+          "anchors_found": 15,
+          "full_facts": 10,
+          "required_facts": 18
+        },
+        "after": {
+          "windows": 47,
+          "relevant_windows": 5,
+          "anchors": 23,
+          "anchors_found": 6,
+          "full_facts": 5,
+          "required_facts": 18
+        },
+        "cold_first_query_estimate_seconds": 1.171
+      }
+    }
+  },
+  "identity": [
+    {
+      "change": "line_shift",
+      "retained": 1,
+      "added": 0,
+      "removed": 0,
+      "evidence_occurrences": 1,
+      "unique_evidence_ids": 1,
+      "prior_formula_retained": 0,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "different_destination",
+      "retained": 0,
+      "added": 1,
+      "removed": 1,
+      "evidence_occurrences": 1,
+      "unique_evidence_ids": 1,
+      "prior_formula_retained": 0,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "duplicate_call",
+      "retained": 1,
+      "added": 0,
+      "removed": 0,
+      "evidence_occurrences": 2,
+      "unique_evidence_ids": 2,
+      "prior_formula_retained": 1,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "duplicate_same_line",
+      "retained": 1,
+      "added": 0,
+      "removed": 0,
+      "evidence_occurrences": 2,
+      "unique_evidence_ids": 2,
+      "prior_formula_retained": 1,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "different_calls_same_line",
+      "retained": 1,
+      "added": 1,
+      "removed": 0,
+      "evidence_occurrences": 2,
+      "unique_evidence_ids": 2,
+      "prior_formula_retained": 1,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "removed",
+      "retained": 0,
+      "added": 0,
+      "removed": 1,
+      "evidence_occurrences": 0,
+      "unique_evidence_ids": 0,
+      "prior_formula_retained": 0,
+      "evidence_ids_retained": 0
+    },
+    {
+      "change": "renamed_origin",
+      "retained": 0,
+      "added": 1,
+      "removed": 1,
+      "evidence_occurrences": 1,
+      "unique_evidence_ids": 1,
+      "prior_formula_retained": 0,
+      "evidence_ids_retained": 0
+    }
+  ],
+  "adoption": {
+    "raw_sha256": "53eeca23e9669c9556e8bd81de55ca76a814a933699517df6aa2628d5332d738",
+    "manifest": {
+      "development_sha256": "b6325275d0f3d6c20e852d0f58e2c982dcfab9046e8626804b805dd69a091868",
+      "model": "claude-haiku-4-5-20251001",
+      "tasks": 10,
+      "planned_trials": 30,
+      "historical": {
+        "sha256": "f36d84daf121fa0ff86c6f8c5b377afca393e2f0b576619c6c0089d2187fa48f",
+        "trials": [
+          {
+            "task": "PILOT-01",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-01",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-01",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "list_documents": 1,
+              "search_text": 2,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "list_documents": 1,
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 3
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 3
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 3
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-05",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 2
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-05",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 2,
+              "read_document": 2
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-05",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "list_documents": 1,
+              "search_text": 4,
+              "read_document": 2
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "arm": "A",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "arm": "B",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "arm": "C",
+            "status": "end_turn",
+            "tools": {
+              "search_text": 3,
+              "read_document": 1
+            },
+            "round_stops": [
+              "tool_use",
+              "tool_use",
+              "end_turn"
+            ],
+            "errors": {}
+          }
+        ]
+      }
+    },
+    "completed_rows": 30,
+    "known_cost_usd": "0.233902",
+    "policies": {
+      "V": {
+        "facts": 30,
+        "correct": 23,
+        "received": 22,
+        "supported": 17,
+        "unsupported_claims": 7,
+        "invalid_citations": 0,
+        "model_graph": 0,
+        "runner_graph_calls": 0,
+        "graph_call_errors": 0,
+        "first_model_tool_graph": 0,
+        "tool_calls": 31,
+        "tool_errors": 0,
+        "model_calls": 41,
+        "input_tokens": 70138,
+        "output_tokens": 2128,
+        "attempts": 10,
+        "status_counts": {
+          "end_turn": 10
+        },
+        "first_model_tools": {
+          "search_text": 9,
+          "list_documents": 1
+        },
+        "fully_supported": 5,
+        "cost_usd": "0.080778",
+        "median_seconds": 9.898,
+        "per_task": [
+          {
+            "task": "DEV-01",
+            "family": "cross_module_execution",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 1,
+            "supported": 1,
+            "received": 1,
+            "unsupported_claims": 1,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 9658,
+            "output_tokens": 276,
+            "cost_usd": "0.011038",
+            "elapsed_seconds": 16.3346,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-02",
+            "family": "revocation",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 4,
+            "supported": 1,
+            "received": 3,
+            "unsupported_claims": 3,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 9598,
+            "output_tokens": 283,
+            "cost_usd": "0.011013",
+            "elapsed_seconds": 9.424,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-05",
+            "family": "insufficient_evidence",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 1,
+            "supported": 1,
+            "received": 2,
+            "unsupported_claims": 1,
+            "invalid_citations": 0,
+            "first_model_tool": "list_documents",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 7689,
+            "output_tokens": 225,
+            "cost_usd": "0.008814",
+            "elapsed_seconds": 10.6955,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "family": "concurrency",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 4,
+            "input_tokens": 5869,
+            "output_tokens": 188,
+            "cost_usd": "0.006809",
+            "elapsed_seconds": 11.0559,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "family": "permissions",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 3,
+            "supported": 3,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4776,
+            "output_tokens": 154,
+            "cost_usd": "0.005546",
+            "elapsed_seconds": 6.1682,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-04",
+            "family": "scope_abstention",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 3,
+            "supported": 2,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 9895,
+            "output_tokens": 283,
+            "cost_usd": "0.011310",
+            "elapsed_seconds": 10.2731,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-03",
+            "family": "external_effect",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 2,
+            "supported": 0,
+            "received": 1,
+            "unsupported_claims": 2,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 9715,
+            "output_tokens": 283,
+            "cost_usd": "0.011130",
+            "elapsed_seconds": 15.4765,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "family": "effects",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4099,
+            "output_tokens": 137,
+            "cost_usd": "0.004784",
+            "elapsed_seconds": 4.9752,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "family": "versioning",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4121,
+            "output_tokens": 140,
+            "cost_usd": "0.004821",
+            "elapsed_seconds": 5.6963,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-01",
+            "family": "execution",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 3,
+            "supported": 3,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4718,
+            "output_tokens": 159,
+            "cost_usd": "0.005513",
+            "elapsed_seconds": 9.5239,
+            "known_errors": {}
+          }
+        ]
+      },
+      "G": {
+        "facts": 30,
+        "correct": 17,
+        "received": 18,
+        "supported": 13,
+        "unsupported_claims": 6,
+        "invalid_citations": 0,
+        "model_graph": 6,
+        "runner_graph_calls": 0,
+        "graph_call_errors": 0,
+        "first_model_tool_graph": 6,
+        "tool_calls": 33,
+        "tool_errors": 3,
+        "model_calls": 43,
+        "input_tokens": 74801,
+        "output_tokens": 2168,
+        "attempts": 10,
+        "status_counts": {
+          "end_turn": 10
+        },
+        "first_model_tools": {
+          "graph_neighbors": 6,
+          "search_text": 4
+        },
+        "fully_supported": 3,
+        "cost_usd": "0.085641",
+        "median_seconds": 9.513,
+        "per_task": [
+          {
+            "task": "DEV-01",
+            "family": "cross_module_execution",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 1,
+            "supported": 1,
+            "received": 1,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 1,
+            "model_calls": 5,
+            "input_tokens": 9573,
+            "output_tokens": 267,
+            "cost_usd": "0.010908",
+            "elapsed_seconds": 9.3124,
+            "known_errors": {
+              "tool:KeyError": 1
+            }
+          },
+          {
+            "task": "DEV-02",
+            "family": "revocation",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 0,
+            "supported": 0,
+            "received": 0,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 1,
+            "model_calls": 5,
+            "input_tokens": 9529,
+            "output_tokens": 234,
+            "cost_usd": "0.010699",
+            "elapsed_seconds": 15.3106,
+            "known_errors": {
+              "tool:KeyError": 1
+            }
+          },
+          {
+            "task": "PILOT-05",
+            "family": "insufficient_evidence",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 0,
+            "supported": 0,
+            "received": 2,
+            "unsupported_claims": 2,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 7991,
+            "output_tokens": 267,
+            "cost_usd": "0.009326",
+            "elapsed_seconds": 10.1351,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "family": "concurrency",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 4,
+            "input_tokens": 6014,
+            "output_tokens": 187,
+            "cost_usd": "0.006949",
+            "elapsed_seconds": 6.7492,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "family": "permissions",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 3,
+            "supported": 3,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4911,
+            "output_tokens": 150,
+            "cost_usd": "0.005661",
+            "elapsed_seconds": 6.9813,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-04",
+            "family": "scope_abstention",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 3,
+            "supported": 2,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 1,
+            "model_calls": 5,
+            "input_tokens": 9658,
+            "output_tokens": 256,
+            "cost_usd": "0.010938",
+            "elapsed_seconds": 14.7934,
+            "known_errors": {
+              "tool:KeyError": 1
+            }
+          },
+          {
+            "task": "DEV-03",
+            "family": "external_effect",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 2,
+            "supported": 0,
+            "received": 1,
+            "unsupported_claims": 2,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 9900,
+            "output_tokens": 283,
+            "cost_usd": "0.011315",
+            "elapsed_seconds": 10.0329,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "family": "effects",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4210,
+            "output_tokens": 137,
+            "cost_usd": "0.004895",
+            "elapsed_seconds": 9.5033,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "family": "versioning",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 1,
+            "received": 1,
+            "unsupported_claims": 1,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 3,
+            "input_tokens": 4216,
+            "output_tokens": 134,
+            "cost_usd": "0.004886",
+            "elapsed_seconds": 5.2055,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-01",
+            "family": "execution",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 2,
+            "supported": 2,
+            "received": 3,
+            "unsupported_claims": 1,
+            "invalid_citations": 0,
+            "first_model_tool": "graph_neighbors",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 0,
+            "graph_call_errors": 0,
+            "tool_calls": 4,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 8799,
+            "output_tokens": 253,
+            "cost_usd": "0.010064",
+            "elapsed_seconds": 9.5233,
+            "known_errors": {}
+          }
+        ]
+      },
+      "A": {
+        "facts": 30,
+        "correct": 23,
+        "received": 24,
+        "supported": 16,
+        "unsupported_claims": 12,
+        "invalid_citations": 0,
+        "model_graph": 2,
+        "runner_graph_calls": 20,
+        "graph_call_errors": 0,
+        "first_model_tool_graph": 1,
+        "tool_calls": 41,
+        "tool_errors": 0,
+        "model_calls": 31,
+        "input_tokens": 59083,
+        "output_tokens": 1680,
+        "attempts": 10,
+        "status_counts": {
+          "end_turn": 10
+        },
+        "first_model_tools": {
+          "search_text": 1,
+          "read_document": 7,
+          "retrieve_evidence": 1,
+          "none": 1
+        },
+        "fully_supported": 6,
+        "cost_usd": "0.067483",
+        "median_seconds": 7.198,
+        "per_task": [
+          {
+            "task": "DEV-01",
+            "family": "cross_module_execution",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 2,
+            "supported": 0,
+            "received": 1,
+            "unsupported_claims": 4,
+            "invalid_citations": 0,
+            "first_model_tool": "search_text",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 6,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 10199,
+            "output_tokens": 289,
+            "cost_usd": "0.011644",
+            "elapsed_seconds": 23.4891,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-02",
+            "family": "revocation",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 3,
+            "supported": 0,
+            "received": 3,
+            "unsupported_claims": 4,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 6,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 10305,
+            "output_tokens": 282,
+            "cost_usd": "0.011715",
+            "elapsed_seconds": 10.9925,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-05",
+            "family": "insufficient_evidence",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 0,
+            "supported": 0,
+            "received": 2,
+            "unsupported_claims": 2,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 2,
+            "input_tokens": 2930,
+            "output_tokens": 114,
+            "cost_usd": "0.003500",
+            "elapsed_seconds": 7.632,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-03",
+            "family": "concurrency",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "retrieve_evidence",
+            "first_model_tool_graph": true,
+            "model_graph": true,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 2,
+            "input_tokens": 2968,
+            "output_tokens": 85,
+            "cost_usd": "0.003393",
+            "elapsed_seconds": 2.4624,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-02",
+            "family": "permissions",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 3,
+            "supported": 3,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": null,
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 2,
+            "tool_errors": 0,
+            "model_calls": 1,
+            "input_tokens": 1675,
+            "output_tokens": 57,
+            "cost_usd": "0.001960",
+            "elapsed_seconds": 5.0309,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-04",
+            "family": "scope_abstention",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 4,
+            "supported": 4,
+            "received": 4,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 6,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 10495,
+            "output_tokens": 290,
+            "cost_usd": "0.011945",
+            "elapsed_seconds": 9.4764,
+            "known_errors": {}
+          },
+          {
+            "task": "DEV-03",
+            "family": "external_effect",
+            "status": "end_turn",
+            "facts": 4,
+            "correct": 2,
+            "supported": 0,
+            "received": 2,
+            "unsupported_claims": 2,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": true,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 6,
+            "tool_errors": 0,
+            "model_calls": 5,
+            "input_tokens": 11467,
+            "output_tokens": 270,
+            "cost_usd": "0.012817",
+            "elapsed_seconds": 10.563,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-04",
+            "family": "effects",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 2,
+            "input_tokens": 2842,
+            "output_tokens": 91,
+            "cost_usd": "0.003297",
+            "elapsed_seconds": 3.1358,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-06",
+            "family": "versioning",
+            "status": "end_turn",
+            "facts": 2,
+            "correct": 2,
+            "supported": 2,
+            "received": 2,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 2,
+            "input_tokens": 2933,
+            "output_tokens": 89,
+            "cost_usd": "0.003378",
+            "elapsed_seconds": 6.764,
+            "known_errors": {}
+          },
+          {
+            "task": "PILOT-01",
+            "family": "execution",
+            "status": "end_turn",
+            "facts": 3,
+            "correct": 3,
+            "supported": 3,
+            "received": 3,
+            "unsupported_claims": 0,
+            "invalid_citations": 0,
+            "first_model_tool": "read_document",
+            "first_model_tool_graph": false,
+            "model_graph": false,
+            "runner_graph_calls": 2,
+            "graph_call_errors": 0,
+            "tool_calls": 3,
+            "tool_errors": 0,
+            "model_calls": 2,
+            "input_tokens": 3269,
+            "output_tokens": 113,
+            "cost_usd": "0.003834",
+            "elapsed_seconds": 4.4101,
+            "known_errors": {}
+          }
+        ]
+      }
+    }
+  },
+  "earlier_attempts": [
+    {
+      "raw_sha256": "071a308a810e8683c0ae7213f305013f61b3faba1c3bee668e33e4a0c33e1529",
+      "completed_rows": 0,
+      "known_cost_usd": null,
+      "policies": {
+        "V": {
+          "facts": 0,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 0,
+          "runner_graph_calls": 0,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 0,
+          "tool_calls": 0,
+          "tool_errors": 0,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 0,
+          "status_counts": {},
+          "first_model_tools": {},
+          "fully_supported": 0,
+          "cost_usd": "0",
+          "median_seconds": null,
+          "per_task": []
+        },
+        "G": {
+          "facts": 0,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 0,
+          "runner_graph_calls": 0,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 0,
+          "tool_calls": 0,
+          "tool_errors": 0,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 0,
+          "status_counts": {},
+          "first_model_tools": {},
+          "fully_supported": 0,
+          "cost_usd": "0",
+          "median_seconds": null,
+          "per_task": []
+        },
+        "A": {
+          "facts": 0,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 0,
+          "runner_graph_calls": 0,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 0,
+          "tool_calls": 0,
+          "tool_errors": 0,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 0,
+          "status_counts": {},
+          "first_model_tools": {},
+          "fully_supported": 0,
+          "cost_usd": "0",
+          "median_seconds": null,
+          "per_task": []
+        }
+      }
+    },
+    {
+      "raw_sha256": "97b0e781e90dffcfff2a457cf458b03442690d59f936796c461828e0fcd53d55",
+      "completed_rows": 4,
+      "known_cost_usd": "0.037223",
+      "policies": {
+        "V": {
+          "facts": 4,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 0,
+          "runner_graph_calls": 0,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 0,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "model_calls": 3,
+          "input_tokens": 6813,
+          "output_tokens": 520,
+          "attempts": 1,
+          "status_counts": {
+            "tool_limit": 1
+          },
+          "first_model_tools": {
+            "search_text": 1
+          },
+          "fully_supported": 0,
+          "cost_usd": "0.009413",
+          "median_seconds": 8.54,
+          "per_task": [
+            {
+              "task": "DEV-01",
+              "family": "cross_module_execution",
+              "status": "tool_limit",
+              "facts": 4,
+              "correct": 0,
+              "supported": 0,
+              "received": 0,
+              "unsupported_claims": 0,
+              "invalid_citations": 0,
+              "first_model_tool": "search_text",
+              "first_model_tool_graph": false,
+              "model_graph": false,
+              "runner_graph_calls": 0,
+              "graph_call_errors": 0,
+              "tool_calls": 8,
+              "tool_errors": 0,
+              "model_calls": 3,
+              "input_tokens": 6813,
+              "output_tokens": 520,
+              "cost_usd": "0.009413",
+              "elapsed_seconds": 8.5401,
+              "known_errors": {}
+            }
+          ]
+        },
+        "G": {
+          "facts": 8,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 2,
+          "runner_graph_calls": 0,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 2,
+          "tool_calls": 16,
+          "tool_errors": 3,
+          "model_calls": 8,
+          "input_tokens": 19052,
+          "output_tokens": 1019,
+          "attempts": 2,
+          "status_counts": {
+            "tool_limit": 2
+          },
+          "first_model_tools": {
+            "graph_neighbors": 2
+          },
+          "fully_supported": 0,
+          "cost_usd": "0.024147",
+          "median_seconds": 11.49,
+          "per_task": [
+            {
+              "task": "DEV-01",
+              "family": "cross_module_execution",
+              "status": "tool_limit",
+              "facts": 4,
+              "correct": 0,
+              "supported": 0,
+              "received": 0,
+              "unsupported_claims": 0,
+              "invalid_citations": 0,
+              "first_model_tool": "graph_neighbors",
+              "first_model_tool_graph": true,
+              "model_graph": true,
+              "runner_graph_calls": 0,
+              "graph_call_errors": 0,
+              "tool_calls": 8,
+              "tool_errors": 3,
+              "model_calls": 4,
+              "input_tokens": 9437,
+              "output_tokens": 514,
+              "cost_usd": "0.012007",
+              "elapsed_seconds": 9.1121,
+              "known_errors": {
+                "tool:KeyError": 3
+              }
+            },
+            {
+              "task": "DEV-02",
+              "family": "revocation",
+              "status": "tool_limit",
+              "facts": 4,
+              "correct": 0,
+              "supported": 0,
+              "received": 0,
+              "unsupported_claims": 0,
+              "invalid_citations": 0,
+              "first_model_tool": "graph_neighbors",
+              "first_model_tool_graph": true,
+              "model_graph": true,
+              "runner_graph_calls": 0,
+              "graph_call_errors": 0,
+              "tool_calls": 8,
+              "tool_errors": 0,
+              "model_calls": 4,
+              "input_tokens": 9615,
+              "output_tokens": 505,
+              "cost_usd": "0.012140",
+              "elapsed_seconds": 13.8676,
+              "known_errors": {}
+            }
+          ]
+        },
+        "A": {
+          "facts": 4,
+          "correct": 0,
+          "received": 0,
+          "supported": 0,
+          "unsupported_claims": 0,
+          "invalid_citations": 0,
+          "model_graph": 0,
+          "runner_graph_calls": 2,
+          "graph_call_errors": 0,
+          "first_model_tool_graph": 0,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "model_calls": 1,
+          "input_tokens": 1963,
+          "output_tokens": 340,
+          "attempts": 1,
+          "status_counts": {
+            "tool_limit": 1
+          },
+          "first_model_tools": {
+            "none": 1
+          },
+          "fully_supported": 0,
+          "cost_usd": "0.003663",
+          "median_seconds": 4.304,
+          "per_task": [
+            {
+              "task": "DEV-01",
+              "family": "cross_module_execution",
+              "status": "tool_limit",
+              "facts": 4,
+              "correct": 0,
+              "supported": 0,
+              "received": 0,
+              "unsupported_claims": 0,
+              "invalid_citations": 0,
+              "first_model_tool": null,
+              "first_model_tool_graph": false,
+              "model_graph": false,
+              "runner_graph_calls": 2,
+              "graph_call_errors": 0,
+              "tool_calls": 2,
+              "tool_errors": 0,
+              "model_calls": 1,
+              "input_tokens": 1963,
+              "output_tokens": 340,
+              "cost_usd": "0.003663",
+              "elapsed_seconds": 4.3043,
+              "known_errors": {}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "tool_affordance": [
+    {
+      "task": "DEV-01",
+      "proof_in_single_document": false,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "D01"
+      ],
+      "facts_sufficient_in_initial_passages": 1
+    },
+    {
+      "task": "DEV-02",
+      "proof_in_single_document": false,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "D01"
+      ],
+      "facts_sufficient_in_initial_passages": 1
+    },
+    {
+      "task": "PILOT-05",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P09"
+      ],
+      "facts_sufficient_in_initial_passages": 2
+    },
+    {
+      "task": "PILOT-03",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P05"
+      ],
+      "facts_sufficient_in_initial_passages": 2
+    },
+    {
+      "task": "PILOT-02",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 4,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P03"
+      ],
+      "facts_sufficient_in_initial_passages": 3
+    },
+    {
+      "task": "DEV-04",
+      "proof_in_single_document": false,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "D07"
+      ],
+      "facts_sufficient_in_initial_passages": 3
+    },
+    {
+      "task": "DEV-03",
+      "proof_in_single_document": false,
+      "automatic_seed_matches": 4,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "D01"
+      ],
+      "facts_sufficient_in_initial_passages": 0
+    },
+    {
+      "task": "PILOT-04",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 1,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P07"
+      ],
+      "facts_sufficient_in_initial_passages": 2
+    },
+    {
+      "task": "PILOT-06",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 2,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P11"
+      ],
+      "facts_sufficient_in_initial_passages": 1
+    },
+    {
+      "task": "PILOT-01",
+      "proof_in_single_document": true,
+      "automatic_seed_matches": 1,
+      "graph_rejected_for_size": false,
+      "first_node_passages": [
+        "P01"
+      ],
+      "facts_sufficient_in_initial_passages": 3
+    }
+  ]
+}
