@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoograph_explorer.Main">
+        <main class="og-shell">
+            <header class="og-header">
+                <div>
+                    <div class="og-eyebrow">ODOOGRAPH <span>LOCAL LAB</span></div>
+                    <h1>Execution intelligence</h1>
+                    <p>Understand what agents can do, what they did, and what the evidence confirms.</p>
+                </div>
+                <button class="og-refresh" t-on-click="() => this.load()">Refresh <span>↻</span></button>
+            </header>
+            <nav class="og-tabs" aria-label="Explorer sections">
+                <t t-foreach="['Overview', 'Agents', 'Live', 'Graph', 'Evidence', 'Diagnostics', 'Settings']" t-as="tab" t-key="tab">
+                    <button t-att-class="this.state.tab === tab ? 'active' : ''" t-on-click="() => this.showTab(tab)"><t t-out="tab"/></button>
+                </t>
+            </nav>
+            <div t-if="this.state.error" class="og-alert"><t t-out="this.state.error"/></div>
+            <div t-if="this.state.loading" class="og-loading">Updating from Odoo…</div>
+
+            <section t-if="this.state.tab === 'Overview'" class="og-content">
+                <div class="og-metrics">
+                    <article><span>Observed executions</span><strong t-out="this.state.overview.executions || 0"/><small>Visible to your account</small></article>
+                    <article><span>Recorded losses</span><strong t-out="this.state.overview.recorded_losses || 0"/><small>Observed by the local journal</small></article>
+                    <article><span>Capture</span><strong t-out="this.state.overview.capture_enabled ? 'Enrolled' : 'Off'"/><small>Explicit operator enrollment</small></article>
+                    <article><span>Evidence window</span><strong><t t-out="this.state.overview.retention_days || 7"/> days</strong><small>Current retention setting</small></article>
+                </div>
+                <div class="og-grid">
+                    <article class="og-card og-wide">
+                        <div class="og-card-head"><div><label>RECENT ACTIVITY</label><h2>Latest executions</h2></div><button class="og-link" t-on-click="() => this.showTab('Live')">View live →</button></div>
+                        <t t-if="!this.state.activity.items.length"><div class="og-empty"><span>◌</span><h3>No executions visible yet</h3><p>Activity appears here after an operator enrolls a supported agent and operation.</p></div></t>
+                        <div t-foreach="this.state.activity.items.slice(0, 6)" t-as="item" t-key="item.id" class="og-row" t-on-click="() => this.openExecution(item.id)">
+                            <span class="og-dot"/><div class="og-row-main"><strong t-out="item.family"/><small t-out="item.date"/></div><span class="og-state">Partial coverage</span><span class="og-arrow">›</span>
+                        </div>
+                    </article>
+                    <article class="og-card"><label>OBSERVABILITY BOUNDARY</label><h2>What this means</h2><p t-out="this.state.overview.scope || 'Capture is limited to enrolled local ORM operations.'"/><div class="og-note">Unobserved and external effects remain unknown.</div></article>
+                </div>
+            </section>
+
+            <section t-if="this.state.tab === 'Live'" class="og-content">
+                <div class="og-section-title"><div><label>LOCAL EVENT JOURNAL</label><h2>Live executions</h2></div><span class="og-count"><t t-out="this.state.activity.items.length"/> loaded</span></div>
+                <div class="og-card">
+                    <t t-if="!this.state.activity.items.length"><div class="og-empty"><h3>No visible activity</h3><p>Executions are private to their requester and current company access.</p></div></t>
+                    <div t-foreach="this.state.activity.items" t-as="item" t-key="item.id" class="og-row" t-on-click="() => this.openExecution(item.id)">
+                        <span class="og-dot"/><div class="og-row-main"><strong t-out="item.family"/><small><t t-out="item.date"/> · session <t t-out="item.session || 'not linked'"/></small></div><span class="og-state">Partial</span><span class="og-arrow">›</span>
+                    </div>
+                    <button t-if="this.state.activityHasMore" class="og-more" t-on-click="() => this.nextActivity()">Load next 25</button>
+                </div>
+            </section>
+
+            <section t-if="this.state.tab === 'Agents'" class="og-content">
+                <div class="og-section-title"><div><label>LIVE ODOO METADATA</label><h2>Agent, skill &amp; tool catalog</h2></div></div>
+                <div class="og-card">
+                    <t t-if="!this.state.catalog.agents.length"><div class="og-empty"><h3>Agent metadata unavailable</h3><p t-out="this.state.catalog.message"/></div></t>
+                    <div t-foreach="this.state.catalog.agents" t-as="agent" t-key="agent.model + ':' + agent.id" class="og-catalog-row og-clickable" t-on-click="() => this.openNode(agent)"><span class="og-node">◇</span><div><strong t-out="agent.name"/><small><t t-out="agent.model"/> #<t t-out="agent.id"/> · <t t-out="agent.source"/> · <t t-out="agent.status"/></small></div><span class="og-state">Observed · open →</span></div>
+                    <div t-foreach="this.state.catalog.edges" t-as="edge" t-key="edge.from + edge.to" class="og-graph-edge"><button t-on-click="() => this.openCatalogReference(edge.from)" t-out="edge.from"/><span>— <t t-out="edge.label"/> →</span><button t-on-click="() => this.openCatalogReference(edge.to)" t-out="edge.to"/><small><t t-out="edge.source"/> · <t t-out="edge.status"/></small></div>
+                    <div class="og-note">Only live models readable by your Odoo account are listed. Relationships without inspected provenance are not drawn.</div>
+                </div>
+            </section>
+
+            <section t-if="this.state.tab === 'Graph'" class="og-content">
+                <div class="og-section-title"><div><label>DECLARED + REGISTERED SNAPSHOT</label><h2>Explore Odoo structure</h2></div><span class="og-count"><t t-out="this.state.graph.total"/> nodes</span></div>
+                <div class="og-graph-search"><input type="search" placeholder="Search addons, models, web extensions…" t-att-value="this.state.graphQuery" t-on-input="(ev) => (this.state.graphQuery = ev.target.value)" t-on-keydown="(ev) => ev.key === 'Enter' &amp;&amp; this.loadGraph(this.state.graphQuery, '', 0)"/><button class="og-refresh" t-on-click="() => this.loadGraph(this.state.graphQuery, '', 0)">Search</button><button t-if="this.state.graphSelected" class="og-link" t-on-click="() => this.loadGraph(this.state.graphQuery, '', 0)">Clear selection</button></div>
+                <div class="og-note">Snapshot: Odoo <t t-out="this.state.graph.version"/> · source <t t-out="this.state.graph.source_sha256.slice(0, 12)"/> · <t t-out="this.state.graph.scope"/></div>
+                <div class="og-graph-board">
+                    <button t-foreach="this.state.graph.nodes" t-as="node" t-key="node.id" t-att-class="this.state.graphSelected === node.id ? 'og-graph-node selected' : 'og-graph-node'" t-on-click="() => this.selectGraphNode(node)"><span class="og-node">◇</span><div><strong t-out="node.label"/><small><t t-out="node.type"/> · <t t-out="node.state || 'declared'"/> · <t t-out="node.evidence[0].kind"/></small></div></button>
+                </div>
+                <div class="og-card">
+                    <label>RELATIONSHIPS</label>
+                    <div t-if="this.state.graphSelected &amp;&amp; !this.state.graph.edges.length" class="og-empty"><h3>No structural links in this snapshot</h3></div>
+                    <div t-foreach="this.state.graph.edges" t-as="edge" t-key="edge.from + edge.relation + edge.to" class="og-graph-edge"><button t-on-click="() => this.loadGraph(this.state.graphQuery, edge.from, 0)" t-out="edge.from"/><span>— <t t-out="edge.relation"/> →</span><button t-on-click="() => this.loadGraph(this.state.graphQuery, edge.to, 0)" t-out="edge.to"/><small><t t-out="edge.evidence.kind"/> · <t t-out="edge.evidence.at"/></small></div>
+                    <button t-if="this.state.graph.has_more" class="og-more" t-on-click="() => this.nextGraphPage()"><t t-out="this.state.graphSelected ? 'Load next relationships →' : 'Load next nodes →'"/></button>
+                    <div t-if="this.state.graph.edges_truncated" class="og-note">Relationship list capped at 100; select a node to inspect its local neighborhood.</div>
+                </div>
+            </section>
+
+            <section t-if="this.state.tab === 'Evidence'" class="og-content">
+                <t t-if="!this.state.execution"><div class="og-empty og-card"><h3>Select an execution</h3><p>Open a row from Overview or Live to inspect its timeline and evidence.</p></div></t>
+                <t t-else="">
+                    <div class="og-section-title"><div><label>EXECUTION INSPECTOR · <t t-out="this.state.execution.family"/></label><h2 t-out="this.state.execution.id"/></div><span class="og-state">Outcome: <t t-out="this.state.execution.outcome || 'unknown'"/></span></div>
+                    <div class="og-warning"><strong>Partial observation.</strong> <t t-out="this.state.execution.limit"/> Requester and effective actor are tracked separately in the source event.</div>
+                    <div class="og-card"><label>OPERATIONS</label>
+                        <t t-if="!this.state.execution.operations.length"><p>No authorized operation rows were recorded for this execution.</p></t>
+                        <div t-foreach="this.state.execution.operations" t-as="op" t-key="op.id" class="og-timeline"><span class="og-timeline-dot"/><div><strong><t t-out="op.operation"/> · <t t-out="op.model"/></strong><small>Stage: <t t-out="op.stage"/> · Authorization: <t t-out="op.authorization"/> · Requester UID: <t t-out="op.requester || 'unknown'"/> · Executor UID: <t t-out="op.execution_actor || 'unknown'"/> · Writer UID: <t t-out="op.write_actor || 'unknown'"/></small></div></div>
+                        <button t-if="this.state.execution.operations_truncated" class="og-more" t-on-click="() => this.pageExecution('operations')">More operations →</button>
+                    </div>
+                    <div class="og-card og-effects"><label>BUSINESS EFFECTS</label>
+                        <t t-if="!this.state.execution.effects.length"><p>Effect unknown or not visible under current permissions.</p></t>
+                        <div t-foreach="this.state.execution.effects" t-as="effect" t-key="effect.evidence" class="og-effect"><div><strong><t t-out="effect.operation"/> · <t t-out="effect.model"/> #<t t-out="effect.record"/></strong><small>Fields: <t t-out="effect.fields.join(', ')"/> · Persistence: <t t-out="effect.historical_persistence"/> · Attribution: <t t-out="effect.historical_attribution"/> · Current continuity: <t t-out="effect.current_version"/></small></div><button class="og-link" t-on-click="() => this.resolve(effect.evidence)">Resolve evidence</button></div>
+                        <button t-if="this.state.execution.effects_truncated" class="og-more" t-on-click="() => this.pageExecution('effects')">More effects →</button>
+                    </div>
+                    <div t-if="this.state.resolved" class="og-card og-resolved"><label>RESOLVED EVIDENCE</label><pre t-out="this.formattedResolvedEvidence()"/></div>
+                    <div class="og-note">External effects: unknown · Recorded losses: <t t-out="this.state.execution.recorded_losses"/> · Session: <t t-out="this.state.execution.native_session || 'not linked'"/></div>
+                </t>
+            </section>
+
+            <section t-if="this.state.tab === 'Diagnostics' || this.state.tab === 'Settings'" class="og-content">
+                <div class="og-section-title"><div><label t-out="this.state.tab.toUpperCase()"/><h2 t-out="this.state.tab === 'Settings' ? 'Capture policy &amp; retention' : 'Coverage and system health'"/></div></div>
+                <div class="og-card og-diagnostics">
+                    <div><span>Capture policy</span><strong t-out="this.state.overview.capture_enabled ? 'Enabled by operator' : 'Disabled'"/></div>
+                    <div><span>Retention</span><strong><t t-out="this.state.overview.retention_days || 7"/> days</strong></div>
+                    <div><span>Recorded observer losses</span><strong t-out="this.state.overview.recorded_losses || 0"/></div>
+                    <div><span>Coverage families</span><strong>5/7 retested in the causal addon</strong></div>
+                    <p>Settings are read-only in v0.1. An operator must enroll actors and targets explicitly. Automation and subagent coverage comes from the earlier addon and needs a repeat. Loss counters describe observed failures and cannot detect every missing origin. Flush instrumentation may affect latency; capture is not enabled globally.</p>
+                </div>
+            </section>
+            <footer class="og-footer">Odoograph Explorer v0.1 <span>Local Docker · Read only · Experimental coverage</span></footer>
+        </main>
+    </t>
+</templates>

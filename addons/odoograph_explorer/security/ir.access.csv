@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+explorer_api_reader,Explorer read façade,odoograph.explorer,odoograph_causal_lab.group_reader,r,

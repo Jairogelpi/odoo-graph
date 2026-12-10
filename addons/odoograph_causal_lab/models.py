@@ -255,8 +255,11 @@ class CausalStore(models.AbstractModel):
                 for event, in self.env.cr.fetchall()]
 
     @api.model
-    def execution(self, execution_id):
+    def execution(self, execution_id, operation_offset=0, effect_offset=0, page_size=25):
         self._check_reader()
+        operation_offset = max(0, int(operation_offset))
+        effect_offset = max(0, int(effect_offset))
+        page_size = max(1, min(100, int(page_size)))
         self.env.cr.execute("""
             SELECT payload FROM odoograph_causal_event WHERE execution = %s AND kind = 'origin'
         """, (execution_id,))
@@ -269,9 +272,11 @@ class CausalStore(models.AbstractModel):
                    m.terminal_version_matches
               FROM odoograph_causal_event e LEFT JOIN odoograph_causal_marker m USING (id)
              WHERE e.execution = %s AND e.kind = 'prepared'
-             ORDER BY e.created_at LIMIT 100
-        """, (execution_id,))
+             ORDER BY e.created_at, e.id LIMIT %s OFFSET %s
+        """, (execution_id, page_size + 1, effect_offset))
         rows = self.env.cr.fetchall()
+        effects_truncated = len(rows) > page_size
+        rows = rows[:page_size]
         effects, refs = [], []
         epoch = self.env["ir.config_parameter"].sudo().get_str(EPOCH)
         for event_id, prepared, marker, status, terminal_match in rows:
@@ -290,10 +295,13 @@ class CausalStore(models.AbstractModel):
         self.env.cr.execute("""
             SELECT payload FROM odoograph_causal_event
              WHERE execution = %s AND kind IN ('attempt', 'returned', 'denied')
-             ORDER BY created_at LIMIT 300
-        """, (execution_id,))
+             ORDER BY created_at, id LIMIT %s OFFSET %s
+        """, (execution_id, page_size + 1, operation_offset))
+        operation_rows = self.env.cr.fetchall()
+        operations_truncated = len(operation_rows) > page_size
+        operation_rows = operation_rows[:page_size]
         operations = {}
-        for item, in self.env.cr.fetchall():
+        for item, in operation_rows:
             records = [key for key in item["records"] if self._can_read({**item, "record": key})]
             if not records:
                 # Create attempts have no record ID yet. Only effects the reader can see may expose the operation.
@@ -303,6 +311,8 @@ class CausalStore(models.AbstractModel):
             operator = operations.setdefault(item["operation"], {
                 "id": item["operation"], "operation": item["verb"], "model": item["model"], "records": records,
                 "stage": "unknown", "authorization": "unknown", "effects": [],
+                "requester": item.get("requester"), "execution_actor": item.get("execution_actor"),
+                "write_actor": item.get("write_actor"),
             })
             if item["kind"] == "attempt":
                 operator["stage"] = "attempted"
@@ -325,6 +335,10 @@ class CausalStore(models.AbstractModel):
                 "operations": list(operations.values()), "effects": effects, "sources": refs,
                 "recorded_losses": loss_count,
                 "native_session": origin["session"], "parent_session": origin["parent_session"],
+                "requester": origin["requester"], "execution_actor": origin["execution_actor"],
+                "operations_truncated": operations_truncated, "effects_truncated": effects_truncated,
+                "next_operation_offset": operation_offset + len(operation_rows) if operations_truncated else None,
+                "next_effect_offset": effect_offset + len(rows) if effects_truncated else None,
                 "limit": "Enrolled ORM effects only; unobserved effects remain unknown."}
 
     @api.model

@@ -55,7 +55,10 @@ def span(env, family, *, session=None, cron=None):
     event = {
         "id": new_id(), "kind": "origin", "family": family, "execution": execution,
         "request": new_id(), "http": bool(request), "pid": os.getpid(),
-        "requester": env.uid, "execution_actor": env.uid, "execution_sudo": env.su,
+        # A deferred callback executes as its worker, but the native session's creator
+        # remains the requester. Keep those principals distinct for authorization and audit.
+        "requester": session.sudo().create_uid.id if session and session.sudo().create_uid else env.uid,
+        "execution_actor": env.uid, "execution_sudo": env.su,
         "company": env.company.id, "database": env.cr.dbname, "build": release.version,
         "epoch": epoch, "cron": cron, "session": session.id if session else None,
         "parent_session": (session.sudo().parent_session_id.id or None) if session else None,
