@@ -1,0 +1,26 @@
+[
+  {
+    "id":"P01", "focus":"repair_route.approve",
+    "query":"RepairDesk Dispatch confirmation planner revoked permission work order persistent effect",
+    "question":"For RepairDesk in East, identify the Dispatch tool, permission group required at confirmation, result after that group is revoked and whether an order is written.",
+    "fields":{"tool":"symbol","group":"symbol","outcome":"label","record_written":"boolean"}
+  },
+  {
+    "id":"P02", "focus":"current_registry.invoice_release",
+    "query":"North invoice_release v2 legacy v1 version preview policy accountant stale result write",
+    "question":"For North invoice release, identify the active method and required group. Give the result after a revision mismatch and whether an invoice is written.",
+    "fields":{"active_method":"symbol","group":"symbol","outcome":"label","record_written":"boolean"}
+  },
+  {
+    "id":"P03", "focus":"order_book.commit_order",
+    "query":"East work order commit notification tool persistent effect queue accepted partner delivery receipt",
+    "question":"For the East work order, give the persistent model, the notification tool, the type of receipt required for delivery and whether actual delivery was proved.",
+    "fields":{"model":"symbol","notify_tool":"symbol","required_receipt":"symbol","delivery_proved":"boolean"}
+  },
+  {
+    "id":"P04", "focus":"portal_entry.portal_read",
+    "query":"East portal public discovery authenticated actor read tool West internal company evidence",
+    "question":"For the East portal, give the entry method and discovered tool. Who made a successful authenticated East portal read? Return null if no actor can be identified. Does the authenticated West fixture establish East portal read?",
+    "fields":{"method":"symbol","read_tool":"symbol","active_actor":"symbol","west_proves_east":"boolean"}
+  }
+]

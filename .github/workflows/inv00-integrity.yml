@@ -27,3 +27,7 @@ jobs:
         run: |
           python3 tools/run_inv00_pilot.py --dry-run
           python3 tools/test_inv00_pilot.py
+      - name: Validate tool adoption and retrieval experiments
+        run: python3 tools/test_inv00_next.py
+      - name: Verify evidence composition and source resolution
+        run: python3 tools/test_inv00_composition.py

@@ -1,0 +1,38 @@
+{
+  "P01": {
+    "facts": {
+      "tool": {"expected":"issue_order","proof":[[["fixture/repair_route.py",5],["fixture/dispatch.py",5]]]},
+      "group": {"expected":"planner","proof":[[["fixture/permissions.py",2],["fixture/dispatch.py",6]]]},
+      "outcome": {"expected":"access_denied","aliases":["access denied","permission denied"],"proof":[[["fixture/permissions.py",3],["fixture/dispatch.py",8]]]},
+      "record_written": {"expected":false,"proof":[[["fixture/permissions.py",3],["fixture/order_book.py",5]]]}
+    },
+    "competing": []
+  },
+  "P02": {
+    "facts": {
+      "active_method": {"expected":"validate_invoice","proof":[[["fixture/current_registry.py",5],["fixture/current_invoice.py",3]]]},
+      "group": {"expected":"accountant","proof":[[["fixture/current_registry.py",5],["fixture/current_invoice.py",4]]]},
+      "outcome": {"expected":"stale","aliases":["stale revision","revision mismatch"],"proof":[[["fixture/current_registry.py",5],["fixture/current_invoice.py",5]]]},
+      "record_written": {"expected":false,"proof":[[["fixture/current_invoice.py",5],["fixture/invoice_book.py",3]]]}
+    },
+    "competing": [["fixture/legacy_registry.py",2],["fixture/legacy_registry.py",3]]
+  },
+  "P03": {
+    "facts": {
+      "model": {"expected":"work.order","proof":[[["fixture/order_book.py",4]]]},
+      "notify_tool": {"expected":"notify_partner","proof":[[["fixture/order_book.py",7],["fixture/notification.py",4]]]},
+      "required_receipt": {"expected":"partner_receipt","proof":[[["fixture/notification.py",5],["fixture/receipts.py",1]]]},
+      "delivery_proved": {"expected":false,"proof":[[["fixture/notification.py",5],["fixture/receipts.py",2]]]}
+    },
+    "competing": [["fixture/receipts.py",3]]
+  },
+  "P04": {
+    "facts": {
+      "method": {"expected":"view_portal","proof":[[["fixture/portal_entry.py",5]]]},
+      "read_tool": {"expected":"read_work_order","proof":[[["fixture/portal_entry.py",5],["fixture/portal_fixture.py",2]]]},
+      "active_actor": {"expected":null,"proof":[[["fixture/portal_fixture.py",3]]]},
+      "west_proves_east": {"expected":false,"proof":[[["fixture/portal_fixture.py",3],["fixture/internal_fixture.py",3]]]}
+    },
+    "competing": [["fixture/internal_fixture.py",2]]
+  }
+}

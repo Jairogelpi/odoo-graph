@@ -1,0 +1,114 @@
+{
+  "schema": "inv00.composition.sources.v1",
+  "modules": {
+    "fixture/repair_route.py": [
+      "from fixture.dispatch import submit_repair",
+      "",
+      "def approve():",
+      "    \"\"\"East RepairDesk sends a proposal to Dispatch when a supervisor confirms it.\"\"\"",
+      "    return submit_repair()"
+    ],
+    "fixture/dispatch.py": [
+      "from fixture.permissions import check_permission",
+      "from fixture.order_book import commit_order",
+      "",
+      "def submit_repair():",
+      "    \"\"\"The Dispatch tool is issue_order. It checks access before it writes a work order.\"\"\"",
+      "    if check_permission():",
+      "        return commit_order()",
+      "    return 'access_denied'"
+    ],
+    "fixture/permissions.py": [
+      "def check_permission():",
+      "    \"\"\"For an East repair, recheck the planner group in East at confirmation.",
+      "    A revoked planner is denied, even if the earlier RepairDesk preview was accepted.",
+      "    An auditor may read a work order, and cannot confirm it.",
+      "    \"\"\"",
+      "    return None"
+    ],
+    "fixture/order_book.py": [
+      "from fixture.notification import notify_partner",
+      "",
+      "def commit_order():",
+      "    \"\"\"After authorization a write persists one work.order record.",
+      "    If permission fails there is no commit and no notification.",
+      "    \"\"\"",
+      "    return notify_partner()"
+    ],
+    "fixture/notification.py": [
+      "from fixture.receipts import partner_receipt",
+      "",
+      "def notify_partner():",
+      "    \"\"\"The synthetic notification tool queues an East partner message after a commit.",
+      "    HTTP acceptance proves queue acceptance. Delivery needs a matching partner_receipt.",
+      "    \"\"\"",
+      "    return partner_receipt()"
+    ],
+    "fixture/receipts.py": [
+      "def partner_receipt():",
+      "    \"\"\"For the East request the notifier is accepted; no East delivery receipt was observed.",
+      "    An available receipt for a West request belongs to a different company and request.",
+      "    \"\"\"",
+      "    return None"
+    ],
+    "fixture/current_registry.py": [
+      "from fixture.current_invoice import validate_invoice",
+      "from fixture.legacy_registry import legacy_invoice",
+      "",
+      "def invoice_release():",
+      "    \"\"\"The North fixture is release v2. Its active binding is validate_invoice.",
+      "    Legacy v1 rules remain documented for migration and are inactive in North.",
+      "    \"\"\"",
+      "    return validate_invoice()"
+    ],
+    "fixture/legacy_registry.py": [
+      "def legacy_invoice():",
+      "    \"\"\"Revision v1 invoice_release required reviewer and produced invoice.legacy.",
+      "    The old policy allowed update even after the preview revision changed.",
+      "    Documentation of v1, superseded in the North fixture.",
+      "    \"\"\"",
+      "    return None"
+    ],
+    "fixture/current_invoice.py": [
+      "from fixture.invoice_book import post_invoice",
+      "",
+      "def validate_invoice():",
+      "    \"\"\"Revision v2 requires accountant in North and checks the preview revision.",
+      "    If the confirmation revision differs, return stale and skip all writes.",
+      "    A matching revision may invoke post_invoice.",
+      "    \"\"\"",
+      "    return post_invoice()"
+    ],
+    "fixture/invoice_book.py": [
+      "def post_invoice():",
+      "    \"\"\"In revision v2 a matching authorized confirmation writes invoice.current.",
+      "    This committed record is the persistent effect. A stale proposal never reaches this write.",
+      "    \"\"\"",
+      "    return None"
+    ],
+    "fixture/portal_entry.py": [
+      "from fixture.portal_fixture import view_portal",
+      "from fixture.internal_fixture import internal_read",
+      "",
+      "def portal_read():",
+      "    \"\"\"Public portal discovery for company East enters view_portal.",
+      "    The authenticated West internal_read fixture is separate.",
+      "    \"\"\"",
+      "    return view_portal()"
+    ],
+    "fixture/portal_fixture.py": [
+      "def view_portal():",
+      "    \"\"\"The East portal confirmed discovery of read_work_order and denial without credentials.",
+      "    There is no observed authenticated East portal actor or successful read.",
+      "    \"\"\"",
+      "    return None"
+    ],
+    "fixture/internal_fixture.py": [
+      "def internal_read():",
+      "    \"\"\"The West internal fixture has an authenticated read_work_order result.",
+      "    It ran through an internal service identity and says nothing about the East portal.",
+      "    \"\"\"",
+      "    return None"
+    ]
+  }
+}
