@@ -158,7 +158,8 @@ def laboratory_states(row, build, database, source):
 
 
 class ExecutionIndex:
-    def __init__(self, lab_path=None):
+    def __init__(self, lab_path=None, live=None):
+        self.live = live
         self.sources = Sources()
         self.semantic = json_file(BASE / "semantic/graph.json")
         self.dynamic = json_file(BASE / "dynamic/execution-graph.json")
@@ -181,15 +182,21 @@ class ExecutionIndex:
         if self.lab:
             rows.extend({"id":item["id"],"family":item["family"],"coverage":lab_coverage(item)}
                         for item in self.lab["cases"])
+        if self.live:
+            rows.extend(self.live.list())
         return rows
 
     def coverage(self):
-        return {family:{"historical":list(ids),"new": [row["id"] for row in self.list()
-                                                       if row["family"]==family and row["id"] not in ids],
+        rows = self.list()
+        return {family:{"historical":list(FAMILIES.get(family, ())),
+                        "new": [row["id"] for row in rows
+                                if row["family"] == family and row["id"] not in FAMILIES.get(family, ())],
                         "outside": "unobserved executions and effects without an independent witness"}
-                for family,ids in FAMILIES.items()}
+                for family in dict.fromkeys([*FAMILIES, *(row["family"] for row in rows if row["id"].startswith("live-"))])}
 
     def resolve(self, token):
+        if self.live and token.startswith("causal:"):
+            return self.live.resolve(token)
         return self.sources.resolve(token)
 
     def concepts(self, tool):
@@ -239,6 +246,8 @@ class ExecutionIndex:
                 "sources":list(refs.values()),"limit":"Historical evidence and identifiers vary by family."}
 
     def query(self, name):
+        if self.live and name.startswith("live-"):
+            return self.live.query(name)
         if name in self.history:
             return self.history_query(name)
         if self.lab:

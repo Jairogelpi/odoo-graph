@@ -2,10 +2,12 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 from time import perf_counter_ns
 
 from inv00_vertical import ExecutionIndex, ROOT, digest, sanitize_lab
+from inv00_causal_client import CausalClient
 from verify_inv00 import EvidenceResolver, json_file
 
 
@@ -92,6 +94,7 @@ def agent_packet(index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab", type=Path, help="Sanitized laboratory capture")
+    parser.add_argument("--live-url", help="Local Odoo URL. Use ODOOGRAPH_LIVE_TOKEN for the authorized user's key.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--show")
@@ -103,6 +106,12 @@ def main():
     parser.add_argument("--original", type=Path, help="Permitted original witness for a --resolve request")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    live = None
+    if args.live_url:
+        token = os.environ.get("ODOOGRAPH_LIVE_TOKEN")
+        if not token:
+            parser.error("--live-url requires ODOOGRAPH_LIVE_TOKEN")
+        live = CausalClient(args.live_url, "inv00_lab", token)
     if args.original and (not args.resolve or not args.lab or args.original.resolve().is_relative_to(ROOT.resolve())):
         parser.error("--original requires --resolve, --lab and a private witness outside the repository")
     if args.export_lab:
@@ -114,7 +123,7 @@ def main():
     elif args.report:
         result = report(args.lab)
     else:
-        index = ExecutionIndex(args.lab)
+        index = ExecutionIndex(args.lab, live=live)
         if args.list:
             result = index.list()
         elif args.coverage:
@@ -122,8 +131,10 @@ def main():
         elif args.show:
             result = index.query(args.show)
         elif args.resolve:
-            for entry in index.list():
-                index.query(entry["id"])
+            if not args.resolve.startswith("causal:"):
+                for entry in index.list():
+                    if not entry["id"].startswith("live-"):
+                        index.query(entry["id"])
             result = index.resolve(args.resolve)
             if args.original:
                 checksum = digest(args.original)

@@ -3,7 +3,7 @@ name: INV-00 integrity
 on:
   pull_request:
   push:
-    branches: [main, codex/inv00-persistent-capture]
+    branches: [main, codex/inv00-persistent-capture, codex/inv00-causal-resilience]
   workflow_dispatch:
 
 permissions:
@@ -39,3 +39,5 @@ jobs:
         run: python3 tools/test_inv00_vertical.py
       - name: Reject incorrect persistent operation attribution
         run: python3 tools/test_inv00_persistent.py
+      - name: Reconcile causal observations and validate live index routing
+        run: python3 tools/test_inv00_causal.py
