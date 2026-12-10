@@ -28,8 +28,8 @@ class VerticalTests(unittest.TestCase):
 
     def test_sales_scope_and_effect(self):
         row = self.index.query("sales_confirmed")
-        self.assertEqual(row["coverage"], "demonstrated_attribution")
-        self.assertEqual(row["typed_facts"]["technical_authorization"],"true")
+        self.assertEqual(row["coverage"], "observed_execution")
+        self.assertEqual(row["typed_facts"]["technical_authorization"],"unknown")
         self.assertEqual(row["typed_facts"]["persistent_value_changed"],"true")
         self.assertEqual(row["typed_facts"]["receiver_accepted"],"true")
         self.assertEqual(row["typed_facts"]["external_effect_applied"],"unknown")

@@ -228,37 +228,41 @@ def mcp(name, key, actor, token, target):
     })
 
 
-try:
-    (auto_order, mcp_order, denied_order), (seller, restricted), (seller_key, restricted_key) = fixtures()
-    automation(auto_order)
-    mcp("mcp_write", mcp_order, seller, seller_key, mark+" mcp approved")
-    assert cases[-1]["error"] is None and cases[-1]["witness_after"]["value"] == mark+" mcp approved"
-    assert cases[-1]["witness_after"]["writer"] == seller
-    mcp("mcp_denied", denied_order, restricted, restricted_key, mark+" mcp forbidden")
-    assert cases[-1]["error"] == "mcp_is_error"
-    assert cases[-1]["witness_after"]["row_xid"] == cases[-1]["before"]["row_xid"]
-finally:
-    # Every ID was allocated by this invocation, in this database.
-    with registry.cursor() as cursor:
-        cleanup = api.Environment(cursor, SUPERUSER_ID, dict(quiet, active_test=False))
-        cleanup["res.users.apikeys"].search([("name","=",mark+" key")]).unlink()
-        for model, record_id in reversed(created):
-            owned = cleanup[model].browse(record_id).exists()
-            if owned:
-                if model == MODEL and owned.state not in ("draft", "cancel"):
-                    owned._action_cancel()
-                owned.unlink()
-        cursor.commit()
 
-with registry.cursor(readonly=True) as cursor:
-    head = api.Environment(cursor, SUPERUSER_ID, dict(quiet, active_test=False))
-    remaining = sum(bool(head[name].browse(key).exists()) for name, key in created)
-    remaining += head["res.partner"].search_count([("name","=like",mark+"%")])
-    remaining += head["res.users.apikeys"].search_count([("name","=",mark+" key")])
-    remaining += head["base.automation"].search_count([("name","=like",mark+"%")])
-assert remaining == 0
-print("INV13_LIVE " + json.dumps({
-    "schema":"odoograph.vertical.lab.v1","database":env.cr.dbname,"build":release.version,"fixture":mark,
-    "cases":cases,"fixture_remaining":remaining,"receiver_requests":0,
-    "provider_calls":0,"case_assertions_passed":True,
-},ensure_ascii=False,default=str))
+def main():
+    try:
+        (auto_order, mcp_order, denied_order), (seller, restricted), (seller_key, restricted_key) = fixtures()
+        automation(auto_order)
+        mcp("mcp_write", mcp_order, seller, seller_key, mark+" mcp approved")
+        assert cases[-1]["error"] is None and cases[-1]["witness_after"]["value"] == mark+" mcp approved"
+        assert cases[-1]["witness_after"]["writer"] == seller
+        mcp("mcp_denied", denied_order, restricted, restricted_key, mark+" mcp forbidden")
+        assert cases[-1]["error"] == "mcp_is_error"
+        assert cases[-1]["witness_after"]["row_xid"] == cases[-1]["before"]["row_xid"]
+    finally:
+        # Every ID was allocated by this invocation, in this database.
+        with registry.cursor() as cursor:
+            cleanup = api.Environment(cursor, SUPERUSER_ID, dict(quiet, active_test=False))
+            cleanup["res.users.apikeys"].search([("name","=",mark+" key")]).unlink()
+            for model, record_id in reversed(created):
+                owned = cleanup[model].browse(record_id).exists()
+                if owned:
+                    if model == MODEL and owned.state not in ("draft", "cancel"):
+                        owned._action_cancel()
+                    owned.unlink()
+            cursor.commit()
+    with registry.cursor(readonly=True) as cursor:
+        head = api.Environment(cursor, SUPERUSER_ID, dict(quiet, active_test=False))
+        remaining = sum(bool(head[name].browse(key).exists()) for name, key in created)
+        remaining += head["res.partner"].search_count([("name","=like",mark+"%")])
+        remaining += head["res.users.apikeys"].search_count([("name","=",mark+" key")])
+        remaining += head["base.automation"].search_count([("name","=like",mark+"%")])
+    assert remaining == 0
+    print("INV13_LIVE " + json.dumps({
+        "schema":"odoograph.vertical.lab.v1","database":env.cr.dbname,"build":release.version,"fixture":mark,
+        "cases":cases,"fixture_remaining":remaining,"receiver_requests":0,
+        "provider_calls":0,"case_assertions_passed":True,
+    },ensure_ascii=False,default=str))
+
+if __name__ == '__main__':
+    main()

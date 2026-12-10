@@ -27,6 +27,8 @@ class Scope:
     company: int | None = None
     transaction: str | None = None
     correlation: str | None = None
+    field: str | None = None
+    operation_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -196,7 +198,8 @@ def live(trace):
     for index, row in enumerate(data["capture"]):
         label = "external_confirmed" if row["case"] == "apply" else "external_acceptance_only"
         scope = Scope(label, data["build"], data["database"], row["model"], row["record_id"],
-                      row["operation"], row["uid"], row["company"], row["tx"], row["correlation"])
+                      row["operation"], row["uid"], row["company"], row["tx"], row["correlation"],
+                      row.get("field"), row["correlation"])
         loc = f"/capture/{index}"
         receiver = row["receiver"]
         binding = (receiver["correlation"], receiver["model"], receiver["record_id"])
@@ -209,12 +212,18 @@ def live(trace):
             ("tool_success", f"{loc}/tool_result_success", "execution"),
             ("value_before", f"{loc}/before", "before"),
             ("staged_value", f"{loc}/staged_value", "open_transaction"),
+            ("staged_row_xid", f"{loc}/staged_row_xid", "open_transaction"),
             ("committed", f"{loc}/committed", "transaction"),
             ("value_after_durable", f"{loc}/independent_orm_after/value", "after_commit"),
             ("write_uid", f"{loc}/independent_orm_after/write_uid", "after_commit"),
             ("receiver_status", f"{loc}/receiver/status", "receiver"),
             ("receiver_receipt_kind", f"{loc}/receiver/receipt_kind", "receiver"),
         ])
+        for oracle_index, oracle in enumerate(data.get("oracle", [])):
+            if oracle["correlation"] == scope.correlation and "row_xid" in oracle["postgres"]:
+                states = cases[label]
+                states.append(trace.observed(scope, "confirmed_row_xid",
+                                             f"/oracle/{oracle_index}/postgres/row_xid", "after_commit"))
     return cases
 
 
@@ -243,7 +252,8 @@ def evaluate(scope, observations):
                                                     scope.build, scope.database, scope.entity))
     allowed = value("permission_check", "authorization")
     denied = value("authorization_denied", "authorization") is True
-    permit = (False if denied else allowed if auditable and value("actor_sudo", "authorization") is False else None)
+    permit = False if denied or allowed is False else (
+        allowed if auditable and value("actor_sudo", "authorization") is False else None)
     authorization = conclusion("technical_authorization", permit, [
         ("permission_check","authorization"), ("actor_sudo","authorization"), ("authorization_denied","authorization")],
         "explicit_effective_check_or_observed_denial")
@@ -256,17 +266,25 @@ def evaluate(scope, observations):
     durable = value("value_after_durable", "after_commit")
     writer = value("write_uid", "after_commit")
     durable_pair = initial is not None and durable is not None
+    staged_xid = value("staged_row_xid", "open_transaction")
+    confirmed_xid = value("confirmed_row_xid", "after_commit")
     durable_match = (durable_pair and writer == scope.actor and auditable and value("committed","transaction") is True
+                     and staged_xid is not None and staged_xid == confirmed_xid
                      and value("staged_value","open_transaction") == durable)
     scoped_historical = scope.case in {"write_authorized", "persisted_after_commit", "scheduled_automation"}
     scoped_historical = scoped_historical and value("write_actor_matches", "after_commit") is True
     persisted = (initial != durable) if (durable_match or (durable_pair and scoped_historical)) else None
     persistence = conclusion("persistent_value_changed", persisted, [
         ("value_before","before"), ("value_after_durable","after_commit"), ("committed","transaction"),
-        ("write_uid","after_commit"), ("write_actor_matches","after_commit"), ("staged_value","open_transaction")],
-        "independent_committed_state_and_writer")
-    if auditable and durable_pair and writer is not None and writer != scope.actor:
-        persistence["state"] = "unknown"
+        ("write_uid","after_commit"), ("write_actor_matches","after_commit"), ("staged_value","open_transaction"),
+        ("staged_row_xid","open_transaction"), ("confirmed_row_xid","after_commit")],
+        "continuity_of_observed_row_version_or_historical_witness")
+    observed_state = conclusion("observed_field_changed", initial != durable if durable_pair else None, [
+        ("value_before","before"), ("value_after_durable","after_commit")], "independent_before_and_after")
+    # These traces predate atomic operation markers. Their row continuity is not a causal proof.
+    attribution = conclusion("field_change_attributed", None, [], "operation_marker_required")
+    effective = conclusion("operation_authorization", False if denied else None, [
+        ("authorization_denied","authorization")], "observed_denial_or_unresolved_operation_policy")
 
     status = value("receiver_status", "receiver")
     ok = 200 <= status < 300 if type(status) is int and auditable and scope.correlation else None
@@ -284,12 +302,12 @@ def evaluate(scope, observations):
             reading = True
     read = conclusion("metadata_read_observed", reading, [
         ("returned_fields","result"), ("read_result","execution")], "native_metadata_result")
-    return [authorization, execution, persistence, received, effect, read]
+    return [authorization, execution, persistence, received, effect, read, observed_state, attribution, effective]
 
 
 def public_scope(scope):
     record = asdict(scope)
-    for key in ("actor", "company", "transaction", "record", "correlation"):
+    for key in ("actor", "company", "transaction", "record", "correlation", "operation_id"):
         record[key] = "observed" if record[key] is not None else None
     return record
 

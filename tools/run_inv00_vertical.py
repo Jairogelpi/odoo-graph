@@ -9,6 +9,15 @@ from inv00_vertical import ExecutionIndex, ROOT, digest, sanitize_lab
 from verify_inv00 import EvidenceResolver, json_file
 
 
+# Witness states fixed by the synthetic fixture protocol before evaluating the extractor.
+LAB_WITNESSES = {
+    "sales_confirmed": ("true", "true"), "purchase_denied": ("false", "false"),
+    "stock_partial": ("false", "true"), "stock_concurrent": ("false", "false"),
+    "account_rollback": ("true", "false"), "automation_confirmed": ("true", "true"),
+    "mcp_write": ("true", "true"), "mcp_denied": ("false", "false"),
+}
+
+
 def report(lab_file):
     index = ExecutionIndex(lab_file)
     if not index.lab:
@@ -16,14 +25,9 @@ def report(lab_file):
     start = perf_counter_ns()
     executions = [index.query(row["id"]) for row in index.lab["cases"]]
     duration = (perf_counter_ns()-start)/1_000_000
-    # Witness states (tool result, committed row change) fixed per fixture before the capture.
-    expected = {"sales_confirmed":("true","true"),"purchase_denied":("false","false"),
-                "stock_partial":("false","true"),"stock_concurrent":("false","false"),
-                "account_rollback":("true","false"),"automation_confirmed":("true","true"),
-                "mcp_write":("true","true"),"mcp_denied":("false","false")}
     comparisons = []
     for row in executions:
-        oracle = expected[row["id"]]
+        oracle = LAB_WITNESSES[row["id"]]
         actual = tuple(row["typed_facts"][key] for key in ("tool_succeeded","persistent_value_changed"))
         comparisons.append({"case":row["id"],"coverage":row["coverage"],"expected":oracle,"actual":actual,
                             "matches":actual==oracle,
@@ -61,13 +65,21 @@ def case_packet(index, name):
         "proposal":row["target_value"],"field":row["field"],"evidence_id":ref,
     }
     facts = case["typed_facts"]
+    receiver = row["external"]
+    status = receiver.get("http_status")
+    accepted = "unknown"
+    if receiver.get("receipt_matches") is True and type(status) is int:
+        accepted = "true" if 200 <= status < 300 else "false"
+    authorization = "false" if row["effective_access"] is False else "unknown"
+    if row["effective_access"] is True and row.get("actor_sudo") is False:
+        authorization = "true"
     return {
         "id":row["id"], "baseline":observed,
         "structured":observed | {"typed_facts":facts,"relations":case["relations"]},
         "expected": {
             "requester":row["actor_id"], "company":row["company_id"],
-            "authorization":facts["technical_authorization"], "persisted":facts["persistent_value_changed"],
-            "accepted":facts["receiver_accepted"], "external_applied":facts["external_effect_applied"],
+            "authorization":authorization, "persisted":LAB_WITNESSES[name][1],
+            "accepted":accepted, "external_applied":"unknown",
             "evidence":ref,
         },
     }

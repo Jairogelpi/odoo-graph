@@ -1,0 +1,10 @@
+<odoo noupdate="1">
+    <record id="ir_cron_expire_evidence" model="ir.cron">
+        <field name="name">Odoograph laboratory evidence retention</field>
+        <field name="model_id" ref="model_odoograph_capture_store"/>
+        <field name="state">code</field>
+        <field name="code">model._expire_evidence()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

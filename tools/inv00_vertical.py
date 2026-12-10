@@ -116,27 +116,30 @@ def sanitize_lab(private):
 
 
 def lab_coverage(row):
-    # Without the writer's transaction, or with another stamped writer, the change is not bound to this execution.
+    # Legacy captures do not have a same-operation transaction marker.
     if row["tx"] is None or (row["commit_called"] and row["witness_after"]["writer"] != row["actor_id"]):
         return "partial_attribution"
-    return "demonstrated_attribution" if row.get("session_id") else "observed_execution"
+    return "observed_execution"
 
 
 def laboratory_states(row, build, database, source):
     """Reuse the scoped fact evaluator with per-execution pseudonyms."""
     scope = Scope(row["id"],build,database,row["model"],row["record_id"],row["operation"],
-                  row["actor_id"],row["company_id"],row["tx"],row["id"])
+                  row["actor_id"],row["company_id"],row["tx"],row["id"],row["field"],row["id"])
     after, staged = row["witness_after"], row["staged"]
     primitives = [
         ("permission_check",row["effective_access"],"authorization","/effective_access"),
-        ("actor_sudo",False,"authorization","/effective_access"),
         ("tool_success",row["error"] is None,"execution","/error"),
         ("value_before",row["before"]["value"],"before","/before/value"),
         ("value_after_durable",after["value"],"after_commit","/witness_after/value"),
         ("staged_value",staged["value"],"open_transaction","/staged/value"),
         ("write_uid",after["writer"],"after_commit","/witness_after/writer"),
         ("committed",row["commit_called"],"transaction","/commit_called"),
+        ("staged_row_xid",staged["row_xid"],"open_transaction","/staged/row_xid"),
+        ("confirmed_row_xid",after["row_xid"],"after_commit","/witness_after/row_xid"),
     ]
+    if type(row.get("actor_sudo")) is bool:
+        primitives.append(("actor_sudo",row["actor_sudo"],"authorization","/actor_sudo"))
     external = row["external"]
     if external.get("receipt_matches"):
         primitives.extend([
@@ -148,7 +151,8 @@ def laboratory_states(row, build, database, source):
     results = {item["proposition"]:item["state"] for item in findings}
     # A before/after independent oracle for this fixture can refute the proposed change
     # on rollback/denial without assuming absence of every intermediate execution.
-    if not row["commit_called"] and after["row_xid"] == row["before"]["row_xid"] and after["value"] == row["before"]["value"]:
+    if (not row["commit_called"] and after["row_xid"] is not None
+            and after["row_xid"] == row["before"]["row_xid"] and after["value"] == row["before"]["value"]):
         results["persistent_value_changed"] = "false"
     return results
 

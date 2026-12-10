@@ -3,7 +3,7 @@ name: INV-00 integrity
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, codex/inv00-persistent-capture]
   workflow_dispatch:
 
 permissions:
@@ -37,3 +37,5 @@ jobs:
         run: python3 tools/test_inv00_business_facts.py
       - name: Verify read-only execution projection and evidence links
         run: python3 tools/test_inv00_vertical.py
+      - name: Reject incorrect persistent operation attribution
+        run: python3 tools/test_inv00_persistent.py
