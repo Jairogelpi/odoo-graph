@@ -49,11 +49,37 @@ class VerticalTests(unittest.TestCase):
         self.assertEqual((denied["technical_authorization"],denied["persistent_value_changed"]),("false","false"))
 
     def test_agent_arms_share_exact_source_material(self):
-        packet = agent_packet(self.index)
-        for key, value in packet["baseline"].items():
-            self.assertEqual(packet["structured"][key],value)
-        self.assertEqual(packet["expected"]["evidence"],packet["baseline"]["evidence_id"])
-        self.assertEqual(packet["expected"]["external_applied"],"unknown")
+        cases = agent_packet(self.index)["cases"]
+        self.assertEqual(len(cases),5)
+        for packet in cases:
+            for key, value in packet["baseline"].items():
+                self.assertEqual(packet["structured"][key],value)
+            # The baseline carries raw observations only, never a derived state or scope prose.
+            self.assertTrue(set(packet["baseline"]["receiver"]) <= {"http_status","receipt_matches"})
+            self.assertNotIn("typed_facts",packet["baseline"])
+            self.assertEqual(packet["expected"]["evidence"],packet["baseline"]["evidence_id"])
+            self.assertEqual(packet["expected"]["external_applied"],"unknown")
+        denied = next(row for row in cases if row["id"] == "purchase_denied")
+        self.assertEqual(denied["baseline"]["tool_error"],"AccessError")
+        self.assertEqual(denied["expected"]["authorization"],"false")
+
+    def test_live_capture_never_overclaims(self):
+        live = VERTICAL / "lab-live.json"
+        result = report(live)
+        self.assertTrue(result["capture_cleanup_verified"])
+        self.assertEqual(result["overclaims"],0)
+        index = ExecutionIndex(live)
+        self.assertEqual(index.coverage()["automation"]["new"],["automation_confirmed"])
+        self.assertEqual(index.coverage()["mcp"]["new"],["mcp_write","mcp_denied"])
+        automation = index.query("automation_confirmed")
+        # The hook saw the requester, yet SQL stamped another writer: persistence stays unknown.
+        self.assertEqual(automation["coverage"],"partial_attribution")
+        self.assertEqual(automation["typed_facts"]["persistent_value_changed"],"unknown")
+        mcp = index.query("mcp_write")
+        self.assertEqual(mcp["coverage"],"partial_attribution")
+        self.assertEqual(mcp["typed_facts"]["technical_authorization"],"unknown")
+        denied = index.query("mcp_denied")["typed_facts"]
+        self.assertEqual((denied["tool_succeeded"],denied["persistent_value_changed"]),("false","false"))
 
     def test_altered_reference_and_unknown_id_rejected(self):
         with self.assertRaises(KeyError):

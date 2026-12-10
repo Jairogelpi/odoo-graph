@@ -1,0 +1,508 @@
+{
+  "schema": "odoograph.vertical.report.v1",
+  "capture_cleanup_verified": true,
+  "executions": [
+    {
+      "schema": "odoograph.execution_view.v1",
+      "id": "automation_confirmed",
+      "family": "automation",
+      "observed": true,
+      "coverage": "partial_attribution",
+      "bindings": {
+        "agent": "agent-1",
+        "requester": "actor-1",
+        "company": "company-1",
+        "configuration": {
+          "company_id": "company-1",
+          "skill_id": "skill-1",
+          "scope": "on_write rule on synthetic order"
+        },
+        "tool": "ai_tool_update_records",
+        "proposal": {
+          "field": "client_order_ref",
+          "value": "fixture automation approved",
+          "confirmation": "auto_confirm"
+        },
+        "effective_authorization": "true",
+        "entity": {
+          "model": "sale.order",
+          "record": "record-1"
+        },
+        "before": {
+          "value": "fixture automation initial",
+          "state": "draft",
+          "writer": "actor-2",
+          "row_xid": "tx-2",
+          "witness_ms": 1.750113
+        },
+        "after": {
+          "value": "fixture automation approved",
+          "state": "draft",
+          "writer": "actor-2",
+          "row_xid": "tx-3",
+          "witness_ms": 0.548844
+        },
+        "persistence": "unknown",
+        "external": {
+          "state": "unknown",
+          "scope": "no receiver witness"
+        }
+      },
+      "relations": [
+        {
+          "id": "27c9c825bff8cd2655bcbf0bde429c065b9bb2459fa6aa3bfe5ade9a5d63cd5c",
+          "from": "automation_confirmed",
+          "relation": "observed_on",
+          "to": "sale.order:record-1",
+          "evidence_occurrence": "Recd1f498355c8a50"
+        },
+        {
+          "id": "635fa401b505ee397c7891ea0d14d1f6b1d3a67391aa0d1696b3b781d75beba3",
+          "from": "automation_confirmed",
+          "relation": "used_tool",
+          "to": "ai_tool_update_records",
+          "evidence_occurrence": "Recd1f498355c8a50"
+        },
+        {
+          "id": "a2911c735508cdeb79f8afbe9f6a59477ecf1dae720087e9635e4cdf4e589dc7",
+          "from": "automation_confirmed",
+          "relation": "executed_by",
+          "to": "agent-1",
+          "evidence_occurrence": "Recd1f498355c8a50"
+        }
+      ],
+      "typed_facts": {
+        "technical_authorization": "true",
+        "tool_succeeded": "true",
+        "persistent_value_changed": "unknown",
+        "receiver_accepted": "unknown",
+        "external_effect_applied": "unknown",
+        "metadata_read_observed": "unknown"
+      },
+      "tools": [
+        {
+          "tool": "ai_tool_update_records",
+          "xmlid": "ai.ir_actions_server_update_records",
+          "model": "ai.tool",
+          "reference": {
+            "id": "R4afc715de11693b0",
+            "source": "inventory/tool-outputs.json",
+            "selector": "/tools/20",
+            "sha256": "b15c88888e1a6234b1a58a5da300fa008036fabc2a3b019ee6af6f7a692c24ab",
+            "provenance": "public_prior_trace"
+          }
+        }
+      ],
+      "catalog": {
+        "inventory": {
+          "id": "R18ac309978df91c7",
+          "source": "inventory/snapshot.json",
+          "selector": "/runtime_registry_model_count",
+          "sha256": "3d3da78367d0f0040ca895ecfd7f115cc026114b719c29154876b81b761e22c2",
+          "provenance": "public_prior_trace"
+        },
+        "security": {
+          "id": "R1209fda769166b7a",
+          "source": "security/matrix.json",
+          "selector": "/control_points/1",
+          "sha256": "c8298d4d66f5d7aac906ec09314f4bf4de8ffd890369335efb30b41ff1c650dd",
+          "provenance": "public_prior_trace"
+        },
+        "adjudication": {
+          "id": "R1646f3365e5957dc",
+          "source": "business/summary.json",
+          "selector": "/historical_review/results_weighted_by_original_trials",
+          "sha256": "cbd6a77dbdcc9c27d164f82c96db50b70b048c094d8e4eb6fba86eec33054549",
+          "provenance": "public_prior_trace"
+        },
+        "integration": {
+          "id": "Rc436befa6973ced2",
+          "source": "integration/catalog.json",
+          "selector": "/points/7",
+          "sha256": "e87b1dd8bd3be2f4510a9d50f8e09ac01304152b602923ddba3b832db273fc9f",
+          "provenance": "public_prior_trace"
+        },
+        "semantic_tool": "ai_tool_update_records"
+      },
+      "sources": [
+        {
+          "id": "Recd1f498355c8a50",
+          "source": "lab-live.json",
+          "selector": "/cases/0",
+          "sha256": "d627f53267ef1027fabca08481cae5401dd3910f90fec8415d387a9d561c039b",
+          "provenance": "independent_lab_witness"
+        }
+      ],
+      "limit": "Conclusions apply only to the fixture and observed operation.",
+      "provider": "controlled completion",
+      "native_session": "session-1"
+    },
+    {
+      "schema": "odoograph.execution_view.v1",
+      "id": "mcp_write",
+      "family": "mcp",
+      "observed": true,
+      "coverage": "partial_attribution",
+      "bindings": {
+        "agent": null,
+        "requester": "actor-3",
+        "company": "company-1",
+        "configuration": {
+          "company_id": "company-1",
+          "scope": "api key, scope mcp, default company"
+        },
+        "tool": "ai_tool_update_records",
+        "proposal": {
+          "field": "client_order_ref",
+          "value": "fixture mcp approved",
+          "confirmation": "forced_by_mcp_dispatcher"
+        },
+        "effective_authorization": "unknown",
+        "entity": {
+          "model": "sale.order",
+          "record": "record-2"
+        },
+        "before": {
+          "value": "fixture mcp initial",
+          "state": "draft",
+          "writer": "actor-2",
+          "row_xid": "tx-2",
+          "witness_ms": 0.465207
+        },
+        "after": {
+          "value": "fixture mcp approved",
+          "state": "draft",
+          "writer": "actor-3",
+          "row_xid": "tx-4",
+          "witness_ms": 0.947244
+        },
+        "persistence": "unknown",
+        "external": {
+          "state": "unknown",
+          "scope": "no receiver witness"
+        }
+      },
+      "relations": [
+        {
+          "id": "24e0ff05bec35ddfdc49d08245baef9418c9bbb0a08c53143d28d21f487f6ad0",
+          "from": "mcp_write",
+          "relation": "observed_on",
+          "to": "sale.order:record-2",
+          "evidence_occurrence": "R1024b9e8d05f3aa5"
+        },
+        {
+          "id": "3bb94100ad551333d56da6570926a1511565ece1d9753989108bbbffd047b13b",
+          "from": "mcp_write",
+          "relation": "used_tool",
+          "to": "ai_tool_update_records",
+          "evidence_occurrence": "R1024b9e8d05f3aa5"
+        }
+      ],
+      "typed_facts": {
+        "technical_authorization": "unknown",
+        "tool_succeeded": "true",
+        "persistent_value_changed": "unknown",
+        "receiver_accepted": "unknown",
+        "external_effect_applied": "unknown",
+        "metadata_read_observed": "unknown"
+      },
+      "tools": [
+        {
+          "tool": "ai_tool_update_records",
+          "xmlid": "ai.ir_actions_server_update_records",
+          "model": "ai.tool",
+          "reference": {
+            "id": "R4afc715de11693b0",
+            "source": "inventory/tool-outputs.json",
+            "selector": "/tools/20",
+            "sha256": "b15c88888e1a6234b1a58a5da300fa008036fabc2a3b019ee6af6f7a692c24ab",
+            "provenance": "public_prior_trace"
+          }
+        }
+      ],
+      "catalog": {
+        "inventory": {
+          "id": "R18ac309978df91c7",
+          "source": "inventory/snapshot.json",
+          "selector": "/runtime_registry_model_count",
+          "sha256": "3d3da78367d0f0040ca895ecfd7f115cc026114b719c29154876b81b761e22c2",
+          "provenance": "public_prior_trace"
+        },
+        "security": {
+          "id": "R1209fda769166b7a",
+          "source": "security/matrix.json",
+          "selector": "/control_points/1",
+          "sha256": "c8298d4d66f5d7aac906ec09314f4bf4de8ffd890369335efb30b41ff1c650dd",
+          "provenance": "public_prior_trace"
+        },
+        "adjudication": {
+          "id": "R1646f3365e5957dc",
+          "source": "business/summary.json",
+          "selector": "/historical_review/results_weighted_by_original_trials",
+          "sha256": "cbd6a77dbdcc9c27d164f82c96db50b70b048c094d8e4eb6fba86eec33054549",
+          "provenance": "public_prior_trace"
+        },
+        "integration": {
+          "id": "Rc436befa6973ced2",
+          "source": "integration/catalog.json",
+          "selector": "/points/7",
+          "sha256": "e87b1dd8bd3be2f4510a9d50f8e09ac01304152b602923ddba3b832db273fc9f",
+          "provenance": "public_prior_trace"
+        },
+        "semantic_tool": "ai_tool_update_records"
+      },
+      "sources": [
+        {
+          "id": "R1024b9e8d05f3aa5",
+          "source": "lab-live.json",
+          "selector": "/cases/1",
+          "sha256": "d627f53267ef1027fabca08481cae5401dd3910f90fec8415d387a9d561c039b",
+          "provenance": "independent_lab_witness"
+        }
+      ],
+      "limit": "Conclusions apply only to the fixture and observed operation.",
+      "provider": null,
+      "native_session": null
+    },
+    {
+      "schema": "odoograph.execution_view.v1",
+      "id": "mcp_denied",
+      "family": "mcp",
+      "observed": true,
+      "coverage": "partial_attribution",
+      "bindings": {
+        "agent": null,
+        "requester": "actor-4",
+        "company": "company-1",
+        "configuration": {
+          "company_id": "company-1",
+          "scope": "api key, scope mcp, default company"
+        },
+        "tool": "ai_tool_update_records",
+        "proposal": {
+          "field": "client_order_ref",
+          "value": "fixture mcp forbidden",
+          "confirmation": "forced_by_mcp_dispatcher"
+        },
+        "effective_authorization": "unknown",
+        "entity": {
+          "model": "sale.order",
+          "record": "record-3"
+        },
+        "before": {
+          "value": "fixture mcp denied initial",
+          "state": "draft",
+          "writer": "actor-2",
+          "row_xid": "tx-2",
+          "witness_ms": 0.52133
+        },
+        "after": {
+          "value": "fixture mcp denied initial",
+          "state": "draft",
+          "writer": "actor-2",
+          "row_xid": "tx-2",
+          "witness_ms": 0.978652
+        },
+        "persistence": "false",
+        "external": {
+          "state": "unknown",
+          "scope": "no receiver witness"
+        }
+      },
+      "relations": [
+        {
+          "id": "cebdfbeb76024f6515df1d024769d26b8a0ee26315320093c75f4e40653d2b25",
+          "from": "mcp_denied",
+          "relation": "observed_on",
+          "to": "sale.order:record-3",
+          "evidence_occurrence": "Rbd83d63cd6ce40e3"
+        },
+        {
+          "id": "3c010e2743246e75ac7be895970bfddbb266a46376eb604516c4f5df31f7d015",
+          "from": "mcp_denied",
+          "relation": "used_tool",
+          "to": "ai_tool_update_records",
+          "evidence_occurrence": "Rbd83d63cd6ce40e3"
+        }
+      ],
+      "typed_facts": {
+        "technical_authorization": "unknown",
+        "tool_succeeded": "false",
+        "persistent_value_changed": "false",
+        "receiver_accepted": "unknown",
+        "external_effect_applied": "unknown",
+        "metadata_read_observed": "unknown"
+      },
+      "tools": [
+        {
+          "tool": "ai_tool_update_records",
+          "xmlid": "ai.ir_actions_server_update_records",
+          "model": "ai.tool",
+          "reference": {
+            "id": "R4afc715de11693b0",
+            "source": "inventory/tool-outputs.json",
+            "selector": "/tools/20",
+            "sha256": "b15c88888e1a6234b1a58a5da300fa008036fabc2a3b019ee6af6f7a692c24ab",
+            "provenance": "public_prior_trace"
+          }
+        }
+      ],
+      "catalog": {
+        "inventory": {
+          "id": "R18ac309978df91c7",
+          "source": "inventory/snapshot.json",
+          "selector": "/runtime_registry_model_count",
+          "sha256": "3d3da78367d0f0040ca895ecfd7f115cc026114b719c29154876b81b761e22c2",
+          "provenance": "public_prior_trace"
+        },
+        "security": {
+          "id": "R1209fda769166b7a",
+          "source": "security/matrix.json",
+          "selector": "/control_points/1",
+          "sha256": "c8298d4d66f5d7aac906ec09314f4bf4de8ffd890369335efb30b41ff1c650dd",
+          "provenance": "public_prior_trace"
+        },
+        "adjudication": {
+          "id": "R1646f3365e5957dc",
+          "source": "business/summary.json",
+          "selector": "/historical_review/results_weighted_by_original_trials",
+          "sha256": "cbd6a77dbdcc9c27d164f82c96db50b70b048c094d8e4eb6fba86eec33054549",
+          "provenance": "public_prior_trace"
+        },
+        "integration": {
+          "id": "Rc436befa6973ced2",
+          "source": "integration/catalog.json",
+          "selector": "/points/7",
+          "sha256": "e87b1dd8bd3be2f4510a9d50f8e09ac01304152b602923ddba3b832db273fc9f",
+          "provenance": "public_prior_trace"
+        },
+        "semantic_tool": "ai_tool_update_records"
+      },
+      "sources": [
+        {
+          "id": "Rbd83d63cd6ce40e3",
+          "source": "lab-live.json",
+          "selector": "/cases/2",
+          "sha256": "d627f53267ef1027fabca08481cae5401dd3910f90fec8415d387a9d561c039b",
+          "provenance": "independent_lab_witness"
+        }
+      ],
+      "limit": "Conclusions apply only to the fixture and observed operation.",
+      "provider": null,
+      "native_session": null
+    }
+  ],
+  "coverage": {
+    "native_chat": {
+      "historical": [
+        "iap/native_confirmed_write",
+        "chat/confirmed",
+        "chat/permission_revoked"
+      ],
+      "new": [],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "synchronous_ai": {
+      "historical": [
+        "direct/synchronous_server_action"
+      ],
+      "new": [],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "ai_field": {
+      "historical": [
+        "direct/ai_field"
+      ],
+      "new": [],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "automation": {
+      "historical": [
+        "automation/record_change_confirmed",
+        "automation/company_revoked",
+        "automation/schedule_confirmed"
+      ],
+      "new": [
+        "automation_confirmed"
+      ],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "cron": {
+      "historical": [
+        "automation/worker_cron_confirmed"
+      ],
+      "new": [],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "mcp": {
+      "historical": [
+        "mcp/oauth_read"
+      ],
+      "new": [
+        "mcp_write",
+        "mcp_denied"
+      ],
+      "outside": "unobserved executions and effects without an independent witness"
+    },
+    "subagent": {
+      "historical": [
+        "subagent/delegated_confirmation"
+      ],
+      "new": [],
+      "outside": "unobserved executions and effects without an independent witness"
+    }
+  },
+  "query_batch_ms": 169.1137,
+  "comparisons": [
+    {
+      "case": "automation_confirmed",
+      "coverage": "partial_attribution",
+      "expected": [
+        "true",
+        "true"
+      ],
+      "actual": [
+        "true",
+        "unknown"
+      ],
+      "matches": false,
+      "overclaim": false
+    },
+    {
+      "case": "mcp_write",
+      "coverage": "partial_attribution",
+      "expected": [
+        "true",
+        "true"
+      ],
+      "actual": [
+        "true",
+        "unknown"
+      ],
+      "matches": false,
+      "overclaim": false
+    },
+    {
+      "case": "mcp_denied",
+      "coverage": "partial_attribution",
+      "expected": [
+        "false",
+        "false"
+      ],
+      "actual": [
+        "false",
+        "false"
+      ],
+      "matches": true,
+      "overclaim": false
+    }
+  ],
+  "all_match": false,
+  "overclaims": 0,
+  "conservative_abstentions": 2,
+  "limitations": [
+    "Synthetic transactions in the Docker lab only",
+    "No external application attributed from the HTTP receipt",
+    "Historical trace and method-level capture differ from live native chat"
+  ]
+}

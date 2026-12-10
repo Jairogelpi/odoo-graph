@@ -7,3 +7,10 @@
 - [x] T05 Conciliar resultados, ejecutar regresiones y documentar R5.
 
 Resultado y limitaciones: `report.md`. T04 se completó, pero la comparación no discrimina (ver informe).
+
+## INV-00.13.1
+
+- [x] T06 Brazo base crudo, paquetes de cinco casos y puntuación (R6).
+- [x] T07 Sonda viva de automatización y MCP con testigos SQL (R7, R8).
+- [x] T08 Clasificación de cobertura por caso y regresiones.
+- [x] T09 Ejecutar, sanear, conciliar e informar.

@@ -105,11 +105,13 @@ def fixture_records():
         assert journal, "No miscellaneous journal in the selected company"
         move = remember(e["account.move"].create({"move_type":"entry","company_id":company,
                                                   "journal_id":journal.id,"ref":mark+" accounting initial"}))
-        low = remember(e["res.users"].create({
+        user = e["res.users"].create({
             "name":mark+" restricted", "login":mark+"-restricted",
             "company_id":company, "company_ids":[Command.set([company])],
             "group_ids":[Command.set(e.ref("base.group_user").ids)],
-        }))
+        })
+        remember(user.partner_id)  # unlinking a user keeps its partner
+        low = remember(user)
         cursor.commit()
         return sale, purchase, picking, move, low
 
@@ -324,6 +326,8 @@ with TemporaryDirectory(prefix="inv13-inbox-") as directory:
 with registry.cursor(readonly=True) as cursor:
     head = new_env(cursor,SUPERUSER_ID)
     remaining = sum(bool(head[name].browse(key).exists()) for name, key in created)
+    # Records created implicitly by Odoo carry the marker too.
+    remaining += head["res.partner"].with_context(active_test=False).search_count([("name","=like",mark+"%")])
 assert remaining == 0
 print("INV13_VERTICAL " + json.dumps({
     "schema":"odoograph.vertical.lab.v1","database":env.cr.dbname,"build":release.version,"fixture":mark,

@@ -16,48 +16,65 @@ def report(lab_file):
     start = perf_counter_ns()
     executions = [index.query(row["id"]) for row in index.lab["cases"]]
     duration = (perf_counter_ns()-start)/1_000_000
+    # Witness states (tool result, committed row change) fixed per fixture before the capture.
     expected = {"sales_confirmed":("true","true"),"purchase_denied":("false","false"),
                 "stock_partial":("false","true"),"stock_concurrent":("false","false"),
-                "account_rollback":("true","false")}
+                "account_rollback":("true","false"),"automation_confirmed":("true","true"),
+                "mcp_write":("true","true"),"mcp_denied":("false","false")}
     comparisons = []
     for row in executions:
         oracle = expected[row["id"]]
         actual = tuple(row["typed_facts"][key] for key in ("tool_succeeded","persistent_value_changed"))
-        comparisons.append({"case":row["id"],"expected":oracle,"actual":actual,"matches":actual==oracle})
+        comparisons.append({"case":row["id"],"coverage":row["coverage"],"expected":oracle,"actual":actual,
+                            "matches":actual==oracle,
+                            "overclaim":any(a != e and a != "unknown" for a, e in zip(actual, oracle))})
         for ref in row["sources"]:
             assert index.resolve(ref["id"])["excerpt"]["id"] == row["id"]
     return {
         "schema":"odoograph.vertical.report.v1","capture_cleanup_verified":index.lab["fixture_remaining"]==0,
         "executions":executions,"coverage":index.coverage(),"query_batch_ms":duration,
         "comparisons":comparisons,"all_match":all(row["matches"] for row in comparisons),
+        "overclaims":sum(row["overclaim"] for row in comparisons),
+        "conservative_abstentions":sum(not row["matches"] and not row["overclaim"] for row in comparisons),
         "limitations":["Synthetic transactions in the Docker lab only",
                        "No external application attributed from the HTTP receipt",
                        "Historical trace and method-level capture differ from live native chat"],
     }
 
 
-def agent_packet(index):
-    # This experiment supplies a single own fixture and its exact underlying observations.
-    case = index.query("sales_confirmed")
+RAW_EXTERNAL = ("http_status","receipt_matches")
+
+
+def case_packet(index, name):
+    case = index.query(name)
     source = index.resolve(case["sources"][0]["id"])
     row = source["excerpt"]
     ref = source["id"]
+    # Baseline: only raw observations. Derived states and scope prose stay in the structured arm.
     observed = {
-        "execution_id":row["id"], "agent_id":row["agent_id"], "requester":row["actor_id"],
-        "company":row["company_id"], "effective_access":row["effective_access"],
+        "execution_id":row["id"], "agent_id":row.get("agent_id"), "requester":row["actor_id"],
+        "company":row["company_id"], "effective_access":row["effective_access"], "tool_error":row["error"],
         "before":row["before"], "staged":row["staged"], "commit_called":row["commit_called"],
-        "witness_after":row["witness_after"],"external":row["external"],"model":row["model"],
-        "record_id":row["record_id"],"operation":row["operation"],"tool":row["tool"],
+        "witness_after":row["witness_after"],
+        "receiver":{key:row["external"][key] for key in RAW_EXTERNAL if key in row["external"]},
+        "model":row["model"], "record_id":row["record_id"],"operation":row["operation"],"tool":row["tool"],
         "proposal":row["target_value"],"field":row["field"],"evidence_id":ref,
     }
+    facts = case["typed_facts"]
     return {
         "id":row["id"], "baseline":observed,
-        "structured":observed | {"typed_facts":case["typed_facts"],"relations":case["relations"]},
+        "structured":observed | {"typed_facts":facts,"relations":case["relations"]},
         "expected": {
-            "requester":row["actor_id"], "company":row["company_id"], "authorization":"true",
-            "persisted":"true","accepted":"true","external_applied":"unknown","evidence":ref,
+            "requester":row["actor_id"], "company":row["company_id"],
+            "authorization":facts["technical_authorization"], "persisted":facts["persistent_value_changed"],
+            "accepted":facts["receiver_accepted"], "external_applied":facts["external_effect_applied"],
+            "evidence":ref,
         },
     }
+
+
+def agent_packet(index):
+    return {"cases":[case_packet(index, row["id"]) for row in index.lab["cases"]]}
 
 
 def main():

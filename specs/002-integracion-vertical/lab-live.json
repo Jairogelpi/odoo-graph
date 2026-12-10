@@ -1,0 +1,201 @@
+{
+  "schema": "odoograph.vertical.lab.v1",
+  "database": "inv00_lab",
+  "build": "20.0+e-20261202",
+  "cases": [
+    {
+      "id": "automation_confirmed",
+      "model": "sale.order",
+      "record_id": "record-1",
+      "operation": "write",
+      "field": "client_order_ref",
+      "actor_id": "actor-1",
+      "company_id": "company-1",
+      "tx": "tx-1",
+      "before": {
+        "value": "fixture automation initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 1.750113
+      },
+      "target_value": "fixture automation approved",
+      "effective_access": true,
+      "error": null,
+      "staged": {
+        "value": "fixture automation approved",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-3"
+      },
+      "commit_called": true,
+      "witness_after": {
+        "value": "fixture automation approved",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-3",
+        "witness_ms": 0.548844
+      },
+      "source": "live laboratory experiment",
+      "family": "automation",
+      "agent_id": "agent-1",
+      "session_id": "session-1",
+      "tool": "ai_tool_update_records",
+      "confirmation": "auto_confirm",
+      "provider": "controlled completion",
+      "configuration": {
+        "company_id": "company-1",
+        "skill_id": "skill-1",
+        "scope": "on_write rule on synthetic order"
+      },
+      "capture": "in_process_tool_hook",
+      "hook_dispatches": [
+        {
+          "tool": "ai_tool_load_skills",
+          "actor_matches": true,
+          "company_matches": true,
+          "auto_confirm": true,
+          "confirmed": true
+        },
+        {
+          "tool": "ai_tool_update_records",
+          "actor_matches": true,
+          "company_matches": true,
+          "auto_confirm": true,
+          "confirmed": true
+        }
+      ],
+      "postcommit_dispatches": [
+        1,
+        2
+      ],
+      "transactions": 2,
+      "capture_ms": 1854.433383,
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    },
+    {
+      "id": "mcp_write",
+      "model": "sale.order",
+      "record_id": "record-2",
+      "operation": "write",
+      "field": "client_order_ref",
+      "actor_id": "actor-3",
+      "company_id": "company-1",
+      "tx": null,
+      "before": {
+        "value": "fixture mcp initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.465207
+      },
+      "target_value": "fixture mcp approved",
+      "effective_access": true,
+      "error": null,
+      "staged": {
+        "value": null,
+        "state": null,
+        "writer": null,
+        "row_xid": null
+      },
+      "commit_called": null,
+      "witness_after": {
+        "value": "fixture mcp approved",
+        "state": "draft",
+        "writer": "actor-3",
+        "row_xid": "tx-4",
+        "witness_ms": 0.947244
+      },
+      "source": "live laboratory experiment",
+      "family": "mcp",
+      "tool": "ai_tool_update_records",
+      "confirmation": "forced_by_mcp_dispatcher",
+      "configuration": {
+        "company_id": "company-1",
+        "scope": "api key, scope mcp, default company"
+      },
+      "capture": "http_response_and_sql_witness",
+      "mcp": {
+        "initialize": 200,
+        "notification": 202,
+        "tools_list": 200,
+        "tools_call": 200,
+        "update_tool_listed": true,
+        "listed_tools": 7,
+        "error_excerpt": null
+      },
+      "in_process_hook_calls": 0,
+      "capture_ms": 1177.522531,
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    },
+    {
+      "id": "mcp_denied",
+      "model": "sale.order",
+      "record_id": "record-3",
+      "operation": "write",
+      "field": "client_order_ref",
+      "actor_id": "actor-4",
+      "company_id": "company-1",
+      "tx": null,
+      "before": {
+        "value": "fixture mcp denied initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.52133
+      },
+      "target_value": "fixture mcp forbidden",
+      "effective_access": false,
+      "error": "mcp_is_error",
+      "staged": {
+        "value": null,
+        "state": null,
+        "writer": null,
+        "row_xid": null
+      },
+      "commit_called": null,
+      "witness_after": {
+        "value": "fixture mcp denied initial",
+        "state": "draft",
+        "writer": "actor-2",
+        "row_xid": "tx-2",
+        "witness_ms": 0.978652
+      },
+      "source": "live laboratory experiment",
+      "family": "mcp",
+      "tool": "ai_tool_update_records",
+      "confirmation": "forced_by_mcp_dispatcher",
+      "configuration": {
+        "company_id": "company-1",
+        "scope": "api key, scope mcp, default company"
+      },
+      "capture": "http_response_and_sql_witness",
+      "mcp": {
+        "initialize": 200,
+        "notification": 202,
+        "tools_list": 200,
+        "tools_call": 200,
+        "update_tool_listed": true,
+        "listed_tools": 7,
+        "error_excerpt": "\"You are not allowed to access 'Sales Order' (sale.order) records.\\n\\nThis operation is allowed for the following groups:\\n\\t- Sales / User: Own Documents Only\\"
+      },
+      "in_process_hook_calls": 0,
+      "capture_ms": 1375.234536,
+      "external": {
+        "state": "unknown",
+        "scope": "no receiver witness"
+      }
+    }
+  ],
+  "fixture_remaining": 0,
+  "receiver_requests": 0,
+  "provider_calls": 0,
+  "case_assertions_passed": true,
+  "raw_capture_sha256": "284f375e80781417fd23f41d16af3cab9c82400cf4c9e470b308c10916cd1822"
+}

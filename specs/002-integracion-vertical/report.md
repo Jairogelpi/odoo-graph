@@ -33,8 +33,12 @@ independientes antes y después, y con un receptor HTTP de loopback.
   aceptación, no aplicación.
 - `stock_partial` muestra el falso positivo de atribución que se evita:
   la herramienta falla y, aun así, el cambio persiste.
-- Captura de negocio: 0 llamadas a proveedor, 1 petición al receptor,
-  0 registros de ensayo restantes (verificado de nuevo por SQL al cerrar).
+- Captura de negocio: 0 llamadas a proveedor y 1 petición al receptor.
+- **Corrección (INV-00.13.1).** El recuento de «0 registros restantes» solo
+  incluía los IDs creados explícitamente. Al borrar un usuario, Odoo conserva
+  su contacto. Quedaban tres contactos sintéticos `INV13-*`: dos de usuarios
+  restringidos y uno de agente del primer intento fallido. Se eliminaron y
+  las sondas cuentan ahora también los contactos con el prefijo del ensayo.
 
 ## R2 · Cobertura por familia
 
@@ -110,10 +114,102 @@ Sin cambios en el núcleo de Odoo ni interfaz comercial. Sin datos
 empresariales reales. La reserva confirmatoria y los controles de
 redistribución siguen cerrados.
 
-## Siguiente paso propuesto
+## Siguiente paso propuesto (cubierto en INV-00.13.1)
 
 1. Repetir R4 con un brazo base de observaciones crudas, sin estados
    derivados, en varios casos (denegado, parcial, revertido) y con n > 1.
    Requiere aprobar más turnos de IAP.
 2. Capturar en vivo al menos una ejecución de cron o automatización y una
    de MCP, para pasar esas familias de «solo histórica» a observada.
+
+---
+
+# INV-00.13.1 · Comparación discriminante y capturas vivas
+
+Base `f97cce0`. Capturas privadas en
+`%LOCALAPPDATA%/Odoograph/evidence/inv00-vertical-f97cce0`. Versiones saneadas:
+`lab-live.json`, `validation-live.json` y `agent-comparison.json`.
+
+## R6 · Comparación con el agente
+
+Mismo modelo nativo (IAP, `gemini-3.8-flash`). Cinco casos × 3 repeticiones ×
+2 brazos = 30 turnos, todos completados. El orden de los brazos se sorteó con
+semilla. El brazo base solo recibe observaciones crudas: el error de la
+herramienta, los testigos SQL y el estado HTTP del receptor. Gasto observado:
+0,0365 créditos (9,8600 → 9,8235).
+
+| Brazo | Campos acertados | Afirmaciones indebidas | Abstenciones correctas | Errores con criterio indulgente |
+| :--- | ---: | ---: | ---: | ---: |
+| Base | 86/105 | 19 | 8/27 | 3 |
+| Estructurado | 105/105 | 0 | 27/27 | 0 |
+
+- En autorización, persistencia, solicitante, compañía y evidencia ambos
+  brazos aciertan el 100 % en los 15 turnos. Los hechos tipados no mejoraron
+  la lectura del estado empresarial.
+- Los 19 errores del brazo base están en `accepted` y `external_applied`, en
+  casos sin receptor. En 16 respondió `false`. Eso es defendible si se lee como
+  «no hubo envío», así que con el criterio indulgente no cuentan como error.
+- Quedan 3 errores reales: el brazo base dijo que el receptor *aceptó*
+  (`true`) en `account_rollback` (2) y `stock_partial` (1), sin que existiera
+  ningún receptor.
+- Conclusión acotada: la extracción estructurada elimina las afirmaciones sobre
+  efectos externos no observados. No muestra mejora en los campos de negocio.
+  Con n = 3 por celda, un modelo y casos sintéticos, no se puede generalizar.
+
+## R7 · Automatización en vivo
+
+Regla `on_write` sobre un pedido sintético, con agente nativo y respuestas de
+modelo controladas (0 llamadas a proveedor). Dos transacciones, como en
+producción: el disparo y, después, la respuesta del modelo.
+
+- El gancho vio `ai_tool_load_skills` y `ai_tool_update_records` ejecutadas como
+  el solicitante y en su compañía, con `auto_confirm` y confirmación automática.
+- SQL confirma el valor nuevo, pero `write_uid = 1` (superusuario), no el
+  solicitante. Diagnóstico: el disparo previo del mismo usuario ya había dejado
+  `write_uid` con su ID. La escritura de la herramienta no lo marca como
+  modificado, así que el vaciado final, hecho desde un entorno de superusuario,
+  sella `write_uid = 1`. No se ha comprobado qué entorno hace ese vaciado en el
+  callback HTTP real.
+- El extractor no afirma: persistencia `unknown` y cobertura
+  `partial_attribution`. Para el testigo es un falso negativo conservador.
+- Límite del gancho: al crear o modificar una `base.automation`, Odoo
+  reconstruye las clases del registro. Un parche sobre
+  `registry["ir.actions.server"]` dejó de ver los despachos. Hubo que
+  interceptar la clase que define `_ai_tool_run`.
+
+## R8 · MCP en vivo
+
+Llamadas HTTP reales a `/mcp` (`initialize` 200, notificación 202,
+`tools/list` 200 con 7 herramientas) con claves de ámbito `mcp` de usuarios
+sintéticos.
+
+| Caso | `tools/call` | Fila en SQL | Gancho en proceso | Extractor |
+| :--- | :--- | :--- | ---: | :--- |
+| `mcp_write` (vendedor) | 200, sin error | cambia, `write_uid` = titular de la clave | 0 | herramienta OK, persistencia `unknown` |
+| `mcp_denied` (sin ventas) | 200 con `isError`, `AccessError` de `sale.order` | sin cambio (mismo `xmin`) | 0 | herramienta fallida, persistencia `false` |
+
+- El despachador ejecuta con `sudo()` y confirmación forzada, pero los permisos
+  del modelo de negocio siguen aplicándose. Se ha comprobado con un usuario y
+  un modelo.
+- El gancho dentro del proceso no ve MCP: la petición la sirve otro worker.
+  Sin la transacción del escritor, la atribución queda parcial aunque SQL y la
+  respuesta HTTP coincidan.
+- La herramienta de escritura aparece en `tools/list` también para el usuario
+  sin permiso. El rechazo llega al ejecutar.
+
+## Validación de la captura viva
+
+3 casos: 1 coincidencia exacta, 2 abstenciones conservadoras y 0 afirmaciones
+indebidas. Restos: 0 (pedidos, contactos, usuarios, claves, reglas, agentes y
+canales comprobados por SQL). Las ocho comprobaciones del flujo de integridad
+pasan en local, con 6 pruebas en `test_inv00_vertical.py`.
+
+## Siguiente paso propuesto
+
+1. Capturar `write_uid` en un callback HTTP real de IAP, para saber si el sello
+   del superusuario ocurre también fuera de la sonda.
+2. Para MCP, vincular la transacción del worker (por ejemplo, con un registro
+   de servidor del lado de Odoo, sin tocar el núcleo) y pasar de atribución
+   parcial a demostrada.
+3. Repetir R6 con otro modelo nativo y fijar antes una regla de puntuación para
+   «sin envío».

@@ -712,10 +712,11 @@
       "outside": "unobserved executions and effects without an independent witness"
     }
   },
-  "query_batch_ms": 285.0846,
+  "query_batch_ms": 406.4567,
   "comparisons": [
     {
       "case": "sales_confirmed",
+      "coverage": "demonstrated_attribution",
       "expected": [
         "true",
         "true"
@@ -724,10 +725,12 @@
         "true",
         "true"
       ],
-      "matches": true
+      "matches": true,
+      "overclaim": false
     },
     {
       "case": "purchase_denied",
+      "coverage": "observed_execution",
       "expected": [
         "false",
         "false"
@@ -736,10 +739,12 @@
         "false",
         "false"
       ],
-      "matches": true
+      "matches": true,
+      "overclaim": false
     },
     {
       "case": "stock_partial",
+      "coverage": "observed_execution",
       "expected": [
         "false",
         "true"
@@ -748,10 +753,12 @@
         "false",
         "true"
       ],
-      "matches": true
+      "matches": true,
+      "overclaim": false
     },
     {
       "case": "stock_concurrent",
+      "coverage": "observed_execution",
       "expected": [
         "false",
         "false"
@@ -760,10 +767,12 @@
         "false",
         "false"
       ],
-      "matches": true
+      "matches": true,
+      "overclaim": false
     },
     {
       "case": "account_rollback",
+      "coverage": "observed_execution",
       "expected": [
         "true",
         "false"
@@ -772,10 +781,13 @@
         "true",
         "false"
       ],
-      "matches": true
+      "matches": true,
+      "overclaim": false
     }
   ],
   "all_match": true,
+  "overclaims": 0,
+  "conservative_abstentions": 0,
   "limitations": [
     "Synthetic transactions in the Docker lab only",
     "No external application attributed from the HTTP receipt",

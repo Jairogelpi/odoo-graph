@@ -115,6 +115,13 @@ def sanitize_lab(private):
     return mask(private)
 
 
+def lab_coverage(row):
+    # Without the writer's transaction, or with another stamped writer, the change is not bound to this execution.
+    if row["tx"] is None or (row["commit_called"] and row["witness_after"]["writer"] != row["actor_id"]):
+        return "partial_attribution"
+    return "demonstrated_attribution" if row.get("session_id") else "observed_execution"
+
+
 def laboratory_states(row, build, database, source):
     """Reuse the scoped fact evaluator with per-execution pseudonyms."""
     scope = Scope(row["id"],build,database,row["model"],row["record_id"],row["operation"],
@@ -168,8 +175,7 @@ class ExecutionIndex:
     def list(self):
         rows = [{"id":name,"family":self.families[name],"coverage":"partial_attribution"} for name in sorted(self.history)]
         if self.lab:
-            rows.extend({"id":item["id"],"family":item["family"],
-                         "coverage":"demonstrated_attribution" if item["id"]=="sales_confirmed" else "observed_execution"}
+            rows.extend({"id":item["id"],"family":item["family"],"coverage":lab_coverage(item)}
                         for item in self.lab["cases"])
         return rows
 
@@ -260,6 +266,6 @@ class ExecutionIndex:
         if row["external"].get("receipt_matches"):
             edges.append(relation(name,"receiver_acknowledged","external_receipt",source["id"]))
         return {"schema":SCHEMA,"id":name,"family":row["family"],"observed":True,
-                "coverage":"demonstrated_attribution" if row.get("session_id") else "observed_execution",
+                "coverage":lab_coverage(row),
                 "bindings":keys,"relations":edges,"typed_facts":states,"tools":tools,"catalog":catalog,
                 "sources":[source],"limit":LIMIT,"provider":row.get("provider"),"native_session":row.get("session_id")}
