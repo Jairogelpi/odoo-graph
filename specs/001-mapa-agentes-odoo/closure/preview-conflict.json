@@ -1,0 +1,34 @@
+{
+  "id": "C09-01",
+  "date": "2026-12-10",
+  "build": "20.0+e-20261202",
+  "database": "inv00_lab",
+  "scope": "Native update tool called through Odoo Shell on synthetic partner categories. Preview and confirmation paths exercised at method level.",
+  "tool": "ai.tool._ai_tool_update_records",
+  "script": "../../../tools/probe_native_preview_conflict.py",
+  "observations": [
+    {
+      "guarded_domain": false,
+      "preview_requested": true,
+      "before": "INV00 closure d38dae99 id-only before",
+      "intervening_value": "INV00 closure d38dae99 id-only intervening",
+      "approval_result": "Success",
+      "after": "INV00 closure d38dae99 id-only proposed",
+      "verified_query_in_separate_connection": true,
+      "actor_superuser": false
+    },
+    {
+      "guarded_domain": true,
+      "preview_requested": true,
+      "before": "INV00 closure d38dae99 guarded before",
+      "intervening_value": "INV00 closure d38dae99 guarded intervening",
+      "approval_result": "no matching records",
+      "after": "INV00 closure d38dae99 guarded intervening",
+      "verified_query_in_separate_connection": true,
+      "actor_superuser": false
+    }
+  ],
+  "fixture_records_remaining": 0,
+  "provider_calls": 0,
+  "limit": "The condition guarded the tested field after a completed intervening transaction. The experiment does not establish a general locking or versioning guarantee."
+}

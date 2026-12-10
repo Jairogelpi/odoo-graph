@@ -1,0 +1,20 @@
+{
+  "schema": "inv00.cross_graph.v1",
+  "scope": "A semantic concept link does not assert that the semantic graph has ingested the execution",
+  "semantic_graph": "../semantic/graph.json",
+  "dynamic_graph": "../dynamic/execution-graph.json",
+  "cases": [
+    {"dynamic": "chat/confirmed", "semantic_execution": "trace:confirmed", "semantic_concepts": ["tool:ai.ir_actions_server_update_records"]},
+    {"dynamic": "chat/permission_revoked", "semantic_execution": "trace:permission_revoked", "semantic_concepts": ["tool:ai.ir_actions_server_update_records"]},
+    {"dynamic": "automation/record_change_confirmed", "semantic_execution": null, "semantic_concepts": ["tool:ai.ir_actions_server_update_records"]},
+    {"dynamic": "automation/company_revoked", "semantic_execution": null, "semantic_concepts": []},
+    {"dynamic": "automation/schedule_confirmed", "semantic_execution": null, "semantic_concepts": ["tool:ai.ir_actions_server_update_records"]},
+    {"dynamic": "direct/synchronous_server_action", "semantic_execution": null, "semantic_concepts": []},
+    {"dynamic": "direct/ai_field", "semantic_execution": null, "semantic_concepts": []},
+    {"dynamic": "automation/worker_cron_confirmed", "semantic_execution": null, "semantic_concepts": ["tool:ai.ir_actions_server_update_records"]},
+    {"dynamic": "iap/native_confirmed_write", "semantic_execution": null, "semantic_concepts": ["tool:ai.ir_actions_server_update_records", "model:res.partner.category"]},
+    {"dynamic": "mcp/oauth_read", "semantic_execution": "trace:mcp-oauth-read", "semantic_concepts": ["model:res.currency"]},
+    {"dynamic": "subagent/delegated_confirmation", "semantic_execution": null, "semantic_concepts": []},
+    {"dynamic": "livechat/guest_callback", "semantic_execution": null, "semantic_concepts": []}
+  ]
+}

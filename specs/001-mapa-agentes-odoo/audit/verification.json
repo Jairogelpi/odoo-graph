@@ -1,0 +1,85 @@
+{
+  "schema": "inv00.audit.verification.v1",
+  "commit": "337e38d597d93b6436937ae02c7b0562ced09d8e",
+  "date": "2026-12-10",
+  "method": "Read-only audit of a temporary git archive. Graph generators ran only on the extracted copy.",
+  "python": "3.14.10",
+  "tasks": {"completed_in_commit": 46, "open_in_commit": ["T015"], "duplicate_ids": 0},
+  "inventory": {
+    "catalog_rows": 1634,
+    "structure_rows": 1634,
+    "unique_addon_names_in_each": 1634,
+    "differences_in_addon_names": 0,
+    "runtime_models": 686,
+    "runtime_routes": 462,
+    "states": {"installed": 173, "uninstalled": 1443, "uninstallable": 1, "unregistered": 17},
+    "custom_addons_visible": 19,
+    "custom_addons_installed": ["inv00_lab"],
+    "parse_errors_reported_by_snapshot": 8
+  },
+  "semantic_graph": {
+    "nodes": 3034,
+    "edges": 5717,
+    "duplicate_node_ids": 0,
+    "dangling_endpoints": 0,
+    "duplicate_complete_edges": 0,
+    "repeated_endpoint_relation_keys": 30,
+    "explicit_edge_ids": 0,
+    "distinct_evidence_selectors_tested": 4897,
+    "unresolved_evidence_selectors": 0,
+    "json_selectors_not_json_pointer": 1447,
+    "sample_queries": ["three exact agent IDs", "trace:confirmed", "trace:permission_revoked", "trace:mcp-oauth-read"],
+    "json_equal_after_regeneration": true,
+    "bytes_equal_after_regeneration": false,
+    "committed_sha256": "60bf86befafecb406519f108b1e1a8d562a13d2a717f8602e5ff21b22e6d742e",
+    "generated_sha256": "bbf8812b338d97c2dfb0a2bee405a94330bca0cda575821c28966171608eb1be"
+  },
+  "dynamic_graph": {
+    "cases": 12,
+    "nodes": 87,
+    "edges": 79,
+    "duplicate_case_ids": 0,
+    "duplicate_node_ids": 0,
+    "dangling_endpoints": 0,
+    "orphan_nodes": 0,
+    "invalid_paths": 0,
+    "inconsistent_same_tool_call_edges": 0,
+    "explicit_edge_ids": 0,
+    "distinct_evidence_selectors_tested": 11,
+    "unresolved_evidence_selectors": 0,
+    "json_selectors_not_json_pointer": 7,
+    "json_equal_after_regeneration": true,
+    "bytes_equal_after_regeneration": true,
+    "committed_and_generated_sha256": "7c93a4c8e6fe00f03bdf3a0e7acd4db58631a0c15ae128eacb882c8f9814773a"
+  },
+  "catalog_at_commit": {
+    "point_count": 24,
+    "capability_dimensions": 120,
+    "non_null_dimensions": 78,
+    "null_dimensions": 42,
+    "dimensions_with_individual_evidence_fields": 0,
+    "duplicate_point_ids": 0
+  },
+  "security_matrix_source_refs": {
+    "native_paths_checked_against_index": 19,
+    "unresolved_paths": 0,
+    "unresolved_explicit_source_symbols": 0,
+    "note": "The indexed portal denial test is present. No case-specific execution line is included in the audited public HTTP excerpt."
+  },
+  "public_snapshot": {
+    "files_scanned": 118,
+    "gzip_files_scanned": 2,
+    "evidence_json_jsonl_and_gzip_parsed": 23,
+    "duplicate_json_keys": 0,
+    "broken_local_markdown_paths_detected": 0,
+    "missing_local_markdown_anchors_detected": 0,
+    "matches_for_checked_common_secrets_http_or_postgres_credentials_private_odoosh_hosts": 0,
+    "source_archives_or_dumps_found": 0,
+    "root_license_files_found": 0,
+    "limitations": [
+      "Pattern scanning is not a guarantee of absence, disclosure review or redistribution authorization.",
+      "Public metadata may contain material derived from restricted sources.",
+      "Historical external artifacts, live Odoo and paid services were not rerun."
+    ]
+  }
+}

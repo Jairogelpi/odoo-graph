@@ -1,0 +1,40 @@
+{
+  "schema": "inv00.publication.v1",
+  "baseline": "337e38d597d93b6436937ae02c7b0562ced09d8e",
+  "scope": "Review of the public tree and new audit and closure artifacts",
+  "groups": [
+    {
+      "id": "PUB-ENTERPRISE-STRUCTURE",
+      "paths": ["inventory/addons.jsonl", "inventory/structure.jsonl.gz", "inventory/registry-contracts.json.gz", "inventory/browser-registry.json"],
+      "provenance": "Extraction from a licensed local Odoo Enterprise installation and installed addon metadata",
+      "status": "awaiting_rights_review",
+      "authorization_reference": null,
+      "required": "Record authorization or an approved reduced public projection for these captured fields."
+    },
+    {
+      "id": "PUB-DERIVED-GRAPHS",
+      "paths": ["semantic/graph.json", "semantic/configuration.json", "inventory/tool-outputs.json", "integration/catalog.json", "security/matrix.json"],
+      "provenance": "Research annotations, fixtures, and metadata derived from the first group",
+      "status": "awaiting_rights_review",
+      "authorization_reference": null,
+      "required": "Trace the derived fields to cleared sources and approve the public projection."
+    },
+    {
+      "id": "PUB-SPECKIT",
+      "paths_relative_to_repo": [".specify", ".claude/skills"],
+      "provenance": "Spec Kit 1.5.1.dev0 and Git workflow extension 1.0.11, with local adaptations",
+      "upstream_notice": "https://github.com/github/spec-kit/blob/main/LICENSE",
+      "status": "awaiting_provenance_and_notice_check",
+      "authorization_reference": null,
+      "required": "Confirm the provenance of the imported versions and include their applicable notices."
+    },
+    {
+      "id": "PUB-RESEARCH",
+      "paths": ["research.md", "context", "dynamic", "compatibility", "audit", "closure"],
+      "provenance": "Project-authored research, synthetic experiments and summaries. The closure viability matrix contains assessments and evidence identifiers. It does not include extracts from the structural indexes.",
+      "status": "awaiting_project_owner_review",
+      "authorization_reference": null,
+      "required": "Approve the publication of project-owned work and confirm that quoted or derived material is covered by the appropriate review."
+    }
+  ]
+}

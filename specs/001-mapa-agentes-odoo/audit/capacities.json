@@ -1,0 +1,1279 @@
+{
+  "schema": "inv00.audit.capacities.v1",
+  "commit": "337e38d597d93b6436937ae02c7b0562ced09d8e",
+  "baseline": "../integration/catalog.json",
+  "evidence_index": "evidence-index.md",
+  "note": "La clase indica el respaldo principal de la capacidad concreta y no la procedencia de todas las referencias adjuntas. El alcance comprobado figura en assessment. Las referencias de contexto no prueban la capacidad.",
+  "counts": {
+    "dinamica": 46,
+    "sin_prueba": 44,
+    "estatica": 17,
+    "historica": 4,
+    "inferencia": 1,
+    "documental": 8
+  },
+  "points": [
+    {
+      "point": "PI-01",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E2",
+            "E33"
+          ],
+          "assessment": "Lectura de configuración local y recuento de agentes en demo Online; permisos particulares sin probar allí."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Habilidad y herramienta cargadas en un agente sintético; extensión por módulo se evalúa en PI-03 y PI-24."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E32"
+          ],
+          "assessment": "Cambios de configuración para preparar agente y equipos sintéticos; sin prueba de versionado ni de edición general."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E5"
+          ],
+          "assessment": "La herencia observada corresponde al flujo, no a interceptación de toda edición de configuración."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13"
+          ],
+          "assessment": "El agente fuera de la lista permitida fue rechazado en E13. Retirar una capacidad después de iniciar el turno requiere prueba propia."
+        }
+      }
+    },
+    {
+      "point": "PI-02",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15"
+          ],
+          "assessment": "Se observó entrada de chat, sesión y correlación con HTTP usando proveedor simulado."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Controlador y modelo internos identificados; falta ensayo de extensión de la entrada."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E15"
+          ],
+          "assessment": "Ejercitar el lanzamiento no comprueba una alteración propia de la petición."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E5"
+          ],
+          "assessment": "El hook de ronda no intercepta automáticamente el controlador de entrada."
+        },
+        "bloquear": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E23"
+          ],
+          "assessment": "El acceso al canal es un control de la ruta. E23 demuestra revocación en una interacción posterior. Un bloqueo personalizado de la entrada queda sin verificar."
+        }
+      }
+    },
+    {
+      "point": "PI-03",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Sesión y datos de ronda observados. El fragmento en el payload se verifica en E15, no en E31."
+        },
+        "extender": {
+          "status": "antecedente_experimental",
+          "evidence_type": "historica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E5"
+          ],
+          "assessment": "Un addon experimental heredó el método en la versión local; no es contrato público."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E5"
+          ],
+          "assessment": "El interceptor histórico capturó el payload; la alteración controlada de su contenido requiere prueba propia."
+        },
+        "interceptar": {
+          "status": "antecedente_experimental",
+          "evidence_type": "historica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E5"
+          ],
+          "assessment": "Interceptación antes del envío para la ruta ejercitada por el addon; no cubre toda inferencia."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E15"
+          ],
+          "assessment": "El flujo simulado no acredita una política que detenga rondas reales."
+        }
+      }
+    },
+    {
+      "point": "PI-04",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E27",
+            "E30",
+            "E31"
+          ],
+          "assessment": "Se observaron respuesta y saldo agregado. Sin telemetría por llamada ni visibilidad interna del proveedor."
+        },
+        "extender": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Se localizó una frontera privada, sin ensayo de extensión soportada del transporte."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E15"
+          ],
+          "assessment": "Sustituir el proveedor por un fixture no valida manipulación productiva del transporte."
+        },
+        "interceptar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Mock u observador en proceso permiten instrumentar el tramo local en laboratorio; no constituyen una API externa."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E12",
+            "E30"
+          ],
+          "assessment": "Saldo cero y fallo de flujo son resultados negativos, no políticas de bloqueo."
+        }
+      }
+    },
+    {
+      "point": "PI-05",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Vista previa, aprobación y resultado enlazados en los casos cubiertos."
+        },
+        "extender": {
+          "status": "hipotesis",
+          "evidence_type": "inferencia",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E3"
+          ],
+          "assessment": "La posibilidad de heredar el mecanismo privado no valida un controlador de políticas."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E31",
+            "E23"
+          ],
+          "assessment": "Confirmación única nativa demostrada; cambio de la decisión por un controlador propio sin prueba."
+        },
+        "interceptar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Pausa nativa demostrada antes de escribir; no acredita interceptación personalizada."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E23"
+          ],
+          "assessment": "Revocación entre propuesta y ejecución bloqueó la escritura. Declinar como intervención propia requiere prueba separada."
+        }
+      }
+    },
+    {
+      "point": "PI-06",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Se observaron historial, llamada, respuesta y publicación con vínculo al efecto SQL."
+        },
+        "extender": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Modelo privado identificado sin prueba de una extensión del historial."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E15"
+          ],
+          "assessment": "La generación nativa de eventos no prueba edición de historial."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E17"
+          ],
+          "assessment": "Consultas de historial no prueban interceptar su publicación."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E31"
+          ],
+          "assessment": "No hay prueba de supresión legítima ni de retención configurable por Odoograph."
+        }
+      }
+    },
+    {
+      "point": "PI-07",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E18",
+            "E19"
+          ],
+          "assessment": "Se trazaron disparador, worker, sesión y efecto con proveedor simulado."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E18",
+            "E19"
+          ],
+          "assessment": "Reglas y acciones nativas configuradas en laboratorio, incluido cron real."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E18",
+            "E19"
+          ],
+          "assessment": "Se configuraron disparador, regla y agente del fixture; no se verificó un editor general."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E18"
+          ],
+          "assessment": "Observar la sesión iniciada por una regla no acredita un interceptor del disparo."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E18"
+          ],
+          "assessment": "Retirar compañía bloqueó el callback; la desactivación de un cron se registró en E19, sin prueba negativa posterior de reejecución."
+        }
+      }
+    },
+    {
+      "point": "PI-08",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E31"
+          ],
+          "assessment": "Se correlacionaron nombre, argumentos del fixture y resultado en el despacho ejercitado."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19",
+            "E23"
+          ],
+          "assessment": "Acciones de servidor sintéticas fueron usadas como herramientas; sus efectos dependen de su código."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19",
+            "E23"
+          ],
+          "assessment": "Definir y exponer acciones del fixture funcionó; no se midió evolución en caliente del contrato."
+        },
+        "interceptar": {
+          "status": "antecedente_experimental",
+          "evidence_type": "historica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E4",
+            "E5"
+          ],
+          "assessment": "Seis variantes de despacho con instrumentación histórica. E31 acotó un despacho en memoria, fuera del contrato público."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E23",
+            "E29"
+          ],
+          "assessment": "Revocación/grupo efectivamente limitaron rutas probadas; no se generaliza a todos los modelos ni a todas las acciones."
+        }
+      }
+    },
+    {
+      "point": "PI-09",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E10",
+            "E11",
+            "E28"
+          ],
+          "assessment": "Descubrimiento, listado y lectura autenticada en Docker; E33 solo descubre y rechaza sin credencial."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E24"
+          ],
+          "assessment": "Se identificaron flags y publicación configurada; no hay prueba separada de publicar desde Odoograph una acción nueva."
+        },
+        "modificar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E24"
+          ],
+          "assessment": "Hay herramientas de escritura publicadas. El cliente auditado ejecutó lectura, no una mutación MCP."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E10",
+            "E28"
+          ],
+          "assessment": "Las llamadas propias del cliente no observan ni interceptan chats internos."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E11",
+            "E28"
+          ],
+          "assessment": "Revocar credencial impidió lecturas posteriores. Retirar individualmente una acción publicada queda por verificar."
+        }
+      }
+    },
+    {
+      "point": "PI-10",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E21",
+            "E22",
+            "E27"
+          ],
+          "assessment": "Filtros, recuperación sintética y fragmento esperado con IAP en su escenario; sin métrica generalizable."
+        },
+        "extender": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E6"
+          ],
+          "assessment": "Configuración de fuentes descrita; adaptadores analizados aparte en PI-19."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E15",
+            "E27"
+          ],
+          "assessment": "Se configuró una fuente sintética y se observó su recuperación. Actualización/versionado del corpus sin experimento."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E21"
+          ],
+          "assessment": "Medir recuperación no prueba intercepción de todas las salidas."
+        },
+        "bloquear": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E21"
+          ],
+          "assessment": "La elegibilidad de fuentes activas está en el flujo; falta prueba de desactivación individual con la misma consulta."
+        }
+      }
+    },
+    {
+      "point": "PI-11",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E17",
+            "E23",
+            "E32"
+          ],
+          "assessment": "Contexto inicial observado en casos concretos, incluidos Helpdesk y Social."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E32"
+          ],
+          "assessment": "Overrides nativos identificados. La instalación no prueba que un addon de Odoograph conserve los contratos."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E32"
+          ],
+          "assessment": "Incluir el borrador nativo no demuestra alterar arbitrariamente el contexto de otros turnos."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23",
+            "E32"
+          ],
+          "assessment": "Las pruebas de compositores observaron el contexto compuesto. No se verificó un punto de interceptación propio para todas esas vías."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E32"
+          ],
+          "assessment": "La denegación de un ticket no valida un filtro global de contexto."
+        }
+      }
+    },
+    {
+      "point": "PI-12",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E17",
+            "E18",
+            "E31",
+            "E32"
+          ],
+          "assessment": "Solicitante y compañía y, donde consta, UID de escritura sin sudo."
+        },
+        "extender": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E29"
+          ],
+          "assessment": "ACL y reglas son mecanismos del ORM; no consta ensayo de una regla propia general."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E18",
+            "E23"
+          ],
+          "assessment": "Cambiar grupos y compañía del usuario sintético varió el permiso efectivo."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E29"
+          ],
+          "assessment": "Restaurar una identidad al completar no demuestra interceptar toda autorización."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E18",
+            "E23",
+            "E32"
+          ],
+          "assessment": "Denegaciones verificadas para escenarios de grupo, compañía e invitado; no son universales."
+        }
+      }
+    },
+    {
+      "point": "PI-13",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E32"
+          ],
+          "assessment": "Se verificaron identidad, compañía y sesión hija en escenarios seleccionados."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13"
+          ],
+          "assessment": "Lista de agentes permitidos configurada y respetada al seleccionar; no es un plugin propio."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13"
+          ],
+          "assessment": "Se configuró una lista con candidato permitido y excluido. Cambio de lista durante una llamada abierta sin prueba."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E32"
+          ],
+          "assessment": "No hay interceptor para toda delegación."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E32"
+          ],
+          "assessment": "Agente excluido y callback con compañía revocada fueron rechazados; otra frontera probada es el adjunto ajeno."
+        }
+      }
+    },
+    {
+      "point": "PI-14",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19",
+            "E27"
+          ],
+          "assessment": "Acción directa con fixture y lectura remota E27 corroboran partes distintas del flujo."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19"
+          ],
+          "assessment": "Se configuró y ejecutó una acción IA síncrona sintética."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19"
+          ],
+          "assessment": "Parámetros fijados para la acción de la prueba; no hay edición externa ni restauración verificada."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E4",
+            "E19"
+          ],
+          "assessment": "Ruta sin sesión persistida no acredita un interceptor general."
+        },
+        "bloquear": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E29"
+          ],
+          "assessment": "E29 cita la denegación de portal esperada por test_direct_response_portal. El símbolo figura en el índice del commit. El extracto de resultados no identifica una ejecución de este método."
+        }
+      }
+    },
+    {
+      "point": "PI-15",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19"
+          ],
+          "assessment": "El campo IA cambió con proveedor simulado y comprobación SQL."
+        },
+        "extender": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19"
+          ],
+          "assessment": "Campo sintético creado y ejecutado en el laboratorio; depende del addon y del fixture."
+        },
+        "modificar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19"
+          ],
+          "assessment": "Se configuró el campo y se observó su valor. Sin prueba de cambiar o restaurar la configuración en producción."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E4",
+            "E19"
+          ],
+          "assessment": "La escritura fuera del despachador es un contraejemplo a la cobertura universal."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E19"
+          ],
+          "assessment": "No hay prueba específica de bloqueo de esta vía."
+        }
+      }
+    },
+    {
+      "point": "PI-16",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E23",
+            "E32"
+          ],
+          "assessment": "Invitado, contexto y callback en casos concretos. Social comprobó borrador sin envío."
+        },
+        "extender": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E6"
+          ],
+          "assessment": "Configuración nativa dependiente del addon. E32 verifica uso, no una extensión desarrollada."
+        },
+        "modificar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E29"
+          ],
+          "assessment": "Relaciones canal-agente identificadas; no se auditó un cambio de configuración del canal activo."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Rutas y callbacks ensayados no validan interceptar todos los canales."
+        },
+        "bloquear": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E13",
+            "E32"
+          ],
+          "assessment": "Contacto privado ausente para invitado y adjunto ajeno rechazado. No se verificó publicación Social."
+        }
+      }
+    },
+    {
+      "point": "PI-17",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Asociación del compositor de transcripción con el artefacto de grabación en el ensayo; sin atribución empresarial general."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Override nativo y modelo identificados; una extensión propia necesita ensayo."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E17"
+          ],
+          "assessment": "Leer metadatos de un artefacto no verifica una modificación."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Sin evidencia de interceptor de persistencia de artefactos."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Sin evidencia de bloquear cada productor de artefactos."
+        }
+      }
+    },
+    {
+      "point": "PI-18",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Se observó selección/reintento de transcripción en el caso instrumentado; las plantillas se inspeccionaron aparte."
+        },
+        "extender": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E6"
+          ],
+          "assessment": "El compositor es configuración nativa, condicionada por módulo. Extender transcripción no se probó."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "Reintentar no acredita modificación de las opciones por Odoograph."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E4"
+          ],
+          "assessment": "La ruta directa muestra un límite de captura, no una intercepción."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "No consta bloqueo probado de plantillas o transcripción."
+        }
+      }
+    },
+    {
+      "point": "PI-19",
+      "dimensions": {
+        "observar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E14"
+          ],
+          "assessment": "Se inventariaron adaptadores, rutas fuente y disponibilidad de addons, sin traza integral de estos conectores."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Adaptadores nativos identificados en el código; extensión de Odoograph sin ensayo."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E20"
+          ],
+          "assessment": "No se verificó mutación configurable de estos conectores."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E3"
+          ],
+          "assessment": "Localizar un método de cada addon no verifica que sea un punto de intercepción."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E20"
+          ],
+          "assessment": "Reglas de recuperación del núcleo no prueban bloqueo en todos los adaptadores."
+        }
+      }
+    },
+    {
+      "point": "PI-20",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E19",
+            "E23",
+            "E31"
+          ],
+          "assessment": "Otra conexión verificó persistencia; el receptor local corroboró efectos externos controlados."
+        },
+        "extender": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E24"
+          ],
+          "assessment": "La taxonomía de efectos no verifica una extensión que cubra todas las transacciones."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E24"
+          ],
+          "assessment": "Observar un efecto empresarial no acredita cambiarlo ni compensarlo."
+        },
+        "interceptar": {
+          "status": "antecedente_experimental",
+          "evidence_type": "historica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E8"
+          ],
+          "assessment": "Instrumentación histórica cubrió parte del ORM; SQL y efectos posteriores al commit son contraejemplos."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23",
+            "E24"
+          ],
+          "assessment": "Un rollback de ensayo no implica bloqueo global ni revierte una entrega externa."
+        }
+      }
+    },
+    {
+      "point": "PI-21",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E17",
+            "E23",
+            "E32"
+          ],
+          "assessment": "Contextos y salidas observados en la muestra; el resto del inventario vertical es estático."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E14"
+          ],
+          "assessment": "Se identificaron productores, compositores y prompts por addon; falta validar extensiones propias."
+        },
+        "modificar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E23"
+          ],
+          "assessment": "Opciones nativas identificadas; no se ejercitó edición de cada vertical."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E32"
+          ],
+          "assessment": "El ensayo de contexto no es un interceptor de los verticales."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E23"
+          ],
+          "assessment": "El rechazo en un canal no evalúa todos los verticales."
+        }
+      }
+    },
+    {
+      "point": "PI-22",
+      "dimensions": {
+        "observar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E24",
+            "E29"
+          ],
+          "assessment": "Visibilidad del catálogo y alcance declarado; sin ejecución completa de cada mutación."
+        },
+        "extender": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E24"
+          ],
+          "assessment": "Herramientas nativas de configuración detectadas en addons."
+        },
+        "modificar": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E3",
+            "E24"
+          ],
+          "assessment": "Código declara edición y preparación de automatización; efectos y rollback pendientes en esta superficie."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E5"
+          ],
+          "assessment": "La instrumentación del despacho general no verifica todas las acciones de autoconfiguración."
+        },
+        "bloquear": {
+          "status": "declarada_en_fuente",
+          "evidence_type": "estatica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E29"
+          ],
+          "assessment": "Comprobación de ámbito identificada; falta traza específica de cada familia excluida."
+        }
+      }
+    },
+    {
+      "point": "PI-23",
+      "dimensions": {
+        "observar": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E34"
+          ],
+          "assessment": "JSON-2 documenta invocación de métodos públicos. E33 usa un cliente web distinto."
+        },
+        "extender": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E34"
+          ],
+          "assessment": "El contrato de API no añade métodos por sí mismo; no se probó un addon propio publicado vía JSON-2."
+        },
+        "modificar": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E34"
+          ],
+          "assessment": "El contrato documenta métodos públicos y permisos; no se observó una mutación JSON-2."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E34"
+          ],
+          "assessment": "La API externa no acredita interceptar turnos internos."
+        },
+        "bloquear": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E34"
+          ],
+          "assessment": "La API aplica permisos ORM según el contrato. No se ejecutó revocación por JSON-2."
+        }
+      }
+    },
+    {
+      "point": "PI-24",
+      "dimensions": {
+        "observar": {
+          "status": "observada_en_caso_acotado",
+          "evidence_type": "dinamica",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E17"
+          ],
+          "assessment": "Se capturaron registros web, servicios y categorías del cliente de referencia."
+        },
+        "extender": {
+          "status": "documentada",
+          "evidence_type": "documental",
+          "evidence_role": "respaldo_acotado",
+          "references": [
+            "E34",
+            "E16"
+          ],
+          "assessment": "Los mecanismos están documentados o indexados. Sin prueba de extensión visual propia por alojamiento."
+        },
+        "modificar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E17"
+          ],
+          "assessment": "Capturar registros no prueba modificar el cliente."
+        },
+        "interceptar": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E17"
+          ],
+          "assessment": "La captura del registro vivo no es un interceptor de UI productivo."
+        },
+        "bloquear": {
+          "status": "no_demostrada",
+          "evidence_type": "sin_prueba",
+          "evidence_role": "contexto_o_limite",
+          "references": [
+            "E34"
+          ],
+          "assessment": "Sin bloqueo visual comprobado; ocultar un botón no acredita control servidor."
+        }
+      }
+    }
+  ]
+}

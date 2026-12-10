@@ -1,0 +1,20 @@
+{
+  "schema": "inv00.benchmark.readiness.v1",
+  "state": "preflight_passed_confirmatory_run_not_started",
+  "protocol_sha256": "23c75afd41999793e768ac587c36f737d9de2137d47a44c875fb980e22fe1f71",
+  "source_commit": "337e38d597d93b6436937ae02c7b0562ced09d8e",
+  "published_corpus_snapshot": {
+    "semantic_graph_sha256": "60bf86befafecb406519f108b1e1a8d562a13d2a717f8602e5ff21b22e6d742e",
+    "dynamic_graph_sha256": "7c93a4c8e6fe00f03bdf3a0e7acd4db58631a0c15ae128eacb882c8f9814773a",
+    "research_ledger_sha256": "2b596b5422c8120370d1846f933e1a4b396a16753f0d21f1448dea3d1083575a"
+  },
+  "preflight": {"artifact": "benchmark-preflight.json", "passed": 9, "executions": 9, "model_calls": 0},
+  "before_confirmatory_run": {
+    "authorized_model_and_version": null,
+    "approved_budget": null,
+    "independent_reserve_custodian": null,
+    "held_out_tasks_sha256": null,
+    "licensed_corpus_authorization": null,
+    "locked_runner_and_evaluators": null
+  }
+}

@@ -1,0 +1,31 @@
+name: INV-00 integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      require_publication_clearance:
+        description: Require recorded redistribution clearance
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  offline-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check INV-00 evidence and rebuild disposable graph copies
+        run: python3 tools/verify_inv00.py
+      - name: Smoke-test evidence retrieval paths with public fixtures
+        run: python3 tools/benchmark_preflight.py
+      - name: Require authorized publication scope
+        if: github.event_name == 'workflow_dispatch' && inputs.require_publication_clearance
+        run: python3 tools/verify_inv00.py --publication

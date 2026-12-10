@@ -1,0 +1,80 @@
+{
+  "mode": "fixture_transport_smoke_only",
+  "model_calls": 0,
+  "provider_tokens": null,
+  "provider_cost": null,
+  "rows": [
+    {
+      "fixture_id": "chat/confirmed",
+      "path": "A",
+      "tool_calls": 1,
+      "file_bytes_read": 5256,
+      "passed": true,
+      "local_elapsed_ns": 2712000
+    },
+    {
+      "fixture_id": "chat/confirmed",
+      "path": "B",
+      "tool_calls": 1,
+      "file_bytes_read": 59011,
+      "passed": true,
+      "local_elapsed_ns": 1196900
+    },
+    {
+      "fixture_id": "chat/confirmed",
+      "path": "C",
+      "tool_calls": 2,
+      "file_bytes_read": 64267,
+      "passed": true,
+      "local_elapsed_ns": 1709700
+    },
+    {
+      "fixture_id": "chat/permission_revoked",
+      "path": "A",
+      "tool_calls": 1,
+      "file_bytes_read": 5256,
+      "passed": true,
+      "local_elapsed_ns": 255800
+    },
+    {
+      "fixture_id": "chat/permission_revoked",
+      "path": "B",
+      "tool_calls": 1,
+      "file_bytes_read": 59011,
+      "passed": true,
+      "local_elapsed_ns": 1011600
+    },
+    {
+      "fixture_id": "chat/permission_revoked",
+      "path": "C",
+      "tool_calls": 2,
+      "file_bytes_read": 64267,
+      "passed": true,
+      "local_elapsed_ns": 1275900
+    },
+    {
+      "fixture_id": "iap/native_confirmed_write",
+      "path": "A",
+      "tool_calls": 1,
+      "file_bytes_read": 2213,
+      "passed": true,
+      "local_elapsed_ns": 309300
+    },
+    {
+      "fixture_id": "iap/native_confirmed_write",
+      "path": "B",
+      "tool_calls": 1,
+      "file_bytes_read": 59011,
+      "passed": true,
+      "local_elapsed_ns": 1112400
+    },
+    {
+      "fixture_id": "iap/native_confirmed_write",
+      "path": "C",
+      "tool_calls": 2,
+      "file_bytes_read": 61224,
+      "passed": true,
+      "local_elapsed_ns": 1497600
+    }
+  ]
+}
