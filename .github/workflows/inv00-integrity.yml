@@ -33,3 +33,5 @@ jobs:
         run: python3 tools/test_inv00_composition.py
       - name: Verify scoped claims and evidence representation
         run: python3 tools/test_inv00_proof.py
+      - name: Verify business fact extraction and attribution guards
+        run: python3 tools/test_inv00_business_facts.py

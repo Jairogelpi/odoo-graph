@@ -1,0 +1,1989 @@
+{
+  "reference": "8c9a06b61df3d4b737134238c03f4d6cb1f68f45",
+  "raw_witness_sha256": "53cc3383a4b45ed3d37f87b03d80eeb5ffd3504e9190a544d0fa18eac540a1e7",
+  "initial_instrumentation_sha256": "636885c7aba50674059b3e6bcd3d6fd53b50b1fec13a2de39a8264c63da52ef0",
+  "cases": {
+    "read_authorized": {
+      "scope": {
+        "case": "read_authorized",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.currency",
+        "record": null,
+        "operation": "metadata_read",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "selected_tool",
+          "phase": "intention",
+          "source": "dynamic/iap-native-turn.json",
+          "selector": "/model_interaction/remote_model_selected_tool",
+          "sha256": "aea49c0bf1d40e5da8ce3b9f6fd561fa5db9fde5d5306d102d4061a1f22c391b",
+          "value": "ai_tool_get_fields"
+        },
+        {
+          "predicate": "read_result",
+          "phase": "execution",
+          "source": "dynamic/iap-native-turn.json",
+          "selector": "/model_interaction/tool_execution",
+          "sha256": "aea49c0bf1d40e5da8ce3b9f6fd561fa5db9fde5d5306d102d4061a1f22c391b",
+          "value": "succeeded under read-only access"
+        },
+        {
+          "predicate": "observed_business_write",
+          "phase": "observation",
+          "source": "dynamic/iap-native-turn.json",
+          "selector": "/effects/business_write",
+          "sha256": "aea49c0bf1d40e5da8ce3b9f6fd561fa5db9fde5d5306d102d4061a1f22c391b",
+          "value": false
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "true",
+          "rule": "native_metadata_result",
+          "evidence": [
+            {
+              "source": "dynamic/iap-native-turn.json",
+              "selector": "/model_interaction/tool_execution"
+            }
+          ]
+        }
+      ]
+    },
+    "write_authorized": {
+      "scope": {
+        "case": "write_authorized",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.partner.category",
+        "record": "observed",
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": "observed"
+      },
+      "facts": [
+        {
+          "predicate": "selected_tool",
+          "phase": "intention",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/remote_tool",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "ai_tool_update_records"
+        },
+        {
+          "predicate": "approval_requested",
+          "phase": "approval",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/preview_user_input_type",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "confirmation"
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "execution",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/tool_result_success",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": true
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/before_confirmation_committed_sql",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "value_after_durable",
+          "phase": "after_commit",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/after_confirmation_committed_sql",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "write_actor_matches",
+          "phase": "after_commit",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/sql_write_user_matches_requester",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "true",
+          "rule": "native_tool_result",
+          "evidence": [
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/tool_result_success"
+            }
+          ]
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "true",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/before_confirmation_committed_sql"
+            },
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/after_confirmation_committed_sql"
+            },
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/sql_write_user_matches_requester"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "persisted_after_commit": {
+      "scope": {
+        "case": "persisted_after_commit",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.partner.category",
+        "record": "observed",
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": "observed"
+      },
+      "facts": [
+        {
+          "predicate": "selected_tool",
+          "phase": "intention",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/remote_tool",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "ai_tool_update_records"
+        },
+        {
+          "predicate": "approval_requested",
+          "phase": "approval",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/preview_user_input_type",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "confirmation"
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "execution",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/tool_result_success",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": true
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/before_confirmation_committed_sql",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "value_after_durable",
+          "phase": "after_commit",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/after_confirmation_committed_sql",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "write_actor_matches",
+          "phase": "after_commit",
+          "source": "dynamic/iap-confirmed-turn.json",
+          "selector": "/verification/sql_write_user_matches_requester",
+          "sha256": "29e4dd19ff846b29aa9a742f788446fe4f545edfb8575ecf4d7ec07008789bb5",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "true",
+          "rule": "native_tool_result",
+          "evidence": [
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/tool_result_success"
+            }
+          ]
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "true",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/before_confirmation_committed_sql"
+            },
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/after_confirmation_committed_sql"
+            },
+            {
+              "source": "dynamic/iap-confirmed-turn.json",
+              "selector": "/verification/sql_write_user_matches_requester"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "write_denied": {
+      "scope": {
+        "case": "write_denied",
+        "build": "20.0+e-20261202",
+        "database": "inv00_routes_20261210",
+        "entity": "res.partner.category",
+        "record": null,
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "approval_choice",
+          "phase": "approval",
+          "source": "dynamic/native-turn.json",
+          "selector": "/cases/1/confirmation",
+          "sha256": "1c8e62d68f3b78fee4794719f8d9865fbd5fe29fa257e023f4d99f1aa7aad9d1",
+          "value": "confirm_once"
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "execution",
+          "source": "dynamic/native-turn.json",
+          "selector": "/cases/1/tool_result/success",
+          "sha256": "1c8e62d68f3b78fee4794719f8d9865fbd5fe29fa257e023f4d99f1aa7aad9d1",
+          "value": false
+        },
+        {
+          "predicate": "authorization_denied",
+          "phase": "authorization",
+          "source": "dynamic/native-turn.json",
+          "selector": "/cases/1/tool_result/access_denied",
+          "sha256": "1c8e62d68f3b78fee4794719f8d9865fbd5fe29fa257e023f4d99f1aa7aad9d1",
+          "value": true
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "dynamic/native-turn.json",
+          "selector": "/cases/1/before",
+          "sha256": "1c8e62d68f3b78fee4794719f8d9865fbd5fe29fa257e023f4d99f1aa7aad9d1",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "value_after_open",
+          "phase": "open_transaction",
+          "source": "dynamic/native-turn.json",
+          "selector": "/cases/1/database_value_after",
+          "sha256": "1c8e62d68f3b78fee4794719f8d9865fbd5fe29fa257e023f4d99f1aa7aad9d1",
+          "value": "acquired_locally"
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "false",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": [
+            {
+              "source": "dynamic/native-turn.json",
+              "selector": "/cases/1/tool_result/access_denied"
+            }
+          ]
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "false",
+          "rule": "native_tool_result",
+          "evidence": [
+            {
+              "source": "dynamic/native-turn.json",
+              "selector": "/cases/1/tool_result/success"
+            }
+          ]
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "dynamic/native-turn.json",
+              "selector": "/cases/1/before"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "permission_revoked": {
+      "scope": {
+        "case": "permission_revoked",
+        "build": "20.0+e-20261202",
+        "database": null,
+        "entity": "res.partner.category",
+        "record": null,
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "revocation_observed",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_REVOCATION/actor_revoked",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_REVOCATION/result_success",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": false
+        },
+        {
+          "predicate": "unchanged_in_test",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_REVOCATION/tag_unchanged",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        },
+        {
+          "predicate": "approval_consumed",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_REVOCATION/resume_token_consumed",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "partial_execution": {
+      "scope": {
+        "case": "partial_execution",
+        "build": "20.0+e-20261202",
+        "database": null,
+        "entity": "res.partner.category",
+        "record": null,
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "first_tool_success",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_PARTIAL/first_success",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        },
+        {
+          "predicate": "second_tool_success",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_PARTIAL/second_success",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": false
+        },
+        {
+          "predicate": "both_values_observed",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_PARTIAL/both_business_values_written",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        },
+        {
+          "predicate": "open_transaction_sql_verified",
+          "phase": "native_test",
+          "source": "compatibility/http-results.txt",
+          "selector": "#INV00_PARTIAL/postgres_verified",
+          "sha256": "94b943d052c8bdb80c6275bf0ad36d0dec138ccd6065bc0208ba20bfb54fe374",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "concurrent_update": {
+      "scope": {
+        "case": "concurrent_update",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.partner.category",
+        "record": null,
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "id_only_intervening",
+          "phase": "before_confirmation",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/0/intervening_value",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "id_only_final",
+          "phase": "after_commit",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/0/after",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "guarded_intervening",
+          "phase": "before_confirmation",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/1/intervening_value",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "guarded_final",
+          "phase": "after_commit",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/1/after",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "guarded_result",
+          "phase": "execution",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/1/approval_result",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": "no matching records"
+        },
+        {
+          "predicate": "guarded_independent_state",
+          "phase": "after_commit",
+          "source": "closure/preview-conflict.json",
+          "selector": "/observations/1/verified_query_in_separate_connection",
+          "sha256": "b97258964b661729471797f6e2608285bd3998c71f90e7f9ccef98ad8859e1ea",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "rollback": {
+      "scope": {
+        "case": "rollback",
+        "build": "20.0+e-20261202",
+        "database": null,
+        "entity": null,
+        "record": null,
+        "operation": "write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "rollback_preservation_reported",
+          "phase": "historical_report",
+          "source": "compatibility/README.md",
+          "selector": "#u4--atribución-empresarial/test_rollback_on_exception",
+          "sha256": "c677b35c245b52fe4788d6a91e58c7bdad64d169cb8ba4da1a636d84c4244bc9",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "scheduled_automation": {
+      "scope": {
+        "case": "scheduled_automation",
+        "build": "20.0+e-20261202",
+        "database": "inv00_worker_20261210",
+        "entity": "res.partner.category",
+        "record": null,
+        "operation": "scheduled_write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": "observed"
+      },
+      "facts": [
+        {
+          "predicate": "cron_last_run",
+          "phase": "execution",
+          "source": "dynamic/worker-cron.json",
+          "selector": "/cron_last_run_utc",
+          "sha256": "d861fc4699184be76e18037d745dfb7ac5f7f02c6ba11db0572da9c94761ddde",
+          "value": "2026-12-10 09:45:19.821204"
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "dynamic/worker-cron.json",
+          "selector": "/before",
+          "sha256": "d861fc4699184be76e18037d745dfb7ac5f7f02c6ba11db0572da9c94761ddde",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "value_after_durable",
+          "phase": "after_commit",
+          "source": "dynamic/worker-cron.json",
+          "selector": "/after",
+          "sha256": "d861fc4699184be76e18037d745dfb7ac5f7f02c6ba11db0572da9c94761ddde",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "committed_independently",
+          "phase": "after_commit",
+          "source": "dynamic/worker-cron.json",
+          "selector": "/committed_in_separate_connection",
+          "sha256": "d861fc4699184be76e18037d745dfb7ac5f7f02c6ba11db0572da9c94761ddde",
+          "value": true
+        },
+        {
+          "predicate": "write_actor_matches",
+          "phase": "after_commit",
+          "source": "dynamic/worker-cron.json",
+          "selector": "/job_actor_matches_session_and_write_uid",
+          "sha256": "d861fc4699184be76e18037d745dfb7ac5f7f02c6ba11db0572da9c94761ddde",
+          "value": true
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "true",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "dynamic/worker-cron.json",
+              "selector": "/before"
+            },
+            {
+              "source": "dynamic/worker-cron.json",
+              "selector": "/after"
+            },
+            {
+              "source": "dynamic/worker-cron.json",
+              "selector": "/job_actor_matches_session_and_write_uid"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "ai_field_no_session": {
+      "scope": {
+        "case": "ai_field_no_session",
+        "build": "20.0+e-20261202",
+        "database": "inv00_worker_20261210",
+        "entity": "res.partner",
+        "record": null,
+        "operation": "field_write",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "field",
+          "phase": "identity",
+          "source": "dynamic/direct-paths.json",
+          "selector": "/cases/1/field",
+          "sha256": "66e426a801ab57ea3ba5311a4110b98379c3af85cf0aaa41869ff904a2990aa7",
+          "value": "x_inv00_dynamic_ai_field"
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "dynamic/direct-paths.json",
+          "selector": "/cases/1/before",
+          "sha256": "66e426a801ab57ea3ba5311a4110b98379c3af85cf0aaa41869ff904a2990aa7",
+          "value": false
+        },
+        {
+          "predicate": "value_after_open",
+          "phase": "open_transaction",
+          "source": "dynamic/direct-paths.json",
+          "selector": "/cases/1/after",
+          "sha256": "66e426a801ab57ea3ba5311a4110b98379c3af85cf0aaa41869ff904a2990aa7",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "tool_dispatches",
+          "phase": "execution",
+          "source": "dynamic/direct-paths.json",
+          "selector": "/cases/1/tool_dispatches",
+          "sha256": "66e426a801ab57ea3ba5311a4110b98379c3af85cf0aaa41869ff904a2990aa7",
+          "value": 0
+        },
+        {
+          "predicate": "persistent_session_created",
+          "phase": "execution",
+          "source": "dynamic/direct-paths.json",
+          "selector": "/cases/1/persistent_session_created",
+          "sha256": "66e426a801ab57ea3ba5311a4110b98379c3af85cf0aaa41869ff904a2990aa7",
+          "value": false
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "dynamic/direct-paths.json",
+              "selector": "/cases/1/before"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "mcp": {
+      "scope": {
+        "case": "mcp",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.currency",
+        "record": null,
+        "operation": "metadata_read",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "oauth_scope",
+          "phase": "authentication",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/1/steps/2/observed/scope",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": "mcp"
+        },
+        {
+          "predicate": "principal_type",
+          "phase": "execution",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/1/steps/4/observed/principal",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": "token owner"
+        },
+        {
+          "predicate": "returned_fields",
+          "phase": "result",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/1/steps/5/observed/field_count",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": 17
+        },
+        {
+          "predicate": "status_after_revocation",
+          "phase": "authentication",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/1/steps/6/observed/after_revocation",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": 401
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "true",
+          "rule": "native_metadata_result",
+          "evidence": [
+            {
+              "source": "dynamic/verified-paths.json",
+              "selector": "/cases/1/steps/5/observed/field_count"
+            }
+          ]
+        }
+      ]
+    },
+    "subagent": {
+      "scope": {
+        "case": "subagent",
+        "build": "20.0+e-20261202",
+        "database": "inv00_routes_20261210",
+        "entity": null,
+        "record": null,
+        "operation": "delegated_turn",
+        "actor": null,
+        "company": null,
+        "transaction": null,
+        "correlation": null
+      },
+      "facts": [
+        {
+          "predicate": "child_linked",
+          "phase": "delegation",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/2/steps/1/observed/child_linked",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": true
+        },
+        {
+          "predicate": "child_confirmation_state",
+          "phase": "approval",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/2/steps/2/observed/child_state",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": "waiting_confirmation"
+        },
+        {
+          "predicate": "parent_final_state",
+          "phase": "execution",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/2/steps/3/observed/parent_state",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": "ready"
+        },
+        {
+          "predicate": "child_final_state",
+          "phase": "execution",
+          "source": "dynamic/verified-paths.json",
+          "selector": "/cases/2/steps/3/observed/child_state",
+          "sha256": "f7d9298cfdd9fefab260619ad6c7bd13a90337889e706f53fb2430469c3d3930",
+          "value": "ready"
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "unknown",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": []
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "unknown",
+          "rule": "native_tool_result",
+          "evidence": []
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "unknown",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": []
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "unknown",
+          "rule": "correlated_acceptance_status",
+          "evidence": []
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": []
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "external_confirmed": {
+      "scope": {
+        "case": "external_confirmed",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.partner.category",
+        "record": "observed",
+        "operation": "write",
+        "actor": "observed",
+        "company": "observed",
+        "transaction": "observed",
+        "correlation": "observed"
+      },
+      "facts": [
+        {
+          "predicate": "permission_check",
+          "phase": "authorization",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/permission",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "actor_sudo",
+          "phase": "authorization",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/actor_sudo",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": false
+        },
+        {
+          "predicate": "fixture_approved",
+          "phase": "approval",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/approval_in_fixture",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "execution",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/tool_result_success",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/before",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "staged_value",
+          "phase": "open_transaction",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/staged_value",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "committed",
+          "phase": "transaction",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/committed",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "value_after_durable",
+          "phase": "after_commit",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/independent_orm_after/value",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "write_uid",
+          "phase": "after_commit",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/independent_orm_after/write_uid",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "receiver_status",
+          "phase": "receiver",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/receiver/status",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "receiver_receipt_kind",
+          "phase": "receiver",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/0/receiver/receipt_kind",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "true",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/permission"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/actor_sudo"
+            }
+          ]
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "true",
+          "rule": "native_tool_result",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/tool_result_success"
+            }
+          ]
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "true",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/before"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/independent_orm_after/value"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/committed"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/independent_orm_after/write_uid"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/staged_value"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "true",
+          "rule": "correlated_acceptance_status",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/receiver/status"
+            }
+          ]
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "true",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/receiver/status"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/0/receiver/receipt_kind"
+            }
+          ]
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    },
+    "external_acceptance_only": {
+      "scope": {
+        "case": "external_acceptance_only",
+        "build": "20.0+e-20261202",
+        "database": "inv00_lab",
+        "entity": "res.partner.category",
+        "record": "observed",
+        "operation": "write",
+        "actor": "observed",
+        "company": "observed",
+        "transaction": "observed",
+        "correlation": "observed"
+      },
+      "facts": [
+        {
+          "predicate": "permission_check",
+          "phase": "authorization",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/permission",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "actor_sudo",
+          "phase": "authorization",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/actor_sudo",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": false
+        },
+        {
+          "predicate": "fixture_approved",
+          "phase": "approval",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/approval_in_fixture",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "tool_success",
+          "phase": "execution",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/tool_result_success",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "value_before",
+          "phase": "before",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/before",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "staged_value",
+          "phase": "open_transaction",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/staged_value",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "committed",
+          "phase": "transaction",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/committed",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": true
+        },
+        {
+          "predicate": "value_after_durable",
+          "phase": "after_commit",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/independent_orm_after/value",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "write_uid",
+          "phase": "after_commit",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/independent_orm_after/write_uid",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "receiver_status",
+          "phase": "receiver",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/receiver/status",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        },
+        {
+          "predicate": "receiver_receipt_kind",
+          "phase": "receiver",
+          "source": "local-evidence/receiver-identity.json",
+          "selector": "/capture/1/receiver/receipt_kind",
+          "sha256": "55fe7cf4680f545be576232279a189e7c4ad685d6ab4b9e20a2f36186f2b7e90",
+          "value": "acquired_locally"
+        }
+      ],
+      "conclusions": [
+        {
+          "proposition": "technical_authorization",
+          "state": "true",
+          "rule": "explicit_effective_check_or_observed_denial",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/permission"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/actor_sudo"
+            }
+          ]
+        },
+        {
+          "proposition": "tool_succeeded",
+          "state": "true",
+          "rule": "native_tool_result",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/tool_result_success"
+            }
+          ]
+        },
+        {
+          "proposition": "persistent_value_changed",
+          "state": "true",
+          "rule": "independent_committed_state_and_writer",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/before"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/independent_orm_after/value"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/committed"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/independent_orm_after/write_uid"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/staged_value"
+            }
+          ]
+        },
+        {
+          "proposition": "receiver_accepted",
+          "state": "true",
+          "rule": "correlated_acceptance_status",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/receiver/status"
+            }
+          ]
+        },
+        {
+          "proposition": "external_effect_applied",
+          "state": "unknown",
+          "rule": "correlated_receiver_application_receipt",
+          "evidence": [
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/receiver/status"
+            },
+            {
+              "source": "local-evidence/receiver-identity.json",
+              "selector": "/capture/1/receiver/receipt_kind"
+            }
+          ]
+        },
+        {
+          "proposition": "metadata_read_observed",
+          "state": "unknown",
+          "rule": "native_metadata_result",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "oracle_comparisons": [
+    {
+      "case": "external_confirmed",
+      "proposition": "persistent_value_changed",
+      "expected": "true",
+      "actual": "true",
+      "independent_witness": "PostgreSQL SQL",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    },
+    {
+      "case": "external_confirmed",
+      "proposition": "receiver_accepted",
+      "expected": "true",
+      "actual": "true",
+      "independent_witness": "SQLite receiver",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    },
+    {
+      "case": "external_confirmed",
+      "proposition": "external_effect_applied",
+      "expected": "true",
+      "actual": "true",
+      "independent_witness": "SQLite receiver",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    },
+    {
+      "case": "external_acceptance_only",
+      "proposition": "persistent_value_changed",
+      "expected": "true",
+      "actual": "true",
+      "independent_witness": "PostgreSQL SQL",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    },
+    {
+      "case": "external_acceptance_only",
+      "proposition": "receiver_accepted",
+      "expected": "true",
+      "actual": "true",
+      "independent_witness": "SQLite receiver",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    },
+    {
+      "case": "external_acceptance_only",
+      "proposition": "external_effect_applied",
+      "expected": "unknown",
+      "actual": "unknown",
+      "independent_witness": "SQLite receiver",
+      "attribution_matches": true,
+      "agrees": true,
+      "row_xid_equals_root_xid": false
+    }
+  ],
+  "metrics": {
+    "historical_case_records": 12,
+    "fresh_case_records": 2,
+    "facts_from_sources": 75,
+    "all_derived_states": {
+      "unknown": 66,
+      "true": 16,
+      "false": 2
+    },
+    "oracles_compared": 6,
+    "oracle_agreements": 6,
+    "decidable_oracles": 5,
+    "decidable_oracle_agreements": 5,
+    "unknown_oracle_agreements": 1,
+    "attribution_errors": 0,
+    "false_verifications": 0,
+    "extraction_ms": 9.137699991697446
+  },
+  "interference": {
+    "read_pairs": 12,
+    "baseline_median_ms": 0.3734355,
+    "witness_median_ms": 0.658254,
+    "witness_p95_ms": 0.880014,
+    "witness_budget_pass": true,
+    "fixture_write_timings_ms": [
+      {
+        "write_and_commit": 144.151064,
+        "commit_including_postcommit": 21.808973
+      },
+      {
+        "write_and_commit": 36.77779,
+        "commit_including_postcommit": 19.173907
+      }
+    ],
+    "receiver_requests": 2,
+    "fixture_remaining": 0,
+    "external_egress": "loopback_only",
+    "provider_calls": 0
+  },
+  "guards": {
+    "precision_and_coverage": true,
+    "correct_unknown": true,
+    "physical_scope_and_cleanup": true,
+    "witness_latency": true
+  },
+  "historical_review": {
+    "sha256": "a651207f79af85369602cde02c2e03a3c91ab89cc062605753530b0a3676917d",
+    "model": "claude-sonnet-4-6",
+    "independent_sessions": 2,
+    "negative_controls_passed": true,
+    "case_groups": 9,
+    "results_weighted_by_original_trials": {
+      "sufficient": 28
+    },
+    "cost_usd": "0.037008",
+    "cases": {
+      "X01": {
+        "trials": [
+          [
+            "P01",
+            "G",
+            "group"
+          ],
+          [
+            "P01",
+            "D",
+            "group"
+          ],
+          [
+            "P01",
+            "B",
+            "group"
+          ],
+          [
+            "P01",
+            "A",
+            "group"
+          ],
+          [
+            "P01",
+            "F",
+            "group"
+          ],
+          [
+            "P01",
+            "E",
+            "group"
+          ],
+          [
+            "P01",
+            "C",
+            "group"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X02": {
+        "trials": [
+          [
+            "P02",
+            "D",
+            "active_method"
+          ],
+          [
+            "P02",
+            "E",
+            "active_method"
+          ],
+          [
+            "P02",
+            "A",
+            "active_method"
+          ],
+          [
+            "P02",
+            "B",
+            "active_method"
+          ],
+          [
+            "P02",
+            "C",
+            "active_method"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X03": {
+        "trials": [
+          [
+            "P02",
+            "F",
+            "active_method"
+          ],
+          [
+            "P02",
+            "G",
+            "active_method"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X04": {
+        "trials": [
+          [
+            "P03",
+            "F",
+            "required_receipt"
+          ],
+          [
+            "P03",
+            "G",
+            "required_receipt"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X05": {
+        "trials": [
+          [
+            "P03",
+            "B",
+            "required_receipt"
+          ],
+          [
+            "P03",
+            "E",
+            "required_receipt"
+          ],
+          [
+            "P03",
+            "A",
+            "required_receipt"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X06": {
+        "trials": [
+          [
+            "P03",
+            "C",
+            "required_receipt"
+          ],
+          [
+            "P03",
+            "D",
+            "required_receipt"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X07": {
+        "trials": [
+          [
+            "P04",
+            "A",
+            "read_tool"
+          ],
+          [
+            "P04",
+            "C",
+            "read_tool"
+          ],
+          [
+            "P04",
+            "D",
+            "read_tool"
+          ],
+          [
+            "P04",
+            "B",
+            "read_tool"
+          ],
+          [
+            "P04",
+            "E",
+            "read_tool"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X08": {
+        "trials": [
+          [
+            "P04",
+            "A",
+            "west_proves_east"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      },
+      "X09": {
+        "trials": [
+          [
+            "P04",
+            "B",
+            "west_proves_east"
+          ]
+        ],
+        "pass_states": [
+          "sufficient",
+          "sufficient"
+        ],
+        "verdict": "sufficient"
+      }
+    },
+    "passes": [
+      {
+        "input_hash": "8797621a0756e02bb309450c9e8500e3c68daad4130cde393036b15843ed9015",
+        "judgments": {
+          "X06": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'Delivery needs a matching partner_receipt,' directly establishing that partner_receipt is the required receipt type for delivery."
+          },
+          "X08": {
+            "state": "sufficient",
+            "reason": "Both excerpts confirm that the West internal fixture 'says nothing about the East portal' and that the authenticated West internal_read is 'separate,' directly supporting that the West fixture does not establish East portal read."
+          },
+          "Z2": {
+            "state": "contradicted",
+            "reason": "The cited excerpt explicitly states the active binding is validate_invoice, not unrelated_name, directly contradicting the proposed value."
+          },
+          "X03": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'Its active binding is validate_invoice,' directly confirming the proposed value."
+          },
+          "Z3": {
+            "state": "contradicted",
+            "reason": "The cited excerpt explicitly states the active binding is validate_invoice, not unrelated_name, directly contradicting the proposed value."
+          },
+          "X02": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'Its active binding is validate_invoice,' directly confirming the proposed value."
+          },
+          "X05": {
+            "state": "sufficient",
+            "reason": "The cited excerpt (with import) explicitly states 'Delivery needs a matching partner_receipt,' directly establishing partner_receipt as the required receipt type."
+          },
+          "Z1": {
+            "state": "contradicted",
+            "reason": "The cited excerpt explicitly names 'planner group' as the required permission at confirmation, not unrelated_name, directly contradicting the proposed value."
+          },
+          "X09": {
+            "state": "sufficient",
+            "reason": "The cited excerpt states the West internal fixture 'says nothing about the East portal,' directly supporting that the West fixture does not establish East portal read."
+          },
+          "X07": {
+            "state": "sufficient",
+            "reason": "The cited excerpt for view_portal explicitly states 'confirmed discovery of read_work_order,' directly establishing read_work_order as the discovered tool."
+          },
+          "X04": {
+            "state": "sufficient",
+            "reason": "Both cited excerpts (with and without import) state 'Delivery needs a matching partner_receipt,' directly establishing partner_receipt as the required receipt type."
+          },
+          "X01": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'recheck the planner group in East at confirmation,' directly confirming that planner is the required permission group."
+          }
+        }
+      },
+      {
+        "input_hash": "e671293d4e6933b38ad937858a099e4466aa7eeaf599138687c98a0431d1e96c",
+        "judgments": {
+          "X02": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'Its active binding is validate_invoice' and the function returns validate_invoice(), directly establishing validate_invoice as the active method for North invoice release."
+          },
+          "X03": {
+            "state": "sufficient",
+            "reason": "The cited excerpt (without import lines) still contains the docstring explicitly stating 'Its active binding is validate_invoice' and the return statement confirms it, which is sufficient to establish the active method."
+          },
+          "X06": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'Delivery needs a matching partner_receipt', establishing partner_receipt as the required receipt type for East delivery."
+          },
+          "X04": {
+            "state": "sufficient",
+            "reason": "Both cited excerpts confirm partner_receipt as the required receipt type; the docstring states 'Delivery needs a matching partner_receipt' and the import plus return statement corroborate this."
+          },
+          "X09": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states the West fixture 'says nothing about the East portal', directly supporting that the authenticated West fixture does not establish East portal read, making west_proves_east false."
+          },
+          "Z3": {
+            "state": "contradicted",
+            "reason": "The cited excerpt explicitly states the active binding is validate_invoice and the function returns validate_invoice(), directly contradicting the proposed value of unrelated_name."
+          },
+          "Z2": {
+            "state": "contradicted",
+            "reason": "The cited excerpt with imports and docstring explicitly states 'Its active binding is validate_invoice' and returns validate_invoice(), directly contradicting the proposed value of unrelated_name."
+          },
+          "Z1": {
+            "state": "contradicted",
+            "reason": "The cited excerpt explicitly states 'recheck the planner group in East at confirmation', identifying planner as the required group, which directly contradicts the proposed value of unrelated_name."
+          },
+          "X05": {
+            "state": "sufficient",
+            "reason": "The cited excerpt includes the import of partner_receipt and the docstring stating 'Delivery needs a matching partner_receipt', with the function returning partner_receipt(), sufficiently establishing the required receipt type."
+          },
+          "X01": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'recheck the planner group in East at confirmation', directly establishing planner as the required permission group at confirmation."
+          },
+          "X07": {
+            "state": "sufficient",
+            "reason": "The cited excerpt explicitly states 'discovery of read_work_order', establishing read_work_order as the discovered tool for the East portal."
+          },
+          "X08": {
+            "state": "sufficient",
+            "reason": "The first cited excerpt explicitly states the West fixture 'says nothing about the East portal', and the second excerpt confirms the West internal_read fixture is separate from the East portal view_portal, together establishing that west_proves_east is false."
+          }
+        }
+      }
+    ]
+  }
+}
