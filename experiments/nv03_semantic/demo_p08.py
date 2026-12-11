@@ -15,6 +15,7 @@ def main():
     evidence_path = ROOT / ".nv03-private/run-001/P08-1.json"
     evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
     bad = json.loads(evidence["calls"]["B0"]["envelope"]["source_json"])
+    private_corrected = json.loads(evidence["calls"]["A0"]["envelope"]["source_json"])
     corrected = {
         "source_version": "1.1", "nodes": [
             {"id": "contacts", "primitive": "query.records", "primitive_version": "1.0", "bindings": {},
@@ -28,12 +29,13 @@ def main():
         "outputs": [{"node": "names", "port": "table"}],
     }
     report = {"defective": find_counterexample(corrected, bad),
-              "corrected": find_counterexample(corrected, corrected)}
+              "private_corrected": find_counterexample(corrected, private_corrected),
+              "reference_self_check": find_counterexample(corrected, corrected)}
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report["defective"]["status"] != "counterexample":
         raise SystemExit("Expected to detect the P08 defect")
-    if report["corrected"]["status"] != "equivalent_on_bounded_states":
-        raise SystemExit("Expected corrected P08 contract to match the confirmed intent on bounded states")
+    if report["private_corrected"]["status"] != "equivalent_on_bounded_states":
+        raise SystemExit("Expected the private corrected P08 contract to match the explicit reference on bounded states")
 
 
 if __name__ == "__main__":

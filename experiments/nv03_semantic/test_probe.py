@@ -43,6 +43,8 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(result["status"], "counterexample")
         self.assertEqual(result["states_explored"], 8)
         self.assertTrue(result["row"]["is_company"])
+        self.assertEqual(result["reference"]["rows"][0]["name"], "probe")
+        self.assertEqual(result["candidate"]["rows"], [])
 
     def test_corrected_contract_matches_all_bounded_states(self):
         reference, _ = sources()
@@ -76,6 +78,97 @@ class ProbeTests(unittest.TestCase):
         reference, defective = sources()
         row = next(row for row in p08_states() if row["company_id"] == 2 and row["active"] and row["is_company"])
         self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_date_boundary_is_discriminating(self):
+        reference, defective = sources()
+        for source in (reference, defective):
+            query = source["nodes"][0]["parameters"]
+            query["fields"] = ["invoice_date_due"]
+            query["model"] = "account.move"
+            query["domain"] = {"op": "lt", "field": "invoice_date_due",
+                                "value": {"type": "Date", "value": "2026-06-01"}}
+            source["nodes"][1]["parameters"]["columns"] = [{"field": "invoice_date_due", "label": "Due"}]
+        defective["nodes"][0]["parameters"]["domain"]["op"] = "lte"
+        row = {"id": 90, "name": "Exact", "company_id": 2, "invoice_date_due": "2026-06-01",
+               "state": "posted", "move_type": "out_invoice", "amount_residual": "4.00"}
+        self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_nullable_boundary_is_discriminating(self):
+        reference, defective = sources()
+        for source in (reference, defective):
+            query = source["nodes"][0]["parameters"]
+            query["fields"] = ["invoice_date_due"]
+            query["model"] = "account.move"
+            query["domain"] = {"op": "is_set", "field": "invoice_date_due"}
+            source["nodes"][1]["parameters"]["columns"] = [{"field": "invoice_date_due", "label": "Due"}]
+        defective["nodes"][0]["parameters"]["domain"] = {"op": "eq", "field": "invoice_date_due",
+            "value": {"type": {"kind": "Optional", "of": "Date"}, "value": None}}
+        row = {"id": 91, "name": "Missing", "company_id": 2, "invoice_date_due": None,
+               "state": "posted", "move_type": "out_invoice", "amount_residual": "4.00"}
+        self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_enum_boundary_is_discriminating(self):
+        reference, defective = sources()
+        for source in (reference, defective):
+            query = source["nodes"][0]["parameters"]
+            query.update(model="account.move", fields=["state"])
+            source["nodes"][1]["parameters"]["columns"] = [{"field": "state", "label": "State"}]
+        query = reference["nodes"][0]["parameters"]
+        query["domain"] = {"op": "eq", "field": "state", "value": {
+            "type": {"kind": "Enum", "values": ["posted"]}, "value": "posted"}}
+        defective["nodes"][0]["parameters"]["domain"] = {"op": "eq", "field": "state", "value": {
+            "type": {"kind": "Enum", "values": ["draft"]}, "value": "draft"}}
+        row = {"id": 92, "name": "Posted", "company_id": 2, "state": "posted", "move_type": "out_invoice",
+               "invoice_date_due": None, "amount_residual": "4.00"}
+        self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_aggregate_count_detects_missing_condition(self):
+        reference, defective = sources()
+        for source in (reference, defective):
+            source["nodes"] = [
+                {"id": "read", "primitive": "query.records", "primitive_version": "1.0", "bindings": {},
+                 "parameters": {"model": "stock.quant", "company_scope": "active_company", "fields": ["quantity"],
+                                "domain": {"op": "gt", "field": "quantity", "value": {
+                                    "type": {"kind": "Decimal", "precision": 16, "scale": 2}, "value": "0.00"}},
+                                "limit": 20}},
+                {"id": "count", "primitive": "aggregate.count", "primitive_version": "1.0",
+                 "bindings": {"records": {"node": "read", "port": "records"}}, "parameters": {}},
+                {"id": "show", "primitive": "render.metric", "primitive_version": "1.0",
+                 "bindings": {"value": {"node": "count", "port": "value"}},
+                 "parameters": {"label": "Positive", "unit": "items"}}]
+            source["outputs"] = [{"node": "show", "port": "metric"}]
+        defective["nodes"][0]["parameters"]["domain"]["value"]["value"] = "-1.00"
+        row = {"id": 93, "company_id": 1, "quantity": "0.00", "product_id": 9, "reserved_quantity": "0.00"}
+        self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_company_boundary_is_discriminating(self):
+        reference, defective = sources()
+        defective["nodes"][0]["parameters"]["company_ids"] = [1]
+        row = {"id": 94, "name": "Company two", "company_id": 2, "active": True, "is_company": True}
+        self.assertEqual(find_counterexample(reference, defective, [row])["status"], "counterexample")
+
+    def test_limit_truncation_is_discriminating(self):
+        reference, _ = sources()
+        reference["nodes"][0]["parameters"].update(model="res.partner", company_ids=[2])
+        candidate = copy.deepcopy(reference)
+        candidate["nodes"][0]["parameters"]["limit"] = 1
+        rows = [{"id": 110 + index, "name": f"Person {index}", "company_id": 2,
+                 "active": True, "is_company": False} for index in range(2)]
+        self.assertEqual(find_counterexample(reference, candidate, [rows])["status"], "counterexample")
+
+    def test_duplicate_grain_is_preserved(self):
+        reference, defective = sources()
+        rows = [
+            {"id": 95, "name": "Same", "company_id": 2, "active": True, "is_company": False},
+            {"id": 96, "name": "Same", "company_id": 2, "active": True, "is_company": False},
+        ]
+        result = find_counterexample(reference, reference, [rows])
+        self.assertEqual(result["status"], "equivalent_on_bounded_states")
+        defective = copy.deepcopy(reference)
+        defective["nodes"][0]["parameters"]["limit"] = 1
+        result = find_counterexample(reference, defective, [rows])
+        self.assertEqual(result["status"], "counterexample")
+        self.assertEqual(len(result["reference"]["rows"]), 2)
 
 
 if __name__ == "__main__":
