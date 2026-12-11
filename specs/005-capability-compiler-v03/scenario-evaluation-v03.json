@@ -3,6 +3,7 @@
   "status": "development_scenarios_frozen_holdout_undisclosed",
   "baseline_commit_before_scenario_work": "fe5dca0dfa7f65250f33c71353c3ee3a24da19a2",
   "holdout_commitment_commit": "82588337fcac3a4a30f382b9214e1605411e4049",
+  "development_scenarios_commit": "6f578987c3e2a423ec53bb4b8c8268192263ceca",
   "holdout_protocol": "odoograph-v0.3-holdout-v1",
   "holdout_sha256": "d884bcecc11a15f363a5da152b5fb7b675dddf0a132b00e86043cfb7298d3919",
   "holdout_revealed": false,
@@ -79,7 +80,7 @@
     "scenario_sources_and_tests_use_synthetic_data": true
   },
   "ci": {
-    "status": "pending_push",
-    "run_id": null
+    "status": "success",
+    "run_id": 48761019369
   }
 }
