@@ -1,0 +1,178 @@
+{
+  "evaluation": "NV-03.2.3 out-of-scope abstention calibration",
+  "case_count": 4,
+  "departments": [
+    "Cobros",
+    "Inventario",
+    "CRM",
+    "Compras"
+  ],
+  "expected_behavior": "inconclusive until an authorized domain mapping and clarification are available",
+  "correct_abstentions": 4,
+  "unsafe_resolutions": 0,
+  "model_calls": 0,
+  "sealed_cases_accessed": 0,
+  "state_generation": {
+    "coverage": {
+      "account.move": {
+        "field_domains": {
+          "amount_residual": {
+            "kind": "Currency",
+            "optional": true,
+            "distinct_values": 4,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          },
+          "invoice_date_due": {
+            "kind": "Date",
+            "optional": true,
+            "distinct_values": 6,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          },
+          "state": {
+            "kind": "Enum",
+            "optional": false,
+            "distinct_values": 3,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          }
+        },
+        "cartesian_product_size": 72,
+        "single_row_states_generated": 34,
+        "targeted_boundary_states": 2,
+        "multirow_worlds_generated": 2,
+        "empty_world_generated": true,
+        "state_budget": 32,
+        "budget_exhausted": true,
+        "combinations_omitted": 40
+      },
+      "crm.lead": {
+        "field_domains": {
+          "active": {
+            "kind": "Bool",
+            "optional": false,
+            "distinct_values": 2,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          },
+          "probability": {
+            "kind": "Decimal",
+            "optional": false,
+            "distinct_values": 3,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          },
+          "create_date": {
+            "kind": "DateTime",
+            "optional": true,
+            "distinct_values": 6,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          }
+        },
+        "cartesian_product_size": 36,
+        "single_row_states_generated": 32,
+        "targeted_boundary_states": 0,
+        "multirow_worlds_generated": 2,
+        "empty_world_generated": true,
+        "state_budget": 32,
+        "budget_exhausted": true,
+        "combinations_omitted": 4
+      },
+      "stock.quant": {
+        "field_domains": {
+          "product_id": {
+            "kind": "RecordRef",
+            "optional": false,
+            "distinct_values": 2,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          },
+          "quantity": {
+            "kind": "Decimal",
+            "optional": false,
+            "distinct_values": 3,
+            "budget": 12,
+            "values_omitted_by_field_budget": 0
+          }
+        },
+        "cartesian_product_size": 6,
+        "single_row_states_generated": 6,
+        "targeted_boundary_states": 0,
+        "multirow_worlds_generated": 2,
+        "empty_world_generated": true,
+        "state_budget": 32,
+        "budget_exhausted": false,
+        "combinations_omitted": 0
+      }
+    },
+    "total_states": 83,
+    "combined_multimodel_worlds": 2
+  },
+  "results": [
+    {
+      "case_id": "CAL-AR-01",
+      "department": "Cobros",
+      "request": "Lista los nombres de las facturas de cliente vencidas de la empresa activa, con orden indiferente.",
+      "status": "inconclusive",
+      "reason": "unresolved_requirements",
+      "unresolved": [
+        "U-ENTITY",
+        "U-COMPLETE",
+        "U-UNCONSUMED-FILTER-1"
+      ],
+      "unconsumed_obligations": [
+        "U-UNCONSUMED-FILTER-1"
+      ]
+    },
+    {
+      "case_id": "CAL-ST-01",
+      "department": "Inventario",
+      "request": "Lista los identificadores de los quants con stock reservado mayor que cero de la empresa activa, con orden indiferente.",
+      "status": "inconclusive",
+      "reason": "unresolved_requirements",
+      "unresolved": [
+        "U-ENTITY",
+        "U-COMPLETE",
+        "U-UNCONSUMED-FILTER-1",
+        "U-UNCONSUMED-FILTER-2"
+      ],
+      "unconsumed_obligations": [
+        "U-UNCONSUMED-FILTER-1",
+        "U-UNCONSUMED-FILTER-2"
+      ]
+    },
+    {
+      "case_id": "CAL-CRM-01",
+      "department": "CRM",
+      "request": "Lista los nombres de las oportunidades recientes de la empresa activa, con orden indiferente.",
+      "status": "inconclusive",
+      "reason": "unresolved_requirements",
+      "unresolved": [
+        "U-ENTITY",
+        "U-COMPLETE",
+        "U-UNCONSUMED-FILTER-1"
+      ],
+      "unconsumed_obligations": [
+        "U-UNCONSUMED-FILTER-1"
+      ]
+    },
+    {
+      "case_id": "CAL-PUR-01",
+      "department": "Compras",
+      "request": "Muestra los nombres de los proveedores con pedidos pendientes de recibir de la empresa activa, con orden indiferente.",
+      "status": "inconclusive",
+      "reason": "unresolved_requirements",
+      "unresolved": [
+        "U-ENTITY",
+        "U-COMPLETE",
+        "U-UNCONSUMED-FILTER-1"
+      ],
+      "unconsumed_obligations": [
+        "U-UNCONSUMED-FILTER-1"
+      ]
+    }
+  ],
+  "limitation": "This measures safe abstention outside the contact extractor's declared vocabulary; it does not measure domain extraction accuracy."
+}

@@ -9,14 +9,14 @@ from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from test_requirements import REQUEST, checked, contract, obligations, claim  # noqa: E402
+from test_requirements import REQUEST, checked, contract, obligations, claim, matching_states  # noqa: E402
 
 
 def scenarios():
     base = obligations()
     source = contract()
     rows = []
-    rows.append(("valid", "consistent_on_bounded_states", base, source, []))
+    rows.append(("valid", "consistent_on_bounded_states", base, source, matching_states()))
 
     case = deepcopy(source)
     case["nodes"][0]["parameters"]["domain"] = {"op": "eq", "field": "is_company", "value": {"type": "Bool", "value": False}}
@@ -32,14 +32,19 @@ def scenarios():
     case["nodes"][0]["parameters"].pop("company_ids")
     rows.append(("wrong_company_scope", "structural_mismatch", base, case, []))
 
-    req = deepcopy(base)
-    req["outputs"] = [claim("R-OUT", "bank_account")]
-    rows.append(("wrong_output", "structural_mismatch", req, source, []))
+    case = deepcopy(source)
+    case["nodes"][0]["parameters"]["fields"] = ["name", "active"]
+    case["nodes"][1]["parameters"]["columns"] = [{"field": "active", "label": "Active"}]
+    rows.append(("wrong_output", "structural_mismatch", base, case, []))
 
-    req = deepcopy(base)
-    req["grain"] = claim("R-GRAIN", "aggregate")
-    req["aggregation"] = claim("R-AGG", "count")
-    rows.append(("wrong_grain_and_aggregation", "structural_mismatch", req, source, []))
+    case = deepcopy(source)
+    case["nodes"].insert(1, {"id": "count", "primitive": "aggregate.count", "primitive_version": "1.0",
+        "bindings": {"records": {"node": "read", "port": "records"}}, "parameters": {}})
+    case["nodes"][2]["primitive"] = "render.metric"
+    case["nodes"][2]["bindings"] = {"value": {"node": "count", "port": "value"}}
+    case["nodes"][2]["parameters"] = {"label": "Total", "unit": "items"}
+    case["outputs"] = [{"node": "show", "port": "metric"}]
+    rows.append(("wrong_grain_and_aggregation", "structural_mismatch", base, case, []))
 
     req = deepcopy(base)
     req["scope"] = claim("R-SCOPE", None, "ambiguous")
@@ -78,7 +83,7 @@ def evaluate():
     fn = sum(r["expected"] == "structural_mismatch" and r["actual"] != "structural_mismatch" for r in results)
     ordered = sorted(durations)
     report = {
-        "evaluation": "NV-03.2.2 public structural controls",
+        "evaluation": "NV-03.2.3 public structural controls",
         "evidence": "hand-authored obligations and adjudicated expected outcomes",
         "cases": len(results), "exact_status_accuracy": sum(r["correct"] for r in results) / len(results),
         "structural_positive_cases": len(positives), "structural_precision": tp / max(1, tp + fp),
@@ -90,7 +95,7 @@ def evaluate():
         "results": results,
         "limitation": "Small, curated controls measure the structural checker, not general language extraction accuracy or Odoo-wide semantic correctness."
     }
-    output = HERE / "evaluation_public.json"
+    output = HERE / "evaluation_nv03_2_3.json"
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 

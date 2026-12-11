@@ -47,6 +47,10 @@ def _read(source, world, ordering="preserve"):
 
 def find_counterexample(reference_source, candidate_source, states=None, ordering="preserve"):
     """Return a minimized synthetic witness, or equivalence only on supplied states."""
+    if states is not None:
+        states = list(states)
+        if not states:
+            return {"status": "inconclusive", "reason": "zero_states_evaluated", "states_explored": 0}
     default_model = next((node["parameters"].get("model") for node in reference_source.get("nodes", [])
                           if node.get("primitive") == "query.records"), "res.partner")
     explored = 0

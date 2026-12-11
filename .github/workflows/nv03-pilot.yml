@@ -30,3 +30,5 @@ jobs:
         run: python3 -m unittest discover -s experiments/nv03_semantic -v
       - name: Run public semantic obligation evaluation
         run: python3 experiments/nv03_semantic/evaluate.py
+      - name: Run out-of-scope abstention calibration
+        run: python3 experiments/nv03_semantic/calibrate.py

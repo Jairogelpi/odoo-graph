@@ -27,9 +27,12 @@
         "source_id": {"type": "string", "minLength": 1},
         "excerpt": {"type": "string", "minLength": 1},
         "approved_by": {"type": "string"},
-        "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        "approval_id": {"type": "string"},
+        "authority_id": {"type": "string"},
+        "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       },
-      "allOf": [{"if": {"properties": {"source_type": {"enum": ["approved_definition", "security_policy"]}}}, "then": {"required": ["approved_by", "content_sha256"]}}]
+      "allOf": [{"if": {"properties": {"source_type": {"enum": ["approved_definition", "security_policy"]}}}, "then": {"required": ["approved_by", "approval_id", "authority_id", "content_sha256", "binding_sha256"]}}]
     },
     "claim": {
       "type": "object", "additionalProperties": false,
@@ -37,6 +40,7 @@
       "properties": {
         "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,31}$"},
         "status": {"enum": ["mandatory", "preference", "ambiguous", "unknown"]},
+        "dimension": {"enum": ["entity", "grain", "scope", "filters", "outputs", "aggregation", "ordering", "completeness"]},
         "value": {},
         "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
         "question": {"type": "string"}

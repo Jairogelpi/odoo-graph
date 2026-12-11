@@ -69,10 +69,10 @@ class ProbeTests(unittest.TestCase):
         result = find_counterexample(reference, reference)
         self.assertEqual(result["status"], "inconclusive")
 
-    def test_empty_state_set_is_explicitly_bounded(self):
+    def test_empty_state_set_is_inconclusive(self):
         reference, defective = sources()
         self.assertEqual(find_counterexample(reference, defective, []),
-                         {"status": "equivalent_on_bounded_states", "states_explored": 0})
+                         {"status": "inconclusive", "reason": "zero_states_evaluated", "states_explored": 0})
 
     def test_one_state_reports_failure_when_interpreters_differ(self):
         reference, defective = sources()
