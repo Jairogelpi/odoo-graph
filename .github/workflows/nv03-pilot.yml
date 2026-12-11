@@ -5,6 +5,7 @@ on:
     branches: [codex/nv03-pilot]
     paths:
       - 'experiments/nv03/**'
+      - 'experiments/nv03_semantic/**'
       - 'reports/NV-03*'
       - '.github/workflows/nv03-pilot.yml'
   workflow_dispatch:
@@ -25,3 +26,5 @@ jobs:
         run: python3 experiments/nv03/pilot.py
       - name: Verify evaluator controls and arm assignment
         run: python3 -m unittest discover -s experiments/nv03 -v
+      - name: Verify bounded semantic probe
+        run: python3 -m unittest discover -s experiments/nv03_semantic -v
