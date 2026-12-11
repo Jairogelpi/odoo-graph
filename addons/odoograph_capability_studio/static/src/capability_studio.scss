@@ -1,0 +1,63 @@
+.o_capability_studio {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 3vw, 42px) 56px;
+    color: #233242;
+    background: #f4f6f7;
+    min-height: 100%;
+
+    .card {
+        background: #fff;
+        border: 1px solid #dfe5e8;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(29, 51, 65, 0.045);
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+
+    .o_capability_header, .o_capability_section_title, .o_capability_actions,
+    .o_capability_invoice_select, .o_capability_history_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .o_capability_header { margin-bottom: 26px; }
+    .o_capability_header h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 650; letter-spacing: -0.035em; margin: 3px 0 7px; }
+    .o_capability_header p { color: #64737d; margin: 0; }
+    .o_capability_eyebrow { color: #287c74 !important; font-size: 11px; font-weight: 700; letter-spacing: 0.13em; }
+    .o_capability_badge, .o_capability_state { border-radius: 999px; background: #e7f2ef; color: #286e67; padding: 8px 12px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .o_capability_section_title { margin-bottom: 16px; }
+    .o_capability_section_title > div { display: flex; align-items: center; gap: 11px; }
+    .o_capability_section_title h2 { font-size: 18px; font-weight: 650; margin: 0; }
+    .o_capability_step { color: #758b91; font: 700 11px/1 monospace; letter-spacing: 0.07em; }
+    .o_capability_hint { color: #718089; font-size: 12px; margin: 10px 0 0; }
+    .o_capability_columns { display: grid; grid-template-columns: minmax(210px, 0.7fr) minmax(0, 2fr); gap: 18px; align-items: start; }
+    .o_capability_library_item { display: flex; flex-direction: column; width: 100%; text-align: left; background: #fff; border: 1px solid #e1e6e8; border-radius: 9px; padding: 12px; margin: 7px 0; color: inherit; }
+    .o_capability_library_item.is-selected { border-color: #31877e; background: #f0f8f6; }
+    .o_capability_library_item span, .o_capability_summary span { color: #74828a; font-size: 12px; margin-top: 4px; }
+    .o_capability_summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: -4px 0 14px; }
+    .o_capability_json { font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; background: #f7f9fa; tab-size: 2; }
+    .o_capability_actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 15px; }
+    .o_capability_errors { background: #fff4f1; border-left: 3px solid #c45645; color: #733b33; padding: 12px 14px; margin-top: 12px; }
+    .o_capability_errors ul { margin: 8px 0 0; padding-left: 20px; }
+    .o_capability_invoice { border-top: 1px solid #e9edef; padding: 13px 0; }
+    .o_capability_invoice_select { display: grid; grid-template-columns: 24px 28px minmax(100px, 1fr) auto; cursor: pointer; }
+    .o_capability_invoice_select small { display: block; color: #718089; margin-top: 3px; }
+    .o_capability_priority { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #e8f1ef; color: #28766f; font: 700 12px monospace; }
+    .o_capability_amount { white-space: nowrap; }
+    .o_capability_invoice details { margin: 8px 0 0 52px; color: #64737d; font-size: 13px; }
+    .o_capability_invoice details p { margin: 7px 0 0; background: #f7f9fa; padding: 10px; border-radius: 7px; }
+    .o_capability_empty, .o_capability_loading { color: #73828b; padding: 18px 5px; }
+    .o_capability_history_row { border-top: 1px solid #e9edef; padding: 10px 0; font-size: 13px; }
+    .o_capability_history_row span { color: #73828b; }
+    .o_capability_result { padding: 12px; background: #edf6f3; border-radius: 8px; margin-top: 16px; }
+}
+
+@media (max-width: 860px) {
+    .o_capability_studio .o_capability_columns { grid-template-columns: 1fr; }
+    .o_capability_studio .o_capability_header { align-items: flex-start; flex-direction: column; }
+    .o_capability_studio .o_capability_invoice_select { grid-template-columns: 22px 26px minmax(90px, 1fr); }
+    .o_capability_studio .o_capability_amount { grid-column: 3; }
+}

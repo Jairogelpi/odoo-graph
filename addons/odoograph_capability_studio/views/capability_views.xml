@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_capability_studio" model="ir.actions.client">
+        <field name="name">Capability Studio</field>
+        <field name="tag">odoograph_capability_studio.main</field>
+        <field name="target">current</field>
+    </record>
+    <menuitem id="menu_capability_root" name="Capability Studio"
+              sequence="65" groups="odoograph_capability_studio.group_capability_user"/>
+    <menuitem id="menu_capability_workspace" name="Build capabilities"
+              parent="menu_capability_root" action="action_capability_studio"
+              sequence="10" groups="odoograph_capability_studio.group_capability_user"/>
+</odoo>

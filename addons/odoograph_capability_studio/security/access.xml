@@ -1,0 +1,44 @@
+<odoo>
+    <record id="access_capability_user" model="ir.access">
+        <field name="name">Capability records: current companies</field>
+        <field name="model_id" ref="model_odoograph_capability"/>
+        <field name="group_id" ref="group_capability_user"/>
+        <field name="operation">cru</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_capability_version_user" model="ir.access">
+        <field name="name">Capability versions: current companies</field>
+        <field name="model_id" ref="model_odoograph_capability_version"/>
+        <field name="group_id" ref="group_capability_user"/>
+        <field name="operation">cru</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_capability_approval_user" model="ir.access">
+        <field name="name">Capability approvals: current companies</field>
+        <field name="model_id" ref="model_odoograph_capability_approval"/>
+        <field name="group_id" ref="group_capability_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_capability_approval_manager" model="ir.access">
+        <field name="name">Capability publisher approval creation</field>
+        <field name="model_id" ref="model_odoograph_capability_approval"/>
+        <field name="group_id" ref="group_capability_manager"/>
+        <field name="operation">cr</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_capability_run_user" model="ir.access">
+        <field name="name">Capability runs: current companies</field>
+        <field name="model_id" ref="model_odoograph_capability_run"/>
+        <field name="group_id" ref="group_capability_user"/>
+        <field name="operation">cru</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="access_capability_effect_user" model="ir.access">
+        <field name="name">Capability effects: current companies</field>
+        <field name="model_id" ref="model_odoograph_capability_run_effect"/>
+        <field name="group_id" ref="group_capability_user"/>
+        <field name="operation">cru</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

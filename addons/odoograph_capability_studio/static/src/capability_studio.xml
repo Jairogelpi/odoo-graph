@@ -1,0 +1,107 @@
+<templates xml:space="preserve">
+    <t t-name="odoograph_capability_studio.Main">
+        <main class="o_capability_studio">
+            <header class="o_capability_header">
+                <div>
+                    <p class="o_capability_eyebrow">ODOOGRAPH · LABORATORIO</p>
+                    <h1>Capability Studio</h1>
+                    <p>Convierte una necesidad de cobros en un procedimiento guardado, revisable y reutilizable.</p>
+                </div>
+                <div class="o_capability_badge">Odoo 20 · Solo laboratorio</div>
+            </header>
+
+            <div t-if="this.state.error" class="alert alert-danger" role="alert"><t t-out="this.state.error"/></div>
+            <div t-if="this.state.notice" class="alert alert-info" role="status"><t t-out="this.state.notice"/></div>
+            <div t-if="this.state.loading" class="o_capability_loading" role="status">Cargando Capability Studio…</div>
+
+            <section class="o_capability_intent card">
+                <div class="o_capability_section_title">
+                    <div><span class="o_capability_step">01</span><h2>Describe lo que necesita tu empresa</h2></div>
+                    <button class="btn btn-primary" t-on-click="this.propose" t-att-disabled="this.state.loading">Proponer capacidad</button>
+                </div>
+                <textarea class="form-control" rows="3" t-att-value="this.state.intent"
+                          t-on-input="(ev) => (this.state.intent = ev.target.value)"
+                          aria-label="Necesidad empresarial"/>
+                <p class="o_capability_hint">Prototipo determinista: solo reconoce el caso de facturas vencidas y cobros. No llama a IA externa.</p>
+            </section>
+
+            <div class="o_capability_columns">
+                <section class="card o_capability_library">
+                    <div class="o_capability_section_title"><div><span class="o_capability_step">02</span><h2>Capacidades guardadas</h2></div></div>
+                    <p t-if="!this.state.capabilities.length" class="o_capability_empty">Aún no hay capacidades. Describe una necesidad para crear el primer borrador.</p>
+                    <button t-foreach="this.state.capabilities" t-as="cap" t-key="cap.id"
+                            class="o_capability_library_item" t-att-class="cap.id === this.state.selectedCapability?.id ? 'is-selected' : ''"
+                            t-on-click="() => this.selectCapability(cap.id)">
+                        <strong><t t-out="cap.name"/></strong>
+                        <span>v<t t-out="cap.revision"/> · <t t-out="cap.current_state"/></span>
+                    </button>
+                </section>
+
+                <section t-if="this.state.versionId" class="card o_capability_contract">
+                    <div class="o_capability_section_title">
+                        <div><span class="o_capability_step">03</span><h2>Contrato de capacidad</h2></div>
+                        <span class="o_capability_state"><t t-out="this.state.versionState"/> · v<t t-out="this.state.revision"/></span>
+                    </div>
+                    <div class="o_capability_summary">
+                        <strong><t t-out="this.state.selectedCapability?.name"/></strong>
+                        <span t-if="this.state.proposalGraph">Grafo <t t-out="this.state.proposalGraph.version"/> · referencias dinámicas <t t-out="this.state.proposalGraph.models.length"/></span>
+                        <span t-if="this.state.digest">Digest <code><t t-out="this.state.digest.slice(0, 16)"/>…</code></span>
+                    </div>
+                    <label class="form-label" for="capability_contract">JSON editable · sin código ejecutable</label>
+                    <textarea id="capability_contract" class="form-control o_capability_json" rows="20"
+                              t-att-value="this.state.contractText"
+                              t-on-input="(ev) => (this.state.contractText = ev.target.value)"/>
+                    <div t-if="this.state.validation?.errors?.length" class="o_capability_errors" role="alert">
+                        <strong>Hay elementos que corregir:</strong>
+                        <ul><li t-foreach="this.state.validation.errors" t-as="item" t-key="item.path + item.code"><code><t t-out="item.path"/></code> — <t t-out="item.message"/></li></ul>
+                    </div>
+                    <div class="o_capability_actions">
+                        <button class="btn btn-secondary" t-on-click="this.saveDraft" t-att-disabled="this.state.versionState !== 'draft'">Guardar borrador</button>
+                        <button class="btn btn-primary" t-on-click="this.validate" t-att-disabled="this.state.versionState !== 'draft'">Validar contrato</button>
+                        <button t-if="this.state.context.can_publish and this.state.versionState === 'validated'" class="btn btn-outline-primary" t-on-click="this.approve">Aprobar esta versión</button>
+                        <button t-if="this.state.context.can_publish and this.state.versionState === 'approved'" class="btn btn-primary" t-on-click="this.publish">Publicar capacidad</button>
+                        <button t-if="this.state.versionState === 'published'" class="btn btn-secondary" t-on-click="this.newRevision">Crear nueva revisión</button>
+                        <button t-if="this.state.versionState === 'published'" class="btn btn-outline-primary" t-on-click="this.previewRun">Preparar ejecución</button>
+                    </div>
+                    <p class="o_capability_hint">Publicar conserva esta revisión. Una edición requiere otra revisión y otra aprobación.</p>
+                </section>
+            </div>
+
+            <section t-if="this.state.preview" class="card o_capability_run">
+                <div class="o_capability_section_title">
+                    <div><span class="o_capability_step">04</span><h2>Revisión de cobros</h2></div>
+                    <span class="o_capability_state"><t t-out="this.state.preview.items.length"/> propuestas · <t t-out="this.state.preview.state"/></span>
+                </div>
+                <p>Orden: días vencidos ↓, importe pendiente ↓, número de factura ↑. Revisa y selecciona cada actividad antes de crearla.</p>
+                <p t-if="this.state.preview.unsupported_currency_count" class="alert alert-warning"><t t-out="this.state.preview.unsupported_currency_count"/> facturas en otra moneda se han dejado fuera de este piloto.</p>
+                <div t-if="!this.state.preview.items.length" class="o_capability_empty">No hay facturas que cumplan la regla para esta fecha y compañía.</div>
+                <div t-foreach="this.state.preview.items" t-as="item" t-key="item.id" class="o_capability_invoice">
+                    <label class="o_capability_invoice_select">
+                        <input type="checkbox" t-att-checked="this.state.selectedEffectIds.includes(item.id)"
+                               t-on-change="(ev) => this.toggleEffect(item.id, ev.target.checked)"
+                               t-att-disabled="this.state.preview.state !== 'preview'"/>
+                        <span class="o_capability_priority"><t t-out="item.priority"/></span>
+                        <span><strong><t t-out="item.partner"/></strong><small><t t-out="item.invoice"/> · vence <t t-out="item.due_date"/> · <t t-out="item.overdue_days"/> días</small></span>
+                        <strong class="o_capability_amount"><t t-out="item.residual"/> <t t-out="item.currency"/></strong>
+                    </label>
+                    <details open="open"><summary>Borrador sin enviar · <t t-out="item.activity_summary"/></summary><p><t t-out="item.draft_message"/></p></details>
+                </div>
+                <div class="o_capability_actions" t-if="this.state.preview.state === 'preview'">
+                    <button class="btn btn-secondary" t-on-click="this.cancelPreview">Cancelar</button>
+                    <button class="btn btn-primary" t-on-click="this.confirmEffects" t-att-disabled="!this.state.selectedEffectIds.length">Aprobar y crear las actividades seleccionadas (<t t-out="this.state.selectedEffectIds.length"/>)</button>
+                </div>
+                <div t-if="this.state.preview.state !== 'preview'" class="o_capability_result" role="status">
+                    Resultado: <strong><t t-out="this.state.preview.state"/></strong> · verificación: <strong><t t-out="this.state.preview.verification_state"/></strong>
+                </div>
+            </section>
+
+            <section t-if="this.state.history.length" class="card o_capability_history">
+                <div class="o_capability_section_title"><div><span class="o_capability_step">05</span><h2>Ejecuciones conservadas</h2></div></div>
+                <div t-foreach="this.state.history" t-as="run" t-key="run.id" class="o_capability_history_row">
+                    <span>Versión <t t-out="run.version"/> · <t t-out="run.created_at"/></span>
+                    <strong><t t-out="run.state"/> · <t t-out="run.verification_state"/></strong>
+                </div>
+            </section>
+        </main>
+    </t>
+</templates>

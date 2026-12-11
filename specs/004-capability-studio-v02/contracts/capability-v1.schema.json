@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odoograph.local/contracts/capability-v1.schema.json",
+  "title": "Odoograph Capability Contract v1",
+  "description": "Declarative, closed contract for a versioned Odoo business capability. The local identifier is not a public URL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "key", "name", "objective", "inputs", "data", "dependencies", "tools", "permissions", "workflow", "ui", "expected_results", "verification", "provenance", "compatibility"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "objective": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}},
+    "data": {"type": "object", "additionalProperties": false, "required": ["references", "company_scope"], "properties": {
+      "references": {"type": "array", "items": {"$ref": "#/$defs/dataReference"}},
+      "company_scope": {"enum": ["current_company", "explicit_allowed_companies"]}
+    }},
+    "dependencies": {"type": "array", "items": {"$ref": "#/$defs/dependency"}},
+    "tools": {"type": "array", "items": {"$ref": "#/$defs/tool"}},
+    "permissions": {"type": "object", "additionalProperties": false, "required": ["read", "write", "human_approval"], "properties": {
+      "read": {"type": "array", "items": {"$ref": "#/$defs/operationReference"}},
+      "write": {"type": "array", "items": {"$ref": "#/$defs/operationReference"}},
+      "human_approval": {"type": "object", "additionalProperties": false, "required": ["publication", "effects"], "properties": {
+        "publication": {"const": true},
+        "effects": {"const": true},
+        "stale_digest_policy": {"const": "deny"}
+      }}
+    }},
+    "workflow": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/workflowStep"}},
+    "ui": {"type": "array", "items": {"$ref": "#/$defs/uiComponent"}},
+    "expected_results": {"type": "array", "items": {"$ref": "#/$defs/result"}},
+    "verification": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/verification"}},
+    "provenance": {"type": "object", "additionalProperties": false, "required": ["source_kind", "odoo_version", "graph_evidence"], "properties": {
+      "source_kind": {"enum": ["user_intent", "human_edit", "native_template"]},
+      "odoo_version": {"type": "string", "minLength": 1},
+      "graph_evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "created_by": {"type": "string", "minLength": 1},
+      "source_request_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }},
+    "compatibility": {"type": "object", "additionalProperties": false, "required": ["odoo_major", "required_addons"], "properties": {
+      "odoo_major": {"const": 20},
+      "required_addons": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}
+    }}
+  },
+  "$defs": {
+    "input": {"type": "object", "additionalProperties": false, "required": ["key", "type", "required"], "properties": {
+      "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "type": {"enum": ["date", "company_id", "record_ids", "boolean", "selection"]}, "required": {"type": "boolean"}, "default": {}, "choices": {"type": "array", "items": {"type": "string"}}
+    }},
+    "dataReference": {"type": "object", "additionalProperties": false, "required": ["model", "fields", "operation", "evidence"], "properties": {
+      "model": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"}, "fields": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}, "operation": {"enum": ["read", "create_activity"]}, "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}}
+    }},
+    "dependency": {"type": "object", "additionalProperties": false, "required": ["kind", "reference", "version_constraint"], "properties": {
+      "kind": {"enum": ["addon", "model", "field", "agent", "skill", "tool", "ui_component"]}, "reference": {"type": "string", "minLength": 1}, "version_constraint": {"type": "string", "minLength": 1}, "evidence": {"type": "array", "items": {"type": "string"}}
+    }},
+    "tool": {"type": "object", "additionalProperties": false, "required": ["kind", "reference", "operation"], "properties": {
+      "kind": {"enum": ["native_agent", "native_skill", "server_action", "capability_operation"]}, "reference": {"type": "string", "minLength": 1}, "operation": {"enum": ["read", "rank", "draft_text", "create_activity", "verify"]}
+    }},
+    "operationReference": {"type": "object", "additionalProperties": false, "required": ["model", "operation", "approval"], "properties": {
+      "model": {"type": "string", "minLength": 1}, "operation": {"enum": ["read", "create"]}, "fields": {"type": "array", "items": {"type": "string"}}, "approval": {"enum": ["none", "per_item"]}
+    }},
+    "workflowStep": {"type": "object", "additionalProperties": false, "required": ["id", "type", "failure_policy"], "properties": {
+      "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "type": {"enum": ["discover_overdue_invoices", "rank", "draft_communication", "preview_effects", "human_approval", "create_activity", "verify_effects"]}, "inputs": {"type": "array", "items": {"type": "string"}}, "outputs": {"type": "array", "items": {"type": "string"}}, "failure_policy": {"enum": ["stop", "mark_unknown"]}
+    }},
+    "uiComponent": {"type": "object", "additionalProperties": false, "required": ["type", "source"], "properties": {
+      "type": {"enum": ["invoice_table", "priority_explanation", "communication_draft", "activity_approval_list", "run_summary"]}, "source": {"type": "string", "minLength": 1}
+    }},
+    "result": {"type": "object", "additionalProperties": false, "required": ["key", "type"], "properties": {
+      "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "type": {"enum": ["record_set", "count", "status", "summary"]}, "description": {"type": "string"}
+    }},
+    "verification": {"type": "object", "additionalProperties": false, "required": ["key", "source", "expected"], "properties": {
+      "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "source": {"enum": ["live_orm", "causal_evidence", "postcondition"]}, "expected": {"type": "string", "minLength": 1}, "on_unavailable": {"const": "unknown"}
+    }}
+  }
+}
