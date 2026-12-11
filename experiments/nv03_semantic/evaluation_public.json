@@ -1,0 +1,83 @@
+{
+  "evaluation": "NV-03.2.2 public structural controls",
+  "evidence": "hand-authored obligations and adjudicated expected outcomes",
+  "cases": 10,
+  "exact_status_accuracy": 1.0,
+  "structural_positive_cases": 5,
+  "structural_precision": 1.0,
+  "structural_recall": 1.0,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "inconclusive_cases": 4,
+  "model_calls": 0,
+  "estimated_model_cost_usd": 0,
+  "latency_ms": {
+    "median": 0.16620001406408846,
+    "p95": 5.054200009908527,
+    "min": 0.055500015150755644,
+    "max": 5.054200009908527
+  },
+  "results": [
+    {
+      "case": "valid",
+      "expected": "consistent_on_bounded_states",
+      "actual": "consistent_on_bounded_states",
+      "correct": true
+    },
+    {
+      "case": "omitted_required_filter",
+      "expected": "structural_mismatch",
+      "actual": "structural_mismatch",
+      "correct": true
+    },
+    {
+      "case": "added_unjustified_filter",
+      "expected": "structural_mismatch",
+      "actual": "structural_mismatch",
+      "correct": true
+    },
+    {
+      "case": "wrong_company_scope",
+      "expected": "structural_mismatch",
+      "actual": "structural_mismatch",
+      "correct": true
+    },
+    {
+      "case": "wrong_output",
+      "expected": "structural_mismatch",
+      "actual": "structural_mismatch",
+      "correct": true
+    },
+    {
+      "case": "wrong_grain_and_aggregation",
+      "expected": "structural_mismatch",
+      "actual": "structural_mismatch",
+      "correct": true
+    },
+    {
+      "case": "ambiguous_scope",
+      "expected": "inconclusive",
+      "actual": "inconclusive",
+      "correct": true
+    },
+    {
+      "case": "unknown_entity",
+      "expected": "inconclusive",
+      "actual": "inconclusive",
+      "correct": true
+    },
+    {
+      "case": "unverified_llm_rationale",
+      "expected": "inconclusive",
+      "actual": "inconclusive",
+      "correct": true
+    },
+    {
+      "case": "permission_denied",
+      "expected": "inconclusive",
+      "actual": "inconclusive",
+      "correct": true
+    }
+  ],
+  "limitation": "Small, curated controls measure the structural checker, not general language extraction accuracy or Odoo-wide semantic correctness."
+}

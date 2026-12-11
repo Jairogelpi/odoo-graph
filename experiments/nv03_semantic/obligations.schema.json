@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odoo-graph.invalid/nv03/semantic-obligations/1.0.0",
+  "title": "NV-03 semantic obligations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "entity", "grain", "scope", "filters", "outputs", "aggregation", "ordering", "completeness", "obligations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "entity": {"$ref": "#/$defs/claim"},
+    "grain": {"$ref": "#/$defs/claim"},
+    "scope": {"$ref": "#/$defs/claim"},
+    "filters": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "outputs": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "aggregation": {"$ref": "#/$defs/claim"},
+    "ordering": {"$ref": "#/$defs/claim"},
+    "completeness": {"$ref": "#/$defs/claim"},
+    "obligations": {"type": "array", "items": {"$ref": "#/$defs/claim"}}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_type", "source_id", "excerpt"],
+      "properties": {
+        "source_type": {"enum": ["user_request", "clarification", "approved_definition", "security_policy"]},
+        "source_id": {"type": "string", "minLength": 1},
+        "excerpt": {"type": "string", "minLength": 1},
+        "approved_by": {"type": "string"},
+        "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "allOf": [{"if": {"properties": {"source_type": {"enum": ["approved_definition", "security_policy"]}}}, "then": {"required": ["approved_by", "content_sha256"]}}]
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "status", "value", "evidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,31}$"},
+        "status": {"enum": ["mandatory", "preference", "ambiguous", "unknown"]},
+        "value": {},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "question": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"enum": ["mandatory", "preference"]}}}, "then": {"properties": {"evidence": {"minItems": 1}}}},
+        {"if": {"properties": {"status": {"enum": ["ambiguous", "unknown"]}}}, "then": {"properties": {"question": {"type": "string", "minLength": 1}}}}
+      ]
+    }
+  }
+}

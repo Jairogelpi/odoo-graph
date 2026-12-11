@@ -28,3 +28,5 @@ jobs:
         run: python3 -m unittest discover -s experiments/nv03 -v
       - name: Verify bounded semantic probe
         run: python3 -m unittest discover -s experiments/nv03_semantic -v
+      - name: Run public semantic obligation evaluation
+        run: python3 experiments/nv03_semantic/evaluate.py

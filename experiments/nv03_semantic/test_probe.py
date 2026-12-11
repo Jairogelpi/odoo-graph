@@ -170,6 +170,63 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(result["status"], "counterexample")
         self.assertEqual(len(result["reference"]["rows"]), 2)
 
+    def test_order_is_ignored_when_unspecified(self):
+        reference, _ = sources()
+        reference["nodes"][0]["parameters"].update(model="account.move", fields=["invoice_date_due"],
+            company_scope="active_company", domain={"op": "is_set", "field": "invoice_date_due"})
+        reference["nodes"][0]["parameters"].pop("company_ids")
+        reference["nodes"][1]["parameters"]["columns"] = [{"field": "invoice_date_due", "label": "Due"}]
+        candidate = copy.deepcopy(reference)
+        candidate["nodes"].insert(1, {"id": "rank", "primitive": "rank.by", "primitive_version": "1.0",
+            "bindings": {"records": {"node": "read", "port": "records"}},
+            "parameters": {"keys": [{"field": "invoice_date_due", "direction": "desc"}]}})
+        candidate["nodes"][2]["bindings"]["records"] = {"node": "rank", "port": "records"}
+        rows = [{"id": 201, "invoice_date_due": "2026-01-01", "company_id": 1},
+                {"id": 202, "invoice_date_due": "2026-02-01", "company_id": 1}]
+        self.assertEqual(find_counterexample(reference, candidate, [rows], ordering="unspecified")["status"],
+                         "equivalent_on_bounded_states")
+        self.assertEqual(find_counterexample(reference, candidate, [rows])["status"], "counterexample")
+
+    def test_multiple_outputs_are_compared(self):
+        reference, _ = sources()
+        reference["nodes"][0]["parameters"]["fields"] = ["name", "active"]
+        reference["nodes"].append({"id": "show_active", "primitive": "render.table", "primitive_version": "1.0",
+            "bindings": {"records": {"node": "read", "port": "records"}},
+            "parameters": {"title": "Activos", "columns": [{"field": "active", "label": "Active"}]}})
+        reference["outputs"].append({"node": "show_active", "port": "table"})
+        candidate = copy.deepcopy(reference)
+        candidate["outputs"] = candidate["outputs"][:1]
+        rows = [{"id": 203, "name": "A", "company_id": 2, "active": True, "is_company": False}]
+        result = find_counterexample(reference, candidate, [rows])
+        self.assertEqual(result["status"], "counterexample")
+        self.assertEqual(len(result["reference"]), 2)
+
+    def test_counterexample_rows_are_minimized(self):
+        reference, _ = sources()
+        candidate = copy.deepcopy(reference)
+        candidate["nodes"][0]["parameters"]["limit"] = 1
+        rows = [{"id": 204 + i, "name": f"P{i}", "company_id": 2 if i < 2 else 1,
+                 "active": True, "is_company": False} for i in range(3)]
+        result = find_counterexample(reference, candidate, [rows])
+        self.assertEqual(result["status"], "counterexample")
+        self.assertEqual(len(result["rows"]["res.partner"]), 2)
+
+    def test_multiple_models_are_read_in_one_synthetic_world(self):
+        reference, _ = sources()
+        reference["nodes"].extend([
+            {"id": "moves", "primitive": "query.records", "primitive_version": "1.0", "bindings": {},
+             "parameters": {"model": "account.move", "company_scope": "active_company", "fields": ["name"],
+                            "domain": {"op": "eq", "field": "state", "value": {"type": {"kind": "Enum", "values": ["draft", "posted", "cancel"]}, "value": "posted"}}, "limit": 500}},
+            {"id": "show_moves", "primitive": "render.table", "primitive_version": "1.0",
+             "bindings": {"records": {"node": "moves", "port": "records"}},
+             "parameters": {"title": "Facturas", "columns": [{"field": "name", "label": "Nombre"}]}}])
+        reference["outputs"].append({"node": "show_moves", "port": "table"})
+        candidate = copy.deepcopy(reference)
+        candidate["nodes"][2]["parameters"]["domain"]["value"]["value"] = "draft"
+        world = {"res.partner": [], "account.move": [{"id": 301, "name": "F1", "company_id": 1,
+                   "state": "posted", "move_type": "out_invoice", "invoice_date_due": None, "amount_residual": "2.00"}]}
+        self.assertEqual(find_counterexample(reference, candidate, [world])["status"], "counterexample")
+
 
 if __name__ == "__main__":
     unittest.main()
