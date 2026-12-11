@@ -1,0 +1,11 @@
+{
+  "protocol": "odoograph-v0.3-holdout-v1",
+  "digest_algorithm": "sha256",
+  "digest": "d884bcecc11a15f363a5da152b5fb7b675dddf0a132b00e86043cfb7298d3919",
+  "custody": "user",
+  "status": "sealed",
+  "sealed_before_scenario_work": true,
+  "compiler_baseline": "fe5dca0dfa7f65250f33c71353c3ee3a24da19a2",
+  "private_prompt_and_rubric_in_repository": false,
+  "rights_clearance_for_enterprise_artifacts": "pending"
+}
