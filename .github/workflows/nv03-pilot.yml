@@ -2,7 +2,7 @@ name: NV-03 pilot offline checks
 
 on:
   push:
-    branches: [codex/nv03-pilot]
+    branches: [codex/nv03-pilot, codex/nv03-semantic]
     paths:
       - 'experiments/nv03/**'
       - 'experiments/nv03_semantic/**'
