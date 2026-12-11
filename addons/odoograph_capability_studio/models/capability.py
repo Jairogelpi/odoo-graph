@@ -2,7 +2,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from ..services.contract_validator import validate_contract
-from ..services.security import INTERNAL_TOKEN
+from ..services.security import INTERNAL_TOKEN, is_internal
 from ..services.proposal_service import build_collections_proposal
 
 
@@ -33,7 +33,7 @@ class Capability(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        if "current_version_id" in vals:
+        if "current_version_id" in vals and not is_internal(self.env):
             raise AccessError(self.env._("Published versions can only be activated by the publication workflow."))
         if any(cap.owner_id != self.env.user for cap in self) and not self.env.user.has_group(
                 "odoograph_capability_studio.group_capability_manager"):

@@ -96,7 +96,7 @@ class CapabilityVersion(models.Model):
             raise AccessError(self.env._("A publication approval for this exact digest is required."))
         self._set_state("published", published_by=self.env.uid, published_at=fields.Datetime.now())
         capability = self.capability_id
-        super(CapabilityVersion, capability).write({"current_version_id": self.id})
+        capability.with_context(_odoograph_capability_internal=INTERNAL_TOKEN).write({"current_version_id": self.id})
         return {"id": self.id, "state": self.state, "revision": self.revision,
                 "digest": self.contract_digest}
 

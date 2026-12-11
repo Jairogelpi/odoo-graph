@@ -1,5 +1,8 @@
 from copy import deepcopy
+from datetime import timedelta
+from uuid import uuid4
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -15,6 +18,23 @@ class TestCapabilityContract(TransactionCase):
         cls.contract = build_collections_proposal(
             cls.env, "Gestionar cobros y facturas de cliente vencidas"
         )["contract"]
+
+    def _published_capability(self):
+        company = self.env.company
+        publisher_group = self.env.ref("odoograph_capability_studio.group_capability_manager")
+        user = self.env["res.users"].create({
+            "name": "Capability Studio lifecycle test",
+            "login": "capability-studio-lifecycle-" + uuid4().hex,
+            "company_id": company.id,
+            "company_ids": [(6, 0, [company.id])],
+            "group_ids": [(6, 0, [publisher_group.id])],
+        })
+        studio = self.env["odoograph.capability"].with_user(user)
+        proposal = studio.create_from_intent("Gestionar facturas de cliente vencidas")
+        studio.validate_draft(proposal["version_id"])
+        studio.approve_version(proposal["version_id"])
+        studio.publish_version(proposal["version_id"])
+        return company, user, studio, proposal
 
     def test_collections_template_is_deterministic_and_graph_grounded(self):
         result = validate_contract(self.env, self.contract)
@@ -59,6 +79,20 @@ class TestCapabilityContract(TransactionCase):
         with self.assertRaises(AccessError):
             self.env["odoograph.capability"].with_user(user)._require_role()
 
+    def test_operator_can_reach_effect_approval_acl_but_cannot_create_audit_directly(self):
+        operator_group = self.env.ref("odoograph_capability_studio.group_capability_user")
+        user = self.env["res.users"].create({
+            "name": "Capability Studio operator test",
+            "login": "capability-studio-operator-" + uuid4().hex,
+            "company_id": self.env.company.id,
+            "company_ids": [(6, 0, [self.env.company.id])],
+            "group_ids": [(6, 0, [operator_group.id])],
+        })
+        approvals = self.env["odoograph.capability.approval"].with_user(user)
+        approvals.check_access("create")
+        with self.assertRaises(AccessError):
+            approvals.create({"approval_type": "effects", "contract_digest": "x", "decision": "approve"})
+
     def test_contract_cannot_expand_reads_or_add_unknown_fields(self):
         contract = deepcopy(self.contract)
         contract["permissions"]["read"].append({
@@ -80,3 +114,88 @@ class TestCapabilityContract(TransactionCase):
         result = validate_contract(self.env, contract)
         self.assertFalse(result["valid"])
         self.assertTrue(result["errors"])
+
+    def test_preview_payload_with_eligible_invoice_and_cancel_has_no_business_effect(self):
+        company, user, studio, proposal = self._published_capability()
+
+        invoice = self.env["account.move"].with_user(user).search([
+            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
+            ("state", "=", "posted"), ("amount_residual", ">", 0),
+            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
+        ], order="invoice_date_due,id", limit=1)
+        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        business_date = invoice.invoice_date_due + timedelta(days=1)
+        activity_model = self.env["mail.activity"].with_user(user)
+        activities_before = activity_model.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ])
+
+        preview = studio.preview_collections(proposal["version_id"], fields.Date.to_string(business_date))
+        self.assertTrue(preview["items"])
+        selected = next(item for item in preview["items"] if item["invoice_id"] == invoice.id)
+        self.assertIn("Borrador sin enviar", selected["draft_message"])
+        self.assertEqual(selected["activity_summary"], "Seguimiento de cobro pendiente")
+        self.assertEqual(activity_model.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ]), activities_before)
+        cancelled = studio.cancel_run(preview["id"])
+        self.assertEqual(cancelled["state"], "cancelled")
+        self.assertEqual(activity_model.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ]), activities_before)
+
+    def test_confirm_effects_is_exact_and_idempotent_for_retry(self):
+        company, user, studio, proposal = self._published_capability()
+        invoice = self.env["account.move"].with_user(user).search([
+            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
+            ("state", "=", "posted"), ("amount_residual", ">", 0),
+            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
+        ], order="invoice_date_due,id", limit=1)
+        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        business_date = invoice.invoice_date_due + timedelta(days=1)
+        preview = studio.preview_collections(proposal["version_id"], fields.Date.to_string(business_date))
+        item = next(item for item in preview["items"] if item["invoice_id"] == invoice.id)
+        activity_model = self.env["mail.activity"].with_user(user)
+        before = activity_model.search_count([("res_model", "=", "account.move"), ("res_id", "=", invoice.id)])
+
+        result = studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(result["state"], "completed")
+        self.assertEqual(result["verification_state"], "confirmed")
+        run = self.env["odoograph.capability.run"].with_user(user).browse(preview["id"])
+        self.assertEqual(run.summary_json, {"approved_activity_count": 1, "failed_or_denied_count": 0})
+        self.assertEqual(activity_model.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ]), before + 1)
+
+        retry = studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(retry["state"], "completed")
+        self.assertEqual(activity_model.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ]), before + 1)
+
+    def test_preview_cannot_execute_after_its_version_is_retired(self):
+        company, user, studio, proposal = self._published_capability()
+        invoice = self.env["account.move"].with_user(user).search([
+            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
+            ("state", "=", "posted"), ("amount_residual", ">", 0),
+            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
+        ], order="invoice_date_due,id", limit=1)
+        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        preview = studio.preview_collections(
+            proposal["version_id"], fields.Date.to_string(invoice.invoice_date_due + timedelta(days=1)))
+        item = next(row for row in preview["items"] if row["invoice_id"] == invoice.id)
+
+        revision = studio.create_draft_revision(proposal["capability_id"])
+        studio.validate_draft(revision["id"])
+        studio.approve_version(revision["id"])
+        studio.publish_version(revision["id"])
+        self.env["odoograph.capability.version"].browse(proposal["version_id"]).with_user(user).action_retire()
+
+        result = studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(result["state"], "denied")
+        run = self.env["odoograph.capability.run"].with_user(user).browse(preview["id"])
+        self.assertEqual(run.summary_json.get("reason"), "version_inactive")
+        self.assertFalse(self.env["mail.activity"].with_user(user).search([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+            ("summary", "=", "Seguimiento de cobro pendiente"),
+        ], limit=1))

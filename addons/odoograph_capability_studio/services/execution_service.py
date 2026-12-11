@@ -27,6 +27,10 @@ def confirm_effects(run, effect_ids):
         return run._client_payload()
     if run.state != "preview":
         raise UserError(run.env._("This run is not awaiting an activity approval."))
+    if (run.version_id.state != "published"
+            or run.capability_id.current_version_id != run.version_id
+            or canonical_digest(run.version_id.contract_json) != run.contract_digest):
+        return _deny(run, run.effect_ids, "version_inactive")
     if not isinstance(effect_ids, list) or any(type(item) is not int for item in effect_ids):
         raise UserError(run.env._("Select activity items from this preview."))
     selected_ids = sorted(set(effect_ids))
@@ -108,8 +112,5 @@ def confirm_effects(run, effect_ids):
     run._internal_write({"state": state, "verification_state": verification,
                          "finished_at": fields.Datetime.now(),
                          "summary_json": {"approved_activity_count": committed,
-                                          "failed_or_denied_count": failed,
-                                          "outbound_communications": 0,
-                                          "accounting_or_payment_writes": 0,
-                                          "verified_by": "live_orm_postcondition"}})
+                                          "failed_or_denied_count": failed}})
     return run._client_payload()

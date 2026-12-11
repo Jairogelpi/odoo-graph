@@ -17,7 +17,8 @@
         <field name="name">Capability approvals: current companies</field>
         <field name="model_id" ref="model_odoograph_capability_approval"/>
         <field name="group_id" ref="group_capability_user"/>
-        <field name="operation">r</field>
+        <!-- Activity approvals are created through the token-guarded workflow for ordinary operators too. -->
+        <field name="operation">cr</field>
         <field name="domain">[('company_id', 'in', company_ids)]</field>
     </record>
     <record id="access_capability_approval_manager" model="ir.access">

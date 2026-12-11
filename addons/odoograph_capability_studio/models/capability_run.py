@@ -70,6 +70,7 @@ class CapabilityRun(models.Model):
 
     def _client_payload(self):
         self.ensure_one()
+        summary = self.summary_json or {}
         items = []
         for effect in self.effect_ids.sorted(lambda row: (row.priority, row.invoice_id.id)):
             invoice = effect.invoice_id
@@ -93,7 +94,6 @@ class CapabilityRun(models.Model):
                 "activity_summary": summary.get("activity_summary", "Seguimiento de cobro pendiente"),
                 "state": effect.state,
             })
-        summary = self.summary_json or {}
         return {"id": self.id, "capability_id": self.capability_id.id,
                 "version_id": self.version_id.id, "revision": self.version_id.revision,
                 "state": self.state, "verification_state": self.verification_state,
