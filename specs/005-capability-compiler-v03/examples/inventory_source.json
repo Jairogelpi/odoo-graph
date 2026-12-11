@@ -1,0 +1,85 @@
+{
+  "source_version": "1.0",
+  "nodes": [
+    {
+      "id": "render_stock",
+      "primitive": "render.table",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "rank_stock", "port": "records"}},
+      "parameters": {
+        "title": "Low stock review candidates",
+        "columns": [
+          {"field": "product_id", "label": "Product ID"},
+          {"field": "location_id", "label": "Location ID"},
+          {"field": "quantity", "label": "On hand"},
+          {"field": "reserved_quantity", "label": "Reserved"}
+        ]
+      }
+    },
+    {
+      "id": "rank_stock",
+      "primitive": "rank.by",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "low_stock", "port": "records"}},
+      "parameters": {"keys": [
+        {"field": "quantity", "direction": "asc"},
+        {"field": "reserved_quantity", "direction": "desc"}
+      ]}
+    },
+    {
+      "id": "low_stock",
+      "primitive": "filter.compare",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "query_quants", "port": "records"}},
+      "parameters": {"predicate": {"op": "lte", "field": "quantity",
+        "value": {"type": {"kind": "Decimal", "precision": 16, "scale": 2}, "value": "5.00"}}}
+    },
+    {
+      "id": "query_quants",
+      "primitive": "query.records",
+      "primitive_version": "1.0",
+      "bindings": {},
+      "parameters": {
+        "model": "stock.quant",
+        "company_scope": "active_company",
+        "fields": ["product_id", "location_id", "quantity", "reserved_quantity"],
+        "domain": {"op": "gt", "field": "quantity",
+          "value": {"type": {"kind": "Decimal", "precision": 16, "scale": 2}, "value": "0.00"}},
+        "limit": 200
+      }
+    },
+    {
+      "id": "count_candidates",
+      "primitive": "aggregate.count",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "low_stock", "port": "records"}},
+      "parameters": {}
+    },
+    {
+      "id": "render_count",
+      "primitive": "render.metric",
+      "primitive_version": "1.0",
+      "bindings": {"value": {"node": "count_candidates", "port": "value"}},
+      "parameters": {"label": "Low stock candidates", "unit": "quants"}
+    },
+    {
+      "id": "sum_candidate_quantity",
+      "primitive": "aggregate.sum",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "low_stock", "port": "records"}},
+      "parameters": {"field": "quantity"}
+    },
+    {
+      "id": "render_quantity",
+      "primitive": "render.metric",
+      "primitive_version": "1.0",
+      "bindings": {"value": {"node": "sum_candidate_quantity", "port": "value"}},
+      "parameters": {"label": "Total on hand in candidates", "unit": "units"}
+    }
+  ],
+  "outputs": [
+    {"node": "render_stock", "port": "table"},
+    {"node": "render_count", "port": "metric"},
+    {"node": "render_quantity", "port": "metric"}
+  ]
+}

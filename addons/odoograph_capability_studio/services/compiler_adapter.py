@@ -103,7 +103,18 @@ class OdooReadAdapter:
             type_spec = {"kind": "Enum", "values": values}
             return ({"kind": "Optional", "of": type_spec} if not field.required else type_spec), None
         if field.type == "float":
-            digits = getattr(field, "digits", None)
+            get_digits = getattr(field, "get_digits", None)
+            if callable(get_digits):
+                digits = get_digits(self.env)
+            else:
+                digits = getattr(field, "digits", None)
+                if digits is None:
+                    digits = getattr(field, "_digits", None)
+                if isinstance(digits, str):
+                    precision_get = getattr(self.env["decimal.precision"], "precision_get", None)
+                    if not callable(precision_get):
+                        return None, None
+                    digits = (16, precision_get(digits))
             if callable(digits):
                 return None, None
             precision, scale = digits or (16, 2)
@@ -208,10 +219,13 @@ class OdooReadAdapter:
                 scale = base_type["scale"]
                 quantum = Decimal(1).scaleb(-scale)
                 value = format(Decimal(str(value)).quantize(quantum), f".{scale}f")
-            if base_type == "DateTime" and isinstance(value, str):
-                parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if base_type == "DateTime" and isinstance(value, (datetime, str)):
+                parsed = (value if isinstance(value, datetime)
+                          else datetime.fromisoformat(value.replace("Z", "+00:00")))
                 if parsed.tzinfo is None:
                     parsed = parsed.replace(tzinfo=timezone.utc)
-                value = parsed.isoformat().replace("+00:00", "Z")
+                value = parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+            elif base_type == "Date" and isinstance(value, date):
+                value = value.isoformat()
             result[field_name] = value
         return result

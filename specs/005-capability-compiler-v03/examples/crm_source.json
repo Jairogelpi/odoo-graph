@@ -1,0 +1,77 @@
+{
+  "source_version": "1.0",
+  "nodes": [
+    {
+      "id": "render_opportunities",
+      "primitive": "render.table",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "rank_opportunities", "port": "records"}},
+      "parameters": {
+        "title": "Stalled opportunity review",
+        "columns": [
+          {"field": "name", "label": "Opportunity"},
+          {"field": "probability", "label": "Probability"},
+          {"field": "write_date", "label": "Last changed"},
+          {"field": "stage_id", "label": "Stage ID"}
+        ]
+      }
+    },
+    {
+      "id": "rank_opportunities",
+      "primitive": "rank.by",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "stalled", "port": "records"}},
+      "parameters": {"keys": [
+        {"field": "write_date", "direction": "asc"},
+        {"field": "probability", "direction": "desc"}
+      ]}
+    },
+    {
+      "id": "stalled",
+      "primitive": "filter.compare",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "query_opportunities", "port": "records"}},
+      "parameters": {"predicate": {"op": "and", "args": [
+        {"op": "lt", "field": "write_date",
+          "value": {"type": "DateTime", "value": "2026-07-01T00:00:00Z"}},
+        {"op": "lt", "field": "probability",
+          "value": {"type": {"kind": "Decimal", "precision": 16, "scale": 2}, "value": "100.00"}}
+      ]}}
+    },
+    {
+      "id": "query_opportunities",
+      "primitive": "query.records",
+      "primitive_version": "1.0",
+      "bindings": {},
+      "parameters": {
+        "model": "crm.lead",
+        "company_scope": "active_company",
+        "fields": ["name", "probability", "write_date", "stage_id"],
+        "domain": {"op": "and", "args": [
+          {"op": "eq", "field": "type",
+            "value": {"type": {"kind": "Enum", "values": ["lead", "opportunity"]}, "value": "opportunity"}},
+          {"op": "eq", "field": "active", "value": {"type": "Bool", "value": true}}
+        ]},
+        "limit": 200
+      }
+    },
+    {
+      "id": "count_stalled",
+      "primitive": "aggregate.count",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "stalled", "port": "records"}},
+      "parameters": {}
+    },
+    {
+      "id": "render_count",
+      "primitive": "render.metric",
+      "primitive_version": "1.0",
+      "bindings": {"value": {"node": "count_stalled", "port": "value"}},
+      "parameters": {"label": "Stalled opportunities", "unit": "opportunities"}
+    }
+  ],
+  "outputs": [
+    {"node": "render_opportunities", "port": "table"},
+    {"node": "render_count", "port": "metric"}
+  ]
+}

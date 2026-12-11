@@ -2,7 +2,7 @@
 
 ## Decision
 
-Build the smallest typed compiler/interpreter that can express collections as declarative data through one generic engine. Source v1 and read-only IR v1 are frozen for conformance. Inventory and CRM are held until the user-custodian seals the undisclosed fourth need and evaluator. Keep work local until the Enterprise snapshot rights review is resolved. No customer data, provider calls, outbound messages or financial/inventory writes are authorized by this plan.
+Build the smallest typed compiler/interpreter that can express collections, inventory review and CRM review as declarative data through one generic engine. Source v1 and read-only IR v1 are frozen for conformance. The holdout commitment is recorded before scenario work; its content remains private. Generic authored code and synthetic contracts may be pushed. Keep Enterprise source, snapshots, filestore and customer data local until rights clearance. No provider calls, outbound messages or financial/inventory writes are authorized by this plan.
 
 ## Architecture boundaries
 
@@ -36,9 +36,9 @@ Build the smallest typed compiler/interpreter that can express collections as de
 
 ### C. Demonstrate reuse
 
-- Complete collections conformance using the same generic interpreter and registered primitives.
-- Do not begin inventory or CRM until the user-custodian supplies the held-out seal. Once gated work is authorized, keep effects disabled and render proposals only.
-- After the held-out need is sealed, preserve the seal and evaluator independently; disclose only after authorized scenario work and implementation log are frozen.
+- Complete collections, inventory review and CRM review as declarative contracts using the same generic interpreter and registered primitives.
+- Keep all effects disabled; emit read-only tables and metrics only.
+- Record the user's holdout commitment before scenario work. Freeze contracts, source changes and measurements before asking for the held-out content.
 - Compare against hard-coded scenario handlers and normal Odoo configuration. Count scenario-specific code branches and new primitive implementations.
 
 ## Risk controls and evidence
@@ -50,6 +50,7 @@ Build the smallest typed compiler/interpreter that can express collections as de
 - Concurrent writes are serialized per run and per target; lock ordering is stable. Lock failure or changed state denies the effect.
 - A separate-request verifier records only minimal IDs, digests and bounded result states.
 - CI report separates offline pass, local Odoo pass, browser pass, benchmark pass and rights clearance.
+- Scenario evidence compares contract-only scenario logic with the zero-branch generic runtime, counts reused primitives and reports limitations rather than claiming unrestricted capability.
 
 ## Exit criteria
 

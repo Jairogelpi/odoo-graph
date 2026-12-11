@@ -22,13 +22,13 @@ Status labels: `[ ]` not started, `[~]` in progress, `[x]` evidenced complete. N
 - [x] B06 Implement type checker, dependency resolver, cycle detection and deterministic topological ordering (`compiler_core/compiler.py`, `typesys.py`; offline conformance tests pass).
 - [x] B07 Implement closed seven-primitive registry and pure interpreter with fake adapters (`compiler_core/compiler.py`, `interpreter.py`; offline conformance tests pass).
 - [x] B08 Implement Odoo resolver/read adapter with live ORM/access checks (`services/compiler_adapter.py`, `tests/test_compiler_adapter.py`; local Odoo 20 module tests pass).
-- [x] B09 Compile and interpret the read-only collections contract with the generic interpreter (offline fixture and live Odoo adapter smoke test). Inventory and CRM remain gated on B10.
-- [ ] B10 Seal held-out need and evaluator rubric before inventory/CRM implementation; preserve custodian-only answer.
-- [ ] B11 Run held-out evaluation and count scenario-specific changes; report failures and unknowns.
+- [x] B09 Compile and interpret collections, inventory review and CRM review with the generic interpreter; offline synthetic fixtures and Odoo 20 synthetic integration pass, with no scenario executor or write primitive.
+- [x] B10 Record the user's pre-implementation holdout commitment and protocol in holdout-commitment-v1.json (commit 8258833); private prompt/rubric remain outside the repository.
+- [~] B11 Freeze and measure the three development scenarios before requesting the custodian's reveal; holdout evaluation itself remains pending disclosure.
 - [ ] B12 Integrate causal evidence and independent post-commit verification before enabling any write primitive.
 - [ ] B13 Specify Living UI descriptors and implement only after compiler contract stabilizes.
 - [ ] B14 Keep all derived Enterprise artifacts local until rights clearance is recorded.
 
 ## Gates
 
-Gate A: no effectful execution enabled until A01–A06 pass. Gate B: collections only until B09 is complete; no inventory/CRM claims. Gate C: no inventory/CRM work until user-custodian supplies the held-out seal; no generalization claim before B10–B11. Gate D: no public release before B14 is cleared by an authorized rights decision.
+Gate A: no effectful execution enabled until A01–A06 pass. Gate B: the three read-only development scenarios pass B09. Gate C: freeze these scenarios before requesting holdout disclosure; make no generalization claim before B11 evaluation. Gate D: do not publish Enterprise-derived artifacts before B14 rights clearance.

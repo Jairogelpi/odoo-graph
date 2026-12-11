@@ -1,11 +1,11 @@
 # Odoograph Capability Compiler v0.3 — Feature Specification
 
-**Status:** Source v1 and read-only IR v1 are frozen for conformance; local laboratory implementation is underway. No public release is authorized.
+**Status:** Source v1 and read-only IR v1 are frozen for conformance; scenario execution remains laboratory-only. Generic authored code and synthetic contracts/tests may be published; Enterprise-derived artifacts require rights clearance.
 **Target:** Odoo 20 Enterprise laboratory. Enterprise-derived snapshots remain local pending rights clearance.
 
 ## Goal and scope
 
-Turn reviewed declarative capability data into a deterministic typed plan that a generic interpreter can execute through a finite registry of reviewed primitives. The compiler does not generate or evaluate code. Collections is the first development scenario. Inventory and CRM remain gated until the custodian seals the held-out fourth need and evaluator; the user has said they hold that case, but has not supplied a seal or digest. Do not inspect or implement against it.
+Turn reviewed declarative capability data into a deterministic typed plan that a generic interpreter can execute through a finite registry of reviewed primitives. The compiler does not generate or evaluate code. Collections, inventory review and stalled-opportunity review are now expressed as data contracts. The fourth need and evaluator remain sealed by the user-custodian under odoograph-v0.3-holdout-v1; only its SHA-256 commitment is tracked in holdout-commitment-v1.json. Do not inspect or implement against its content until the three development scenarios and evidence are frozen.
 
 The v0.3 implementation is read-only. Proposals and render descriptors are inert data. No payments, accounting postings, inventory moves, external communication, or other write primitives are registered. Capability Studio v0.2.1 remains the separate workflow baseline.
 
@@ -49,9 +49,17 @@ The interpreter accepts only the expected IR version, verifies its digest and re
 
 The live Odoo adapter is deliberately narrow: metadata/access resolution and bounded `search_read` under the current environment. Synthetic adapters provide deterministic offline conformance. The live smoke test uses synthetic company-scoped records; no existing customer invoice is required.
 
-## Collections conformance scenario
+## Development scenario contracts
 
-The initial source queries readable invoice fields, filters positive residual balances, ranks deterministically, and renders an inert table. The offline fixture is synthetic. It checks zero-residual exclusion, scope, field typing, stable tie-breaking, bounded output and same-interpreter execution. It does not execute a collection action or claim write verification.
+All three contracts run through the same generic compiler/interpreter and only use code-owned primitives:
+
+1. **Collections** queries posted customer invoices, filters positive residual balances, ranks by due date and residual, and renders an inert table.
+2. **Inventory** queries stored stock.quant fields, selects positive quantities at or below a declarative 5-unit threshold, ranks by quantity/reservations, and renders candidate rows and read-only count/quantity metrics.
+3. **CRM** queries active opportunities, filters by a declarative last-change cutoff and probability below 100, ranks by age/probability, and renders an inert table and count.
+
+Offline fixtures contain synthetic rows, including another-company decoys and non-matching states. Odoo integration tests create synthetic products, quants and opportunities in a rolled-back TransactionCase; a record from the second company must not leak into either result. No scenario creates a business effect through the compiler.
+
+These are bounded proof scenarios. Inventory ranks on-hand quants against a fixed contract threshold; it does not calculate replenishment quantities or use non-stored forecast/orderpoint fields. CRM uses write_date as the available stored staleness signal; it does not inspect activity history. Those limitations are recorded rather than hidden behind scenario-specific code.
 
 ## Explicitly resolved and open limits
 
@@ -60,7 +68,7 @@ The initial source queries readable invoice fields, filters positive residual ba
 - Resolved: initial language has only seven registered read/pure/render primitives; no hidden effect capability.
 - Unsupported: dynamic or duplicate selection metadata is treated as unreadable; relationship traversal, `child_of`, arbitrary domains and currency conversion are absent.
 - Limitation: the fingerprint does not encode every possible record-rule row change. Every ORM operation still enforces current rules; this is not a reusable authorization grant.
-- Pending: held-out case seal by the user-custodian; do not begin inventory/CRM until supplied.
+- Pending: held-out content/rubric disclosure and evaluation after the three-scenario baseline is frozen.
 - Pending: independent committed-session witness, concurrency/revocation guarantees and any write primitive belong to later gates.
 - Pending: rights clearance for Enterprise-derived artifacts; no public publication until recorded by an authorized rights decision.
 
@@ -70,7 +78,8 @@ The initial source queries readable invoice fields, filters positive residual ba
 2. Pure tests prove deterministic canonical output, typed dependencies and all seven primitives with offline adapters.
 3. Odoo integration proves bounded read behavior and access enforcement using synthetic fixtures in the supported lab runtime.
 4. No model-provided string is evaluated as code and no arbitrary ORM method is selectable.
-5. Collections runs through the generic interpreter. No claims are made about inventory, CRM or generalization yet.
-6. Inventory/CRM implementation waits for the user's held-out seal. Evaluation is reported with all scenario-specific changes and failures.
-7. All write operations remain disabled until independent post-commit evidence, concurrency, retry, cancellation, target mutation and permission-revocation gates pass.
-8. No public release until Enterprise-derived artifact rights are cleared.
+5. Collections, inventory review and CRM review compile and run through the same generic interpreter, without scenario dispatch or a new primitive.
+6. Their digests are deterministic, reads are bounded and active-company-scoped, and each IR derives an empty effect set.
+7. Freeze all three scenario contracts, code and evidence before asking the custodian to reveal the holdout. Generalization remains untested until its later evaluation is recorded.
+8. All write operations remain disabled until independent post-commit evidence, concurrency, retry, cancellation, target mutation and permission-revocation gates pass.
+9. No public release of Enterprise-derived artifacts until their rights are cleared.

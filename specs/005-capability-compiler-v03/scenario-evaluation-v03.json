@@ -1,0 +1,85 @@
+{
+  "report_version": "1.0",
+  "status": "development_scenarios_frozen_holdout_undisclosed",
+  "baseline_commit_before_scenario_work": "fe5dca0dfa7f65250f33c71353c3ee3a24da19a2",
+  "holdout_commitment_commit": "82588337fcac3a4a30f382b9214e1605411e4049",
+  "holdout_protocol": "odoograph-v0.3-holdout-v1",
+  "holdout_sha256": "d884bcecc11a15f363a5da152b5fb7b675dddf0a132b00e86043cfb7298d3919",
+  "holdout_revealed": false,
+  "scenario_contracts": [
+    {
+      "name": "collections",
+      "source": "examples/collections_source.json",
+      "nodes": 4,
+      "primitives": ["query.records", "filter.compare", "rank.by", "render.table"],
+      "logic_scope": "posted customer invoice review with positive residuals"
+    },
+    {
+      "name": "inventory",
+      "source": "examples/inventory_source.json",
+      "nodes": 8,
+      "primitives": ["query.records", "filter.compare", "aggregate.count", "aggregate.sum", "rank.by", "render.table", "render.metric"],
+      "logic_scope": "positive stored on-hand quants at or below a declarative 5-unit threshold"
+    },
+    {
+      "name": "crm",
+      "source": "examples/crm_source.json",
+      "nodes": 6,
+      "primitives": ["query.records", "filter.compare", "aggregate.count", "rank.by", "render.table", "render.metric"],
+      "logic_scope": "active opportunities older than the declared write_date cutoff and below 100 probability"
+    }
+  ],
+  "reuse_metrics": {
+    "registered_primitive_count": 7,
+    "new_primitive_count": 0,
+    "unique_primitives_used_by_scenarios": 7,
+    "scenario_specific_runtime_dispatch_branches": 0,
+    "scenario_specific_production_runtime_lines_added": 0,
+    "compiler_core_production_lines_added": 0,
+    "generic_odoo_adapter_lines_added": 18,
+    "generic_odoo_adapter_lines_removed": 4,
+    "generic_odoo_adapter_net_lines_added": 14,
+    "new_contract_files": 2,
+    "new_contract_lines": 162,
+    "contract_lines_all_three_scenarios": 217,
+    "declarative_share_percent_of_supported_scenario_logic": 100,
+    "declarative_share_definition": "All scenario-specific model selection, filters, ordering, aggregations and render descriptors are JSON. No production runtime branch selects behavior by business scenario."
+  },
+  "comparison": {
+    "compiler_approach": "Two new scenarios added as source contracts; no new primitive and no compiler-core change.",
+    "scenario_handler_approach": "Not implemented as a separate baseline. A controlled runtime line-count comparison is unavailable; no hypothetical LOC saving is claimed.",
+    "measured_result": "The compiler approach required zero scenario-specific production lines and zero scenario-specific dispatch branches."
+  },
+  "verification": {
+    "offline_tests": {"passed": 21, "failed": 0, "errors": 0},
+    "odoo_version": "20.0+e-20261202",
+    "odoo_database": "inv00_capability_studio_validation",
+    "odoo_post_tests": {"passed": 19, "failed": 0, "errors": 0},
+    "odoo_module_test_count": 23,
+    "synthetic_inventory_and_crm_records": true,
+    "cross_company_decoys_excluded_offline_and_live_odoo": true,
+    "source_and_ir_schema_conformance": true,
+    "deterministic_scenario_digests": true,
+    "query_limits_enforced": true,
+    "scenario_ir_effects": [],
+    "compiler_write_primitives_enabled": false,
+    "http_health_status": 200,
+    "recent_container_errors": false
+  },
+  "limitations": [
+    "Inventory is a low-on-hand review using stored stock.quant quantities and a fixed declarative threshold; it does not calculate replenishment amounts or consume non-stored forecast/orderpoint fields.",
+    "CRM uses stored crm.lead.write_date as its age signal; it does not inspect non-stored activity deadline/history.",
+    "The Odoo integration fixture sets its CRM cutoff after fixture creation to exercise the stored UTC datetime path; stale-vs-recent semantic exclusion is asserted by the offline synthetic scenario.",
+    "No independent write verification, concurrent write guarantees or browser walkthrough is claimed."
+  ],
+  "publication": {
+    "enterprise_source_or_snapshot_included": false,
+    "enterprise_filestore_or_customer_data_included": false,
+    "rights_clearance_for_excluded_enterprise_artifacts": "pending",
+    "scenario_sources_and_tests_use_synthetic_data": true
+  },
+  "ci": {
+    "status": "pending_push",
+    "run_id": null
+  }
+}
