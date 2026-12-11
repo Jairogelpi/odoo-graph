@@ -1,0 +1,51 @@
+name: Capability Studio offline checks
+
+on:
+  push:
+    branches: [codex/capability-studio-v02]
+    paths:
+      - 'addons/odoograph_capability_studio/**'
+      - 'specs/004-capability-studio-v02/**'
+      - 'specs/005-capability-compiler-v03/**'
+      - '.github/workflows/capability-studio.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'addons/odoograph_capability_studio/**'
+      - 'specs/004-capability-studio-v02/**'
+      - 'specs/005-capability-compiler-v03/**'
+      - '.github/workflows/capability-studio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Parse addon Python, XML, and compiler JSON artifacts
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import xml.etree.ElementTree as ET
+
+          addon = pathlib.Path("addons/odoograph_capability_studio")
+          py_files = sorted(addon.rglob("*.py"))
+          xml_files = sorted(addon.rglob("*.xml"))
+          if not py_files or not xml_files:
+              raise SystemExit("Capability Studio addon sources are missing")
+          for path in py_files:
+              compile(path.read_text(encoding="utf-8"), str(path), "exec")
+          for path in xml_files:
+              ET.parse(path)
+          for path in pathlib.Path("specs/005-capability-compiler-v03").glob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+          print(f"Parsed {len(py_files)} Python files, {len(xml_files)} XML files, and compiler JSON artifacts")
+          PY

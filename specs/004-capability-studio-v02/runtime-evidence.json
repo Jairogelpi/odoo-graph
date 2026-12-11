@@ -1,0 +1,55 @@
+{
+  "status": "passed_with_open_gates",
+  "environment": {
+    "odoo": "20.0+e-20261202",
+    "database": "inv00_capability_studio_validation",
+    "database_isolated_clone": true,
+    "published_commit_under_test": "95b954a",
+    "working_tree_changes_published": true
+  },
+  "addon_tests": {
+    "post_tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "odoo_test_statistics": 19
+  },
+  "independent_runtime_harness": {
+    "script": "addons/odoograph_capability_studio/tests/integration_concurrency.py",
+    "runner_command": "Get-Content -Raw -LiteralPath 'C:\\Users\\User\\Desktop\\odoo-enterprise-docker\\odoo-graph\\addons\\odoograph_capability_studio\\tests\\integration_concurrency.py' | docker compose exec -T odoo python3 /opt/odoo/setup/odoo shell -c /etc/odoo/odoo.conf -d inv00_capability_studio_validation --http-port=0 --shell-interface=python",
+    "separate_postgresql_cursors": true,
+    "committed_activity_seen_after_writer_commit": true,
+    "concurrent_approval_exactly_one": true,
+    "concurrent_confirm_retry_exactly_one_activity": true,
+    "version_activation_blocks_stale_run": true,
+    "version_retirement_blocks_stale_run": true,
+    "confirm_cancel_race_no_activity_when_cancelled": true,
+    "mail_queue_unchanged": true,
+    "sms_queue_unchanged": true,
+    "account_move_count_unchanged": true,
+    "invoice_financial_state_unchanged": true,
+    "payment_table_wide_witness": false,
+    "serialization_failures_retried": true
+  },
+  "playwright": {
+    "script": "tools/test_capability_studio_ui.cjs",
+    "full_walkthrough_passed_once": true,
+    "independent_http_activity_observation": true,
+    "page_errors": 0,
+    "repeat_attempt_reliable": false,
+    "repeat_attempt_note": "A later run timed out because the selected login input remained hidden."
+  },
+  "service": {
+    "health_http_status": 200,
+    "recent_container_log_errors_after_recreation": false
+  },
+  "ci": {
+    "new_branch_workflow_added_locally": true,
+    "new_workflow_pushed": true,
+    "new_workflow_run": false,
+    "existing_workflow_run_for_95b954a": "https://github.com/Jairogelpi/odoo-graph/actions/runs/48745637051"
+  },
+  "rights": {
+    "enterprise_snapshot_redistribution_cleared": false,
+    "further_publication_allowed": false
+  }
+}

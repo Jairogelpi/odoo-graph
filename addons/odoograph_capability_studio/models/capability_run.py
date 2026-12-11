@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
+from odoo.tools import SQL
 
 from ..services.collections_service import build_preview, communication_draft
 from ..services.execution_service import confirm_effects
@@ -110,6 +111,8 @@ class CapabilityRun(models.Model):
 
     def action_cancel(self):
         self.ensure_one()
+        self.env.cr.execute(SQL("SELECT id FROM odoograph_capability_run WHERE id = %s FOR UPDATE", self.id))
+        self.invalidate_recordset(["state", "user_id"])
         if self.user_id != self.env.user or self.state not in {"preview", "awaiting_effect_approval"}:
             raise AccessError(self.env._("This run cannot be cancelled by the current user."))
         self._internal_write({"state": "cancelled", "verification_state": "absent",

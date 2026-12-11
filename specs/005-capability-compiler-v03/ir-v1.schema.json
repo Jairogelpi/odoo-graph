@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odoograph.local/schemas/capability-ir-v1.schema.json",
+  "title": "Odoograph Capability Intermediate Representation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ir_version", "compiler", "source_digest", "registry_fingerprint", "policy_version", "nodes", "outputs"],
+  "properties": {
+    "ir_version": {"const": "1.0"},
+    "compiler": {"type": "string", "minLength": 1},
+    "source_digest": {"$ref": "#/$defs/digest"},
+    "registry_fingerprint": {"$ref": "#/$defs/digest"},
+    "policy_version": {"type": "string", "minLength": 1},
+    "nodes": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/node"}},
+    "outputs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nodeId"}}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "nodeId": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
+    "type": {
+      "oneOf": [
+        {"type": "string", "enum": ["Bool", "Int", "Date", "DateTime", "String", "Currency"]},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "model"], "properties": {"kind": {"const": "RecordRef"}, "model": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "model", "fields"], "properties": {"kind": {"const": "RecordSet"}, "model": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"}, "fields": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "of", "max_items"], "properties": {"kind": {"const": "List"}, "of": {"$ref": "#/$defs/type"}, "max_items": {"type": "integer", "minimum": 1, "maximum": 1000}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "precision", "scale"], "properties": {"kind": {"const": "Decimal"}, "precision": {"type": "integer", "minimum": 1, "maximum": 38}, "scale": {"type": "integer", "minimum": 0, "maximum": 18}}}
+      ]
+    },
+    "port": {"type": "object", "additionalProperties": false, "required": ["name", "type"], "properties": {"name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"}, "type": {"$ref": "#/$defs/type"}}},
+    "node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "primitive", "primitive_version", "depends_on", "inputs", "outputs", "references", "permissions", "effects", "guards", "approval", "verification", "provenance", "failure_policy"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nodeId"},
+        "primitive": {"type": "string", "enum": ["discover.model", "query.records", "filter.compare", "aggregate.count", "aggregate.sum", "rank.by", "branch.match", "generate.draft", "review.approve", "act.create_activity", "verify.orm_postcondition", "render.table", "render.metric", "render.form", "compose.capability"]},
+        "primitive_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "depends_on": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nodeId"}},
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+        "outputs": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+        "references": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "name", "evidence"], "properties": {"kind": {"enum": ["model", "field", "tool", "capability"]}, "name": {"type": "string", "minLength": 1}, "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}}},
+        "permissions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["model", "operation", "fields"], "properties": {"model": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"}, "operation": {"enum": ["read", "create_activity"]}, "fields": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}}}},
+        "effects": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "target", "values_digest"], "properties": {"kind": {"enum": ["none", "create_activity"]}, "target": {"type": ["string", "null"]}, "values_digest": {"oneOf": [{"$ref": "#/$defs/digest"}, {"type": "null"}]}}}},
+        "guards": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["kind", "reference", "operator", "value"], "properties": {"kind": {"enum": ["predicate", "company", "record_digest", "version_digest"]}, "reference": {"type": "string", "minLength": 1}, "operator": {"enum": ["eq", "ne", "lt", "lte", "gt", "gte", "in", "is_set"]}, "value": {}}}},
+        "approval": {"type": "object", "additionalProperties": false, "required": ["required", "scope"], "properties": {"required": {"type": "boolean"}, "scope": {"enum": ["none", "node", "exact_effect_set"]}}},
+        "verification": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source", "predicate", "on_unavailable"], "properties": {"source": {"enum": ["separate_request_orm", "causal_capture"]}, "predicate": {"type": "string", "minLength": 1}, "on_unavailable": {"const": "unknown"}}}},
+        "provenance": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "failure_policy": {"enum": ["stop", "skip_independent_read", "mark_unknown"]}
+      }
+    }
+  }
+}

@@ -36,6 +36,40 @@ class TestCapabilityContract(TransactionCase):
         studio.publish_version(proposal["version_id"])
         return company, user, studio, proposal
 
+    def _create_synthetic_invoice(self, company):
+        Account = self.env["account.account"].with_company(company)
+        receivable = Account.search([("account_type", "=", "asset_receivable"),
+                                     ("reconcile", "=", True)], limit=1)
+        income = Account.search([("account_type", "=", "income")], limit=1)
+        journal = self.env["account.journal"].search([
+            ("company_id", "=", company.id), ("type", "=", "sale"),
+        ], limit=1)
+        self.assertTrue(receivable, "The isolated company needs a receivable account for invoice fixtures.")
+        self.assertTrue(income, "The isolated company needs an income account for invoice fixtures.")
+        self.assertTrue(journal, "The isolated company needs a sales journal for invoice fixtures.")
+        partner = self.env["res.partner"].create({
+            "name": "Synthetic Capability Customer " + uuid4().hex[:8],
+            "company_id": company.id,
+            "property_account_receivable_id": receivable.id,
+        })
+        invoice_date = fields.Date.today() - timedelta(days=30)
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "company_id": company.id,
+            "journal_id": journal.id,
+            "partner_id": partner.id,
+            "invoice_date": invoice_date,
+            "invoice_date_due": invoice_date + timedelta(days=10),
+            "invoice_line_ids": [(0, 0, {
+                "name": "Synthetic capability test line",
+                "quantity": 1,
+                "price_unit": 123.45,
+                "account_id": income.id,
+            })],
+        })
+        invoice.action_post()
+        return invoice
+
     def test_collections_template_is_deterministic_and_graph_grounded(self):
         result = validate_contract(self.env, self.contract)
         self.assertTrue(result["valid"], result["errors"])
@@ -118,12 +152,7 @@ class TestCapabilityContract(TransactionCase):
     def test_preview_payload_with_eligible_invoice_and_cancel_has_no_business_effect(self):
         company, user, studio, proposal = self._published_capability()
 
-        invoice = self.env["account.move"].with_user(user).search([
-            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
-            ("state", "=", "posted"), ("amount_residual", ">", 0),
-            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
-        ], order="invoice_date_due,id", limit=1)
-        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        invoice = self._create_synthetic_invoice(company)
         business_date = invoice.invoice_date_due + timedelta(days=1)
         activity_model = self.env["mail.activity"].with_user(user)
         activities_before = activity_model.search_count([
@@ -146,12 +175,7 @@ class TestCapabilityContract(TransactionCase):
 
     def test_confirm_effects_is_exact_and_idempotent_for_retry(self):
         company, user, studio, proposal = self._published_capability()
-        invoice = self.env["account.move"].with_user(user).search([
-            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
-            ("state", "=", "posted"), ("amount_residual", ">", 0),
-            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
-        ], order="invoice_date_due,id", limit=1)
-        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        invoice = self._create_synthetic_invoice(company)
         business_date = invoice.invoice_date_due + timedelta(days=1)
         preview = studio.preview_collections(proposal["version_id"], fields.Date.to_string(business_date))
         item = next(item for item in preview["items"] if item["invoice_id"] == invoice.id)
@@ -173,14 +197,99 @@ class TestCapabilityContract(TransactionCase):
             ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
         ]), before + 1)
 
+    def test_partial_approval_creates_only_selected_activity(self):
+        company, user, studio, proposal = self._published_capability()
+        first = self._create_synthetic_invoice(company)
+        second = self._create_synthetic_invoice(company)
+        business_date = max(first.invoice_date_due, second.invoice_date_due) + timedelta(days=1)
+        preview = studio.preview_collections(proposal["version_id"], fields.Date.to_string(business_date))
+        selected = next(row for row in preview["items"] if row["invoice_id"] == first.id)
+
+        result = studio.confirm_run(preview["id"], [selected["id"]])
+        self.assertEqual(result["state"], "completed")
+        Activity = self.env["mail.activity"].with_user(user)
+        self.assertEqual(Activity.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", first.id),
+            ("summary", "=", "Seguimiento de cobro pendiente"),
+        ]), 1)
+        self.assertEqual(Activity.search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", second.id),
+            ("summary", "=", "Seguimiento de cobro pendiente"),
+        ]), 0)
+
+    def test_capability_is_not_visible_outside_allowed_company_scope(self):
+        company, user, _studio, proposal = self._published_capability()
+        other_company = self.env["res.company"].create({"name": "Synthetic foreign company " + uuid4().hex[:8]})
+        outsider = self.env["odoograph.capability"].with_user(user).with_context(
+            allowed_company_ids=[other_company.id])
+        with self.assertRaises(AccessError):
+            outsider.get_version(proposal["version_id"])
+
+    def test_permission_revocation_after_preview_denies_execution(self):
+        company, user, studio, proposal = self._published_capability()
+        invoice = self._create_synthetic_invoice(company)
+        preview = studio.preview_collections(
+            proposal["version_id"], fields.Date.to_string(invoice.invoice_date_due + timedelta(days=1)))
+        item = next(row for row in preview["items"] if row["invoice_id"] == invoice.id)
+        before = self.env["mail.activity"].search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ])
+
+        publisher_group = self.env.ref("odoograph_capability_studio.group_capability_manager")
+        user.write({"group_ids": [(3, publisher_group.id)]})
+        with self.assertRaises(AccessError):
+            studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(self.env["mail.activity"].search_count([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+        ]), before)
+
+    def test_activity_create_acl_revocation_after_preview_denies_write(self):
+        company, user, studio, proposal = self._published_capability()
+        invoice = self._create_synthetic_invoice(company)
+        preview = studio.preview_collections(
+            proposal["version_id"], fields.Date.to_string(invoice.invoice_date_due + timedelta(days=1)))
+        item = next(row for row in preview["items"] if row["invoice_id"] == invoice.id)
+        base_user = self.env.ref("base.group_user")
+        activity_model_id = self.env["ir.model"]._get_id("mail.activity")
+        self.env.cr.execute(
+            "SELECT id FROM ir_access WHERE model_id = %s AND group_id = %s AND operation = %s LIMIT 1",
+            (activity_model_id, base_user.id, "c"),
+        )
+        access_id = self.env.cr.fetchone()
+        access = self.env["ir.access"].browse(access_id[0]) if access_id else self.env["ir.access"]
+        self.assertTrue(access and "c" in access.operation,
+                        "The fixture user must have a revocable activity-create ACL.")
+        access.write({"operation": "r"})
+
+        result = studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(result["state"], "denied")
+        run = self.env["odoograph.capability.run"].browse(preview["id"])
+        self.assertEqual(run.summary_json.get("reason"), "current_access_denied")
+        self.assertFalse(self.env["mail.activity"].search([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+            ("summary", "=", "Seguimiento de cobro pendiente"),
+        ], limit=1))
+
+    def test_invoice_change_after_preview_denies_stale_effect(self):
+        company, user, studio, proposal = self._published_capability()
+        invoice = self._create_synthetic_invoice(company)
+        preview = studio.preview_collections(
+            proposal["version_id"], fields.Date.to_string(invoice.invoice_date_due + timedelta(days=1)))
+        item = next(row for row in preview["items"] if row["invoice_id"] == invoice.id)
+        invoice.with_user(user).write({"invoice_date_due": invoice.invoice_date_due - timedelta(days=1)})
+
+        result = studio.confirm_run(preview["id"], [item["id"]])
+        self.assertEqual(result["state"], "denied")
+        run = self.env["odoograph.capability.run"].browse(preview["id"])
+        self.assertEqual(run.summary_json.get("reason"), "preview_stale")
+        self.assertFalse(self.env["mail.activity"].search([
+            ("res_model", "=", "account.move"), ("res_id", "=", invoice.id),
+            ("summary", "=", "Seguimiento de cobro pendiente"),
+        ], limit=1))
+
     def test_preview_cannot_execute_after_its_version_is_retired(self):
         company, user, studio, proposal = self._published_capability()
-        invoice = self.env["account.move"].with_user(user).search([
-            ("company_id", "=", company.id), ("move_type", "=", "out_invoice"),
-            ("state", "=", "posted"), ("amount_residual", ">", 0),
-            ("invoice_date_due", "!=", False), ("currency_id", "=", company.currency_id.id),
-        ], order="invoice_date_due,id", limit=1)
-        self.assertTrue(invoice, "The isolated synthetic validation clone needs an open customer invoice.")
+        invoice = self._create_synthetic_invoice(company)
         preview = studio.preview_collections(
             proposal["version_id"], fields.Date.to_string(invoice.invoice_date_due + timedelta(days=1)))
         item = next(row for row in preview["items"] if row["invoice_id"] == invoice.id)

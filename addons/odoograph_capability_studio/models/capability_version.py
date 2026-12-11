@@ -85,6 +85,11 @@ class CapabilityVersion(models.Model):
     def _publish(self):
         self.ensure_one()
         self.env["odoograph.capability"]._require_role(publisher=True)
+        capability = self.capability_id
+        self.env.cr.execute("SELECT id FROM odoograph_capability WHERE id = %s FOR UPDATE", [capability.id])
+        self.env.cr.execute("SELECT id FROM odoograph_capability_version WHERE id = %s FOR UPDATE", [self.id])
+        capability.invalidate_recordset(["current_version_id"])
+        self.invalidate_recordset(["state", "validation_state", "contract_digest", "contract_json"])
         if self.state != "approved" or self.validation_state != "valid":
             raise UserError(self.env._("Approve the validated version before publishing."))
         if canonical_digest(self.contract_json) != self.contract_digest:
@@ -95,7 +100,6 @@ class CapabilityVersion(models.Model):
         if not approval:
             raise AccessError(self.env._("A publication approval for this exact digest is required."))
         self._set_state("published", published_by=self.env.uid, published_at=fields.Datetime.now())
-        capability = self.capability_id
         capability.with_context(_odoograph_capability_internal=INTERNAL_TOKEN).write({"current_version_id": self.id})
         return {"id": self.id, "state": self.state, "revision": self.revision,
                 "digest": self.contract_digest}
@@ -103,6 +107,11 @@ class CapabilityVersion(models.Model):
     def action_retire(self):
         self.ensure_one()
         self.env["odoograph.capability"]._require_role(publisher=True)
+        capability = self.capability_id
+        self.env.cr.execute("SELECT id FROM odoograph_capability WHERE id = %s FOR UPDATE", [capability.id])
+        self.env.cr.execute("SELECT id FROM odoograph_capability_version WHERE id = %s FOR UPDATE", [self.id])
+        capability.invalidate_recordset(["current_version_id"])
+        self.invalidate_recordset(["state"])
         if self.state != "published":
             raise UserError(self.env._("Only a published version can be retired."))
         if self.capability_id.current_version_id == self:

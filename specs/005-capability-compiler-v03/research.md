@@ -1,0 +1,25 @@
+# Research notes: Capability Compiler v0.3
+
+## Existing project evidence
+
+- Capability Studio v0.2 persists capability/version/approval/run/effect records, validates a closed collections contract, and now blocks stale/retired versions before effect execution. Its executor still calls the collections-specific services directly; this is a fixed workflow, not a generic interpreter. See `specs/004-capability-studio-v02/analysis.md` and `addons/odoograph_capability_studio/services/execution_service.py`.
+- Explorer provides graph discovery and an installed Odoo registry catalogue. Existing project research documents native `ai.agent`, `ai.skill`, tools, server actions and automations, but does not establish that these alone represent a complete reusable business capability. See `specs/004-capability-studio-v02/research.md`.
+- Causal Capture records enrolled ORM attempts and effects, a transaction marker, and a deferred commit-time terminal version comparison. Its current policy and graph-facing reader are scoped to `inv00_lab`, while Capability Studio validation uses a separate clone. Therefore it cannot currently be treated as an independent witness for Studio's validation database without a deliberate, reviewed scope change.
+- `tools/inv00_causal_client.py` demonstrates an authenticated JSON-2 client restricted to localhost and a distinct database header. The verifier may use the same local-only boundary, but must authenticate with a test identity and make a separate committed request.
+- Existing public GitHub workflows include offline integrity checks and publication review, but no workflow currently targets the Capability Studio branch or runs its Odoo module tests. Public CI must not download licensed Enterprise source or receive a database snapshot.
+
+## Design consequences
+
+1. Keep compiler core independent of Odoo so schema/type/determinism tests can run in public offline CI.
+2. Put live registry, access, company and record-rule decisions in a narrow Odoo adapter; never treat graph declarations as authorization.
+3. Keep the existing collections runner as the v0.2.1 baseline while the pure compiler is built beside it. Do not replace it until conformance tests show the same behavior and the interpreter proves scenario-independent execution.
+4. Use the causal add-on's post-commit marker only where its explicit database, actor and target policy permits. For other local databases, the separate-request Odoo verifier is the available witness.
+5. Preserve unknown as a first-class outcome when a verifier is unavailable, visibility changes, event capture is incomplete, or a negative-effect witness is absent.
+
+## Open evidence needed
+
+- Confirm exact Odoo 20 supported primitive signatures from installed APIs before implementing adapters.
+- Decide canonical model/field identity and upgrade remapping strategy.
+- Prove locks and idempotency with two committed database sessions, not only sequential ORM tests.
+- Establish whether an isolated local Playwright runtime and browser can reach the Docker host's Odoo service.
+- Seal the held-out need and evaluator before scenario-specific implementation begins.

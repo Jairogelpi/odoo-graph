@@ -27,6 +27,11 @@ def confirm_effects(run, effect_ids):
         return run._client_payload()
     if run.state != "preview":
         raise UserError(run.env._("This run is not awaiting an activity approval."))
+    # Publication/retirement and confirmation serialize on the same capability/version rows.
+    run.env.cr.execute(SQL("SELECT id FROM odoograph_capability WHERE id = %s FOR UPDATE", run.capability_id.id))
+    run.env.cr.execute(SQL("SELECT id FROM odoograph_capability_version WHERE id = %s FOR UPDATE", run.version_id.id))
+    run.capability_id.invalidate_recordset(["current_version_id"])
+    run.version_id.invalidate_recordset(["state", "contract_digest", "contract_json"])
     if (run.version_id.state != "published"
             or run.capability_id.current_version_id != run.version_id
             or canonical_digest(run.version_id.contract_json) != run.contract_digest):
@@ -39,6 +44,25 @@ def confirm_effects(run, effect_ids):
         raise AccessError(run.env._("The selected effects are not part of this run."))
     if not selected_ids:
         return _deny(run, run.effect_ids, "no_effect_selected", state="cancelled")
+
+    # Lock targets in stable ID order so a concurrent edit cannot slip between
+    # the approved before-digest check and the activity write.
+    invoices = effects.mapped("invoice_id").sorted("id")
+    try:
+        for invoice in invoices:
+            invoice.check_access("read")
+    except AccessError:
+        return _deny(run, effects, "current_access_denied")
+    run.env.cr.execute(SQL(
+        "SELECT id FROM account_move WHERE id = ANY(%s) ORDER BY id FOR UPDATE", invoices.ids))
+    locked_invoice_ids = {row[0] for row in run.env.cr.fetchall()}
+    for invoice in invoices:
+        invoice.invalidate_recordset([
+            "company_id", "move_type", "state", "amount_residual", "invoice_date_due",
+            "currency_id", "name", "payment_state", "partner_id",
+        ])
+    if locked_invoice_ids != set(invoices.ids):
+        return _deny(run, effects, "preview_stale")
 
     try:
         for effect in effects:
