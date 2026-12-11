@@ -1,0 +1,27 @@
+name: NV-03 pilot offline checks
+
+on:
+  push:
+    branches: [codex/nv03-pilot]
+    paths:
+      - 'experiments/nv03/**'
+      - 'reports/NV-03*'
+      - '.github/workflows/nv03-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the frozen addon and the public pilot data
+        run: python3 experiments/nv03/pilot.py
+      - name: Verify evaluator controls and arm assignment
+        run: python3 -m unittest discover -s experiments/nv03 -v

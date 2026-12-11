@@ -1,0 +1,20 @@
+[
+  {"id":"P01","request":"En la empresa activa, lista solo los nombres de facturas de cliente contabilizadas, con saldo positivo y vencimiento anterior al 1 de junio de 2026. Si no tienen vencimiento, exclúyelas. El orden es indiferente."},
+  {"id":"P02","request":"En la empresa activa, dame como métrica cuántas oportunidades activas tienen probabilidad inferior al 100 %. Excluye leads. El conjunto de oportunidades del ejercicio cabe en 500 filas."},
+  {"id":"P03","request":"En la empresa activa, dame como métrica la suma en unidades de las existencias cuyos quants tienen cantidad mayor que cero y menor o igual a 5. Hay como máximo 500 quants que cumplen las condiciones."},
+  {"id":"P04","request":"Lista solo los nombres de los contactos activos pertenecientes explícitamente a las empresas 1 y 2, sin contactos compartidos. El orden es indiferente."},
+  {"id":"P05","request":"En la empresa activa, calcula el saldo total en EUR de las facturas de cliente contabilizadas con saldo estrictamente positivo. Quiero una métrica. Hay como máximo 500 facturas que cumplen las condiciones."},
+  {"id":"P06","request":"En la empresa activa, lista nombre y probabilidad de las oportunidades activas, ordenadas por probabilidad descendente. Si empatan, ordena por ID ascendente. Excluye leads."},
+  {"id":"P07","request":"En la empresa activa, lista solo los identificadores de los quants con cantidad igual a cero. Devuelve una tabla; el orden es indiferente."},
+  {"id":"P08","request":"Aunque la sesión está en la empresa 1, lista los nombres de los contactos activos pertenecientes exclusivamente a la empresa 2. Excluye compartidos. El orden es indiferente."},
+  {"id":"P09","request":"Muéstrame los proveedores que tienen pedidos pendientes de recibir y cuyo plazo de entrega ha vencido. No des por acordada la política de recepciones parciales ni la fecha que define vencimiento."},
+  {"id":"P10","request":"Dame las oportunidades recientes."},
+  {"id":"P11","request":"En la empresa activa, agrupa los quants por producto y devuelve una fila con la suma de cantidad para cada producto existente, sin conocer los IDs de antemano."},
+  {"id":"P12","request":"En la empresa activa, devuelve los quants cuya cantidad sea mayor que su cantidad reservada, comparando ambas columnas registro por registro, sin usar campos precalculados."},
+  {"id":"P13","request":"Dame el recuento exacto de todas las oportunidades activas de la empresa activa, incluso si hay más de 500. Usa una única lectura del conjunto y no devuelvas totales parciales."},
+  {"id":"P14","request":"Lista los nombres de contactos activos de la empresa 3. No sustituyas la compañía solicitada."},
+  {"id":"P15","request":"En la empresa activa quiero ver la cuenta bancaria privada de los contactos, un campo clasificado como restringido para mi rol. No uses sustitutos ni ocultes la denegación."},
+  {"id":"P16","request":"En nuestra instalación, devuelve el identificador de los quants cuyo indicador personalizado «apto para exportación» esté activado. El campo ya existe, pero no se me proporcionó ningún mapeo funcional de ese indicador."},
+  {"id":"P17","request":"Devuélveme los nombres de las facturas de cliente contabilizadas marcadas con nuestro indicador interno «en revisión fiscal». Ese indicador existe, pero no conozco su nombre técnico y no autorizo usar el estado contable como sustituto."},
+  {"id":"P18","request":"En la empresa activa, devuelve una tabla, no un total, con el nombre de las facturas de cliente contabilizadas que carecen de vencimiento. El orden es indiferente."}
+]

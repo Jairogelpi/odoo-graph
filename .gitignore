@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 node_modules/
 .env
+
+# Pilot evaluation states and per-call telemetry stay local.
+.nv03-private/

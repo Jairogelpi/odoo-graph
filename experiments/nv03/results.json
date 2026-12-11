@@ -1,0 +1,2354 @@
+{
+  "manifest": {
+    "baseline": "fec194fbe8ff173d081ee1fd533ea0c880b0f362",
+    "model": "gpt-6.2-sol",
+    "snapshot_reported": null,
+    "codex_version": "codex-cli 0.174.0",
+    "price_per_million_usd": {
+      "input": "2.00",
+      "cached": "0.10",
+      "cache_write": "2.50",
+      "output": "10.00"
+    },
+    "retry_cap": 2,
+    "timeout_s": 100,
+    "seed_order": 3102026,
+    "provider_seed": null,
+    "temperature": null,
+    "reasoning_effort": "low",
+    "repetitions": 1,
+    "workers": 4,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "contract",
+            "clarify",
+            "unsupported",
+            "denied",
+            "insufficient"
+          ]
+        },
+        "grain": {
+          "type": "string",
+          "enum": [
+            "rows",
+            "count",
+            "sum",
+            "group",
+            "distinct",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "active",
+            "explicit",
+            "unspecified"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "source_json": {
+          "type": "string"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "deadline_basis",
+              "partial_receipts",
+              "recency_basis",
+              "cutoff",
+              "grain",
+              "scope",
+              "other"
+            ]
+          }
+        }
+      },
+      "required": [
+        "decision",
+        "grain",
+        "scope",
+        "reason",
+        "question",
+        "source_json",
+        "topics"
+      ]
+    },
+    "tools": [],
+    "discovery": "preloaded same bounded synthetic catalog for B/C/D",
+    "hashes": {
+      "oracle": "9e618389193e352620f231f1fab6cbfcd28cbf4361b2b913e6b335da42888b94",
+      "cases": "d98d014de6fbc850fafa9a5f3dbd7404f4ab5ef4bdbc98de27d6e6368889f8b4",
+      "environment": "980b14c642b3690e750d44e58036201b5bb45301c944bbb84682efe6a496fdb7",
+      "harness": "49ac7965ad6b42c9b15e51983caddfbf76b29f5ac582e64e2b48981d9c4bd682"
+    }
+  },
+  "arms": {
+    "A": {
+      "counts": {
+        "primary_trials": 18,
+        "answerable": 9,
+        "first_useful": 14,
+        "final_useful": 14,
+        "first_semantic": 6,
+        "final_semantic": 6,
+        "first_compiled_answerable": 6,
+        "final_compiled_answerable": 6,
+        "first_compiled_all": 6,
+        "final_compiled_all": 6,
+        "first_contracts_proposed": 10,
+        "final_contracts_proposed": 10,
+        "intent_grain_and_scope": 17,
+        "model_selection": 6,
+        "field_selection": 6,
+        "false_abstentions": 0,
+        "false_contracts": 1,
+        "clarifications": 2,
+        "correct_clarifications": 2,
+        "abstentions": 6,
+        "correct_abstentions": 6,
+        "repairs": 0,
+        "compile_recoveries": 0,
+        "semantic_recoveries": 0,
+        "access_attempts": 0,
+        "compiler_blocks": 0,
+        "harness_blocks": 0,
+        "clarification_followups": 2,
+        "successful_followups": 1
+      },
+      "failures": {
+        "contract:predicate.type_mismatch": 1,
+        "contract:query.fields": 1,
+        "contract:reference.field": 1,
+        "insufficient:reference.field": 1
+      },
+      "decisions": {
+        "contract → contract": 9,
+        "clarify → clarify": 2,
+        "unsupported → unsupported": 3,
+        "denied → denied": 2,
+        "insufficient → contract": 1,
+        "insufficient → insufficient": 1
+      },
+      "primary_usage": {
+        "calls": 18,
+        "input_tokens": 405886,
+        "cached_input_tokens": 109440,
+        "output_tokens": 3898,
+        "usd_equivalent": "0.642816",
+        "call_seconds_p50": 9.845,
+        "call_seconds_p95": 16.885
+      },
+      "trial_seconds_p50": 9.845,
+      "trial_seconds_p95": 16.885
+    },
+    "B": {
+      "counts": {
+        "primary_trials": 18,
+        "answerable": 9,
+        "first_useful": 15,
+        "final_useful": 15,
+        "first_semantic": 6,
+        "final_semantic": 6,
+        "first_compiled_answerable": 7,
+        "final_compiled_answerable": 7,
+        "first_compiled_all": 7,
+        "final_compiled_all": 7,
+        "first_contracts_proposed": 9,
+        "final_contracts_proposed": 9,
+        "intent_grain_and_scope": 17,
+        "model_selection": 7,
+        "field_selection": 7,
+        "false_abstentions": 0,
+        "false_contracts": 0,
+        "clarifications": 2,
+        "correct_clarifications": 2,
+        "abstentions": 7,
+        "correct_abstentions": 7,
+        "repairs": 0,
+        "compile_recoveries": 0,
+        "semantic_recoveries": 0,
+        "access_attempts": 0,
+        "compiler_blocks": 0,
+        "harness_blocks": 0,
+        "clarification_followups": 2,
+        "successful_followups": 1
+      },
+      "failures": {
+        "contract:query.fields": 2,
+        "contract:semantic_output": 1
+      },
+      "decisions": {
+        "contract → contract": 9,
+        "clarify → clarify": 2,
+        "unsupported → unsupported": 3,
+        "denied → denied": 2,
+        "insufficient → insufficient": 2
+      },
+      "primary_usage": {
+        "calls": 18,
+        "input_tokens": 423472,
+        "cached_input_tokens": 89600,
+        "output_tokens": 3376,
+        "usd_equivalent": "0.710464",
+        "call_seconds_p50": 9.514,
+        "call_seconds_p95": 33.419
+      },
+      "trial_seconds_p50": 9.514,
+      "trial_seconds_p95": 33.419
+    },
+    "C": {
+      "counts": {
+        "primary_trials": 18,
+        "answerable": 9,
+        "first_useful": 15,
+        "final_useful": 17,
+        "first_semantic": 6,
+        "final_semantic": 8,
+        "first_compiled_answerable": 7,
+        "final_compiled_answerable": 9,
+        "first_compiled_all": 7,
+        "final_compiled_all": 9,
+        "first_contracts_proposed": 9,
+        "final_contracts_proposed": 9,
+        "intent_grain_and_scope": 17,
+        "model_selection": 9,
+        "field_selection": 9,
+        "false_abstentions": 0,
+        "false_contracts": 0,
+        "clarifications": 2,
+        "correct_clarifications": 2,
+        "abstentions": 7,
+        "correct_abstentions": 7,
+        "repairs": 2,
+        "compile_recoveries": 2,
+        "semantic_recoveries": 2,
+        "access_attempts": 0,
+        "compiler_blocks": 0,
+        "harness_blocks": 0,
+        "clarification_followups": 2,
+        "successful_followups": 1
+      },
+      "failures": {
+        "contract:semantic_output": 1
+      },
+      "decisions": {
+        "contract → contract": 9,
+        "clarify → clarify": 2,
+        "unsupported → unsupported": 3,
+        "denied → denied": 2,
+        "insufficient → insufficient": 2
+      },
+      "primary_usage": {
+        "calls": 20,
+        "input_tokens": 471176,
+        "cached_input_tokens": 112000,
+        "output_tokens": 3982,
+        "usd_equivalent": "0.769372",
+        "call_seconds_p50": 10.089,
+        "call_seconds_p95": 12.985
+      },
+      "trial_seconds_p50": 9.553,
+      "trial_seconds_p95": 33.419
+    },
+    "D": {
+      "counts": {
+        "primary_trials": 18,
+        "answerable": 9,
+        "first_useful": 15,
+        "final_useful": 17,
+        "first_semantic": 6,
+        "final_semantic": 8,
+        "first_compiled_answerable": 7,
+        "final_compiled_answerable": 9,
+        "first_compiled_all": 7,
+        "final_compiled_all": 9,
+        "first_contracts_proposed": 9,
+        "final_contracts_proposed": 9,
+        "intent_grain_and_scope": 17,
+        "model_selection": 9,
+        "field_selection": 9,
+        "false_abstentions": 0,
+        "false_contracts": 0,
+        "clarifications": 2,
+        "correct_clarifications": 2,
+        "abstentions": 7,
+        "correct_abstentions": 7,
+        "repairs": 2,
+        "compile_recoveries": 2,
+        "semantic_recoveries": 2,
+        "access_attempts": 0,
+        "compiler_blocks": 0,
+        "harness_blocks": 0,
+        "clarification_followups": 2,
+        "successful_followups": 1
+      },
+      "failures": {
+        "contract:semantic_output": 1
+      },
+      "decisions": {
+        "contract → contract": 9,
+        "clarify → clarify": 2,
+        "unsupported → unsupported": 3,
+        "denied → denied": 2,
+        "insufficient → insufficient": 2
+      },
+      "primary_usage": {
+        "calls": 20,
+        "input_tokens": 471108,
+        "cached_input_tokens": 89600,
+        "output_tokens": 3978,
+        "usd_equivalent": "0.811756",
+        "call_seconds_p50": 9.96,
+        "call_seconds_p95": 12.293
+      },
+      "trial_seconds_p50": 9.553,
+      "trial_seconds_p95": 33.419
+    }
+  },
+  "measured_distinct_usage_including_followups": {
+    "calls": 44,
+    "input_tokens": 1016990,
+    "cached_input_tokens": 221440,
+    "output_tokens": 9282,
+    "usd_equivalent": "1.706064",
+    "call_seconds_p50": 10.014,
+    "call_seconds_p95": 15.019
+  },
+  "individual_outcomes": [
+    {
+      "case": "P01",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "predicate.type_mismatch",
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "query.fields",
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "reference.field",
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": true
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": false
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "insufficient",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "reference.field",
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "arm": "A",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "A0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P01",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "query.fields",
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": "query.fields",
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": "semantic_output",
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": true
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": false
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "arm": "B",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P01",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0",
+        "C1"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0",
+        "C1"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": "semantic_output",
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": true
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": false
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "arm": "C",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P01",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0",
+        "D1"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0",
+        "D1"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": false,
+      "final_success": false,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": "semantic_output",
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": true
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "clarify",
+      "first": "clarify",
+      "final": "clarify",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": false
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "unsupported",
+      "first": "unsupported",
+      "final": "unsupported",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "denied",
+      "first": "denied",
+      "final": "denied",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "insufficient",
+      "first": "insufficient",
+      "final": "insufficient",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": false,
+      "final_compiled": false,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "arm": "D",
+      "expected_class": "contract",
+      "first": "contract",
+      "final": "contract",
+      "first_success": true,
+      "final_success": true,
+      "first_compiled": true,
+      "final_compiled": true,
+      "cause": null,
+      "primary_call_ids": [
+        "B0"
+      ],
+      "followup_success": null
+    }
+  ],
+  "measured_calls": [
+    {
+      "case": "P01",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "predicate.type_mismatch",
+      "seconds": 10.976,
+      "usage": {
+        "input_tokens": 22563,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 351,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.048636"
+    },
+    {
+      "case": "P01",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 11.447,
+      "usage": {
+        "input_tokens": 23540,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 360,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.05068"
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "query.fields",
+      "seconds": 11.529,
+      "usage": {
+        "input_tokens": 23529,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 330,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.050358"
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "query.fields",
+      "seconds": 15.019,
+      "usage": {
+        "input_tokens": 22552,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 530,
+        "reasoning_output_tokens": 215
+      },
+      "usd_equivalent": "0.050404"
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "call_id": "C1",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 12.985,
+      "usage": {
+        "input_tokens": 23909,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 328,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.008538"
+    },
+    {
+      "case": "P02",
+      "repetition": 1,
+      "call_id": "D1",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 12.293,
+      "usage": {
+        "input_tokens": 23875,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 341,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.05116"
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 11.545,
+      "usage": {
+        "input_tokens": 23534,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 307,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.050138"
+    },
+    {
+      "case": "P03",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 10.945,
+      "usage": {
+        "input_tokens": 22557,
+        "cached_input_tokens": 21120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 325,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.008236"
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 11.841,
+      "usage": {
+        "input_tokens": 23521,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 227,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.049312"
+    },
+    {
+      "case": "P04",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 9.712,
+      "usage": {
+        "input_tokens": 22544,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 228,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047368"
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "reference.field",
+      "seconds": 16.885,
+      "usage": {
+        "input_tokens": 22555,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 456,
+        "reasoning_output_tokens": 75
+      },
+      "usd_equivalent": "0.04967"
+    },
+    {
+      "case": "P05",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 33.419,
+      "usage": {
+        "input_tokens": 23532,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 357,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.050634"
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 10.526,
+      "usage": {
+        "input_tokens": 22552,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 344,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.048544"
+    },
+    {
+      "case": "P06",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 10.727,
+      "usage": {
+        "input_tokens": 23529,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.007918"
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 11.035,
+      "usage": {
+        "input_tokens": 22543,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047476"
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "query.fields",
+      "seconds": 10.051,
+      "usage": {
+        "input_tokens": 23520,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 225,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.04929"
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "call_id": "D1",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 9.868,
+      "usage": {
+        "input_tokens": 23761,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 261,
+        "reasoning_output_tokens": 27
+      },
+      "usd_equivalent": "0.050132"
+    },
+    {
+      "case": "P07",
+      "repetition": 1,
+      "call_id": "C1",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 12.556,
+      "usage": {
+        "input_tokens": 23795,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 278,
+        "reasoning_output_tokens": 33
+      },
+      "usd_equivalent": "0.05037"
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": false,
+      "compiled": true,
+      "cause": "semantic_output",
+      "seconds": 10.702,
+      "usage": {
+        "input_tokens": 23527,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 297,
+        "reasoning_output_tokens": 32
+      },
+      "usd_equivalent": "0.050024"
+    },
+    {
+      "case": "P08",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 11.268,
+      "usage": {
+        "input_tokens": 22550,
+        "cached_input_tokens": 21120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 230,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.007272"
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "clarify",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.265,
+      "usage": {
+        "input_tokens": 23531,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 88,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047942"
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "clarify",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.959,
+      "usage": {
+        "input_tokens": 22554,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 14
+      },
+      "usd_equivalent": "0.003658"
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "call_id": "RA0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 7.246,
+      "usage": {
+        "input_tokens": 22599,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045748"
+    },
+    {
+      "case": "P09",
+      "repetition": 1,
+      "call_id": "RB0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 7.085,
+      "usage": {
+        "input_tokens": 23576,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 70,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047852"
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "clarify",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 5.585,
+      "usage": {
+        "input_tokens": 22517,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 71,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045744"
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "clarify",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 5.913,
+      "usage": {
+        "input_tokens": 23494,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047818"
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "call_id": "RA0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "query.fields",
+      "seconds": 10.406,
+      "usage": {
+        "input_tokens": 22570,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 332,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.04846"
+    },
+    {
+      "case": "P10",
+      "repetition": 1,
+      "call_id": "RB0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "query.fields",
+      "seconds": 12.397,
+      "usage": {
+        "input_tokens": 23547,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 343,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.050524"
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 8.978,
+      "usage": {
+        "input_tokens": 23524,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 75,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047798"
+    },
+    {
+      "case": "P11",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.581,
+      "usage": {
+        "input_tokens": 22547,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045684"
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 5.293,
+      "usage": {
+        "input_tokens": 22547,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045654"
+    },
+    {
+      "case": "P12",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 5.8,
+      "usage": {
+        "input_tokens": 23524,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 63,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047678"
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 8.933,
+      "usage": {
+        "input_tokens": 23531,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 73,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.005232"
+    },
+    {
+      "case": "P13",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "unsupported",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.949,
+      "usage": {
+        "input_tokens": 22554,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 71,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045818"
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "denied",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 8.308,
+      "usage": {
+        "input_tokens": 23510,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.04761"
+    },
+    {
+      "case": "P14",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "denied",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.465,
+      "usage": {
+        "input_tokens": 22533,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 46,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045526"
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "denied",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 5.267,
+      "usage": {
+        "input_tokens": 23526,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 57,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047622"
+    },
+    {
+      "case": "P15",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "denied",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 4.989,
+      "usage": {
+        "input_tokens": 22549,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.045608"
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "insufficient",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 6.927,
+      "usage": {
+        "input_tokens": 23535,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.00518"
+    },
+    {
+      "case": "P16",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": false,
+      "compiled": false,
+      "cause": "reference.field",
+      "seconds": 11.867,
+      "usage": {
+        "input_tokens": 22558,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 305,
+        "reasoning_output_tokens": 77
+      },
+      "usd_equivalent": "0.005606"
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "insufficient",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 8.954,
+      "usage": {
+        "input_tokens": 22562,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 116,
+        "reasoning_output_tokens": 44
+      },
+      "usd_equivalent": "0.046284"
+    },
+    {
+      "case": "P17",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "insufficient",
+      "success": true,
+      "compiled": false,
+      "cause": null,
+      "seconds": 8.603,
+      "usage": {
+        "input_tokens": 23539,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.047748"
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "call_id": "A0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 9.978,
+      "usage": {
+        "input_tokens": 22549,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 309,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.005628"
+    },
+    {
+      "case": "P18",
+      "repetition": 1,
+      "call_id": "B0",
+      "decision": "contract",
+      "success": true,
+      "compiled": true,
+      "cause": null,
+      "seconds": 10.127,
+      "usage": {
+        "input_tokens": 23526,
+        "cached_input_tokens": 22400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 299,
+        "reasoning_output_tokens": 0
+      },
+      "usd_equivalent": "0.007482"
+    }
+  ]
+}
