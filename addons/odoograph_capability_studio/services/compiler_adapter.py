@@ -9,6 +9,7 @@ from odoo.fields import Domain
 from ..compiler_core import FieldSpec, ModelSpec
 from ..compiler_core.canonical import digest
 from ..compiler_core.errors import fail
+from ..compiler_core.typesys import _base
 
 
 class OdooReadAdapter:
@@ -44,6 +45,26 @@ class OdooReadAdapter:
             "groups": sorted(self.env.user.group_ids.ids),
             "models": models,
         })
+
+    def resolve_company_scope(self, company_ids):
+        requested = set(company_ids)
+        if not requested or not requested.issubset(set(self.env.user.company_ids.ids)):
+            fail("permission.company_scope", "$.query.company_ids", "requested company scope is not authorized")
+        companies = self.env["res.company"].with_context(
+            allowed_company_ids=sorted(requested)).browse(sorted(requested))
+        try:
+            companies.check_access("read")
+            if len(companies.exists()) != len(requested):
+                fail("permission.company_scope", "$.query.company_ids", "requested company scope is not authorized")
+        except AccessError:
+            fail("permission.company_scope", "$.query.company_ids", "requested company scope is not authorized")
+        return sorted(requested)
+
+    def fingerprint_for_scope(self, model_names, scopes):
+        for company_ids in scopes:
+            self.resolve_company_scope(company_ids)
+        return digest({"base": self.fingerprint_for(model_names), "requested_scopes": scopes,
+                       "uid": self.env.uid, "allowed_company_ids": sorted(self.env.user.company_ids.ids)})
 
     def resolve_model(self, name):
         if name in self._models:
@@ -135,7 +156,7 @@ class OdooReadAdapter:
         # result-size and evaluation costs have explicit contracts.
         return None, None
 
-    def query_records(self, model_name, expression, fields, limit):
+    def query_records(self, model_name, expression, fields, limit, company_ids=None):
         spec = self.resolve_model(model_name)
         if spec is None or not spec.readable:
             fail("runtime.permission_model", "$.query.model", "current identity cannot read the requested model")
@@ -145,11 +166,18 @@ class OdooReadAdapter:
                 fail("runtime.permission_field", "$.query.fields", f"current identity cannot read {model_name}.{field_name}")
         model = self.env[model_name]
         model.check_access("read")
-        company = self.env.company
-        model = model.with_company(company).with_context(allowed_company_ids=[company.id])
-        domain = self._domain(expression)
+        if company_ids is None:
+            company = self.env.company
+            selected = [company.id]
+        else:
+            selected = self.resolve_company_scope(company_ids)
+            company = self.env["res.company"].browse(selected[0])
+            if "company_id" not in model._fields:
+                fail("runtime.company_owner", "$.query.model", "model has no direct company owner")
+        model = model.with_company(company).with_context(allowed_company_ids=selected)
+        domain = self._domain(expression, spec.fields)
         if "company_id" in model._fields:
-            domain = Domain.AND([domain, Domain("company_id", "=", company.id)])
+            domain = Domain.AND([domain, Domain("company_id", "in", selected)])
         currencies = set()
         predicate_fields = self._expression_fields(expression)
         for field_name in requested.union(predicate_fields):
@@ -176,32 +204,37 @@ class OdooReadAdapter:
                 fields.extend(self._expression_fields(child))
         return fields
 
-    def _domain(self, expression):
+    def _domain(self, expression, fields):
         op = expression["op"]
         if op == "and":
-            return Domain.AND([self._domain(item) for item in expression["args"]])
+            return Domain.AND([self._domain(item, fields) for item in expression["args"]])
         if op == "or":
-            return Domain.OR([self._domain(item) for item in expression["args"]])
+            return Domain.OR([self._domain(item, fields) for item in expression["args"]])
         if op == "not":
-            return ~self._domain(expression["arg"])
+            return ~self._domain(expression["arg"], fields)
         if op == "is_set":
             return Domain(expression["field"], "!=", False)
         value_spec = expression["value"]
-        value = value_spec["value"]
-        operator = {"eq": "=", "ne": "!=", "lt": "<", "lte": "<=", "gt": ">", "gte": ">=", "in": "in"}[op]
-        type_spec = value_spec["type"]
-        value_type = type_spec.get("of") if isinstance(type_spec, dict) and type_spec.get("kind") == "List" else type_spec
-        if value_type == "Int" or (isinstance(value_type, dict)
-                                    and value_type.get("kind") in {"Decimal", "Currency"}):
-            if op == "in":
-                value = [float(Decimal(item)) for item in value]
-            elif value is not None:
-                value = float(Decimal(value))
-        if value_type == "Date" and value is not None:
-            value = date.fromisoformat(value)
-        if value_type == "DateTime" and value is not None:
-            value = datetime.fromisoformat(value.replace("Z", "+00:00")).replace(tzinfo=None)
-        return Domain(expression["field"], operator, value)
+        raw = value_spec["value"]
+        membership = op in {"in", "not_in"}
+        operator = {"eq": "=", "ne": "!=", "lt": "<", "lte": "<=", "gt": ">", "gte": ">=", "in": "in", "not_in": "not in"}[op]
+        value_type = _base(value_spec["type"]["of"] if membership else value_spec["type"])
+        values = raw if membership else [raw]
+        if raw is not None:
+            if isinstance(value_type, dict) and value_type.get("kind") in {"Decimal", "Currency"}:
+                values = [float(Decimal(item)) for item in values]
+            elif value_type == "Date":
+                values = [date.fromisoformat(item) for item in values]
+            elif value_type == "DateTime":
+                values = [datetime.fromisoformat(item).replace(tzinfo=None) for item in values]
+        value = values if membership else values[0]
+        name = expression["field"]
+        comparison = Domain(name, operator, False if value is None else value)
+        field = fields.get(name)
+        if (op in {"not_in", "ne"} and value is not None and field
+                and isinstance(field.type, dict) and field.type.get("kind") == "Optional"):
+            return Domain.OR([Domain(name, "=", False), comparison])
+        return comparison
 
     def _normalize_row(self, row, spec, requested):
         result = {"id": row["id"]}

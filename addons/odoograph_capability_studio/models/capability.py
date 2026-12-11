@@ -4,6 +4,7 @@ from odoo.exceptions import AccessError, UserError
 from ..services.contract_validator import validate_contract
 from ..services.security import INTERNAL_TOKEN, is_internal
 from ..services.proposal_service import build_collections_proposal
+from ..services.type_discovery import discover_types
 
 
 class Capability(models.Model):
@@ -54,6 +55,11 @@ class Capability(models.Model):
         if capability.owner_id != self.env.user and not self.env.user.has_group(
                 "odoograph_capability_studio.group_capability_manager"):
             raise AccessError(self.env._("Only the capability owner or a publisher can edit this draft."))
+
+    @api.model
+    def discover_compiler_types(self, model_names):
+        self._require_role()
+        return discover_types(self.env, model_names)
 
     @api.model
     def create_from_intent(self, intent):

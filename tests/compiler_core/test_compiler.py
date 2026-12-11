@@ -149,7 +149,7 @@ class CompilerTests(unittest.TestCase):
     def test_source_and_compiled_ir_conform_to_closed_json_schemas(self):
         schema_dir = ROOT / "specs" / "005-capability-compiler-v03"
         source_schema = json.loads((schema_dir / "source-v1.schema.json").read_text(encoding="utf-8"))
-        ir_schema = json.loads((schema_dir / "ir-v1.schema.json").read_text(encoding="utf-8"))
+        ir_schema = json.loads((ROOT / "specs" / "006-capability-compiler-v04" / "ir-v1.1.schema.json").read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator.check_schema(source_schema)
         jsonschema.Draft202012Validator.check_schema(ir_schema)
         jsonschema.Draft202012Validator(source_schema).validate(self.source)

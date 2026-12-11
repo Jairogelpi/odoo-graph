@@ -4,7 +4,7 @@ from typing import Protocol
 from .canonical import digest
 from .compiler import CompilerPolicy, PRIMITIVES, compile_source
 from .errors import fail
-from .typesys import decimal_value
+from .typesys import _base, decimal_value
 
 
 class ReadAdapter(Protocol):
@@ -30,21 +30,24 @@ def _matches(expression, row):
     if op == "is_set":
         return value is not None and value is not False
     expected = _literal_value(expression)
-    if op == "in":
+    if op in {"in", "not_in"}:
         if value is None:
-            return False
+            return op == "not_in"
         literal_type = expression["value"]["type"]
-        element_type = literal_type.get("of") if isinstance(literal_type, dict) and literal_type.get("kind") == "List" else None
+        element_type = _base(literal_type["of"])
         if element_type == "Int" or (isinstance(element_type, dict)
                                       and element_type.get("kind") in {"Decimal", "Currency"}):
             value = decimal_value(value)
             expected = [decimal_value(item) for item in expected]
-        return value in expected
+        matched = value in expected
+        return matched if op == "in" else not matched
+    if expected is None and op in {"eq", "ne"}:
+        return (value is None) if op == "eq" else (value is not None)
     if value is None:
-        return False
-    numeric = expression["value"]["type"] == "Int" or (
-        isinstance(expression["value"]["type"], dict)
-        and expression["value"]["type"].get("kind") in {"Decimal", "Currency"})
+        return op == "ne"
+    literal_type = _base(expression["value"]["type"])
+    numeric = literal_type == "Int" or (
+        isinstance(literal_type, dict) and literal_type.get("kind") in {"Decimal", "Currency"})
     if numeric:
         value, expected = decimal_value(value), decimal_value(expected)
     return {
@@ -73,7 +76,9 @@ def _execute_node(node, inputs, adapter):
     name = node["primitive"]
     params = node["parameters"]
     if name == "query.records":
-        records = adapter.query_records(params["model"], params["domain"], params["fields"], params["limit"])
+        args = (params["model"], params["domain"], params["fields"], params["limit"])
+        records = (adapter.query_records(*args, params["company_ids"])
+                   if params["company_scope"] == "explicit_allowed_companies" else adapter.query_records(*args))
         if not isinstance(records, list) or len(records) > params["limit"]:
             fail("runtime.query_bound", f"$.nodes.{node['id']}", "adapter violated the declared result limit")
         expected = set(node["outputs"]["records"]["fields"])
@@ -139,8 +144,8 @@ def _validate_ir_shape(ir):
     actual = payload.pop("ir_digest")
     if digest(payload) != actual:
         fail("runtime.ir_digest", "$.ir_digest", "IR was changed after compilation")
-    if ir.get("ir_version") != "1.0":
-        fail("runtime.ir_version", "$.ir_version", "runtime supports only IR 1.0")
+    if ir.get("ir_version") != "1.1":
+        fail("runtime.ir_version", "$.ir_version", "runtime supports only IR 1.1")
     if ir.get("derived_effects") != []:
         fail("runtime.effect_disabled", "$.derived_effects", "this interpreter enables read-only and rendering effects only")
     nodes = ir.get("nodes")

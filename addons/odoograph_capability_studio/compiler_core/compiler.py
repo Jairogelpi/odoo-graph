@@ -6,9 +6,9 @@ from .errors import CompilationError, fail
 from .parser import load_source
 from .typesys import compatible, normalize_literal, normalize_type, numeric_type
 
-COMPILER_VERSION = "0.3.0"
-SOURCE_VERSION = "1.0"
-IR_VERSION = "1.0"
+COMPILER_VERSION = "0.4.0"
+SOURCE_VERSION = "1.1"
+IR_VERSION = "1.1"
 NODE_ID = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
 FIELD_ID = re.compile(r"^[a-z][a-z0-9_]*$")
 
@@ -29,7 +29,7 @@ class ModelSpec:
 
 @dataclass(frozen=True)
 class CompilerPolicy:
-    version: str = "readonly-v1"
+    version: str = "readonly-v2"
     max_nodes: int = 64
     max_outputs: int = 16
     max_query_rows: int = 500
@@ -111,6 +111,8 @@ def _type_kind(type_def):
 def _literal_compatible(source, target):
     if compatible(source, target):
         return True
+    if isinstance(target, dict) and target.get("kind") == "Optional":
+        return _literal_compatible(source, target["of"])
     if (isinstance(source, dict) and isinstance(target, dict)
             and source.get("kind") == target.get("kind") == "Enum"):
         return set(source["values"]).issubset(target["values"])
@@ -123,7 +125,7 @@ def _field_type(fields, name, path):
     return fields[name]
 
 
-def _predicate(expression, fields, path, budget):
+def _predicate(expression, fields, path, budget, source_version):
     budget[0] += 1
     if budget[0] > 256:
         fail("predicate.size_limit", path, "predicate contains more than 256 operations")
@@ -135,11 +137,11 @@ def _predicate(expression, fields, path, budget):
         args = expression["args"]
         if not isinstance(args, list) or not 2 <= len(args) <= 16:
             fail("predicate.boolean_arity", path, f"{op} requires between 2 and 16 operands")
-        return {"op": op, "args": [_predicate(arg, fields, f"{path}.args[{i}]", budget)
+        return {"op": op, "args": [_predicate(arg, fields, f"{path}.args[{i}]", budget, source_version)
                                    for i, arg in enumerate(args)]}
     if op == "not":
         _exact_keys(expression, {"op", "arg"}, path)
-        return {"op": op, "arg": _predicate(expression["arg"], fields, path + ".arg", budget)}
+        return {"op": op, "arg": _predicate(expression["arg"], fields, path + ".arg", budget, source_version)}
     if op == "is_set":
         _exact_keys(expression, {"op", "field"}, path)
         name = expression["field"]
@@ -150,6 +152,8 @@ def _predicate(expression, fields, path, budget):
             fail("predicate.is_set", path, "is_set requires an Optional field")
         return {"op": op, "field": name}
     operators = {"eq", "ne", "lt", "lte", "gt", "gte", "in"}
+    if source_version == "1.1":
+        operators.add("not_in")
     if op not in operators:
         fail("predicate.operator", path + ".op", f"operator {op!r} is not supported")
     _exact_keys(expression, {"op", "field", "value"}, path)
@@ -162,12 +166,17 @@ def _predicate(expression, fields, path, budget):
     literal_type, normalized = normalize_literal(literal["type"], literal["value"], path + ".value")
     declared_literal_type = literal_type
     target_type = field_type
-    if op == "in":
+    if op in {"in", "not_in"}:
         if not (isinstance(literal_type, dict) and literal_type.get("kind") == "List"):
-            fail("predicate.in_type", path + ".value.type", "in requires a typed List literal")
+            fail("predicate.in_type", path + ".value.type", "membership requires a typed List literal")
+        if any(item is None for item in normalized):
+            fail("predicate.membership_null", path + ".value.value", "membership lists cannot contain null; use eq or ne")
         literal_type = literal_type["of"]
+    elif normalized is None and op not in {"eq", "ne"}:
+        fail("predicate.null_operator", path, "null is supported only with eq or ne")
     if not _literal_compatible(literal_type, target_type):
-        fail("predicate.type_mismatch", path + ".value.type", "literal type does not match the referenced field")
+        fail("predicate.type_mismatch", path + ".value.type",
+             f"literal type {literal_type!r} does not match field type {target_type!r}")
     _validate_operator_type(target_type, op, path)
     return {"op": op, "field": name, "value": {"type": declared_literal_type, "value": normalized}}
 
@@ -179,12 +188,28 @@ def _validate_operator_type(field_type, op, path):
         kind = _type_kind(field_type)
     if op in {"lt", "lte", "gt", "gte"} and kind not in {"Int", "Decimal", "Currency", "Date", "DateTime"}:
         fail("predicate.operator_type", path, f"{op} is not supported for {kind}")
-    if op in {"eq", "ne", "in"} and kind in {"RecordSet", "RecordRef", "TableDescriptor", "MetricDescriptor"}:
+    if op in {"eq", "ne", "in", "not_in"} and kind in {"RecordSet", "RecordRef", "TableDescriptor", "MetricDescriptor"}:
         fail("predicate.operator_type", path, f"{op} is not supported for {kind}")
 
 
-def _domain(expr, fields, path, budget):
-    return _predicate(expr, fields, path, budget)
+def field_capabilities(type_def):
+    """Describe operations using the same type rules as compilation."""
+    normalized = normalize_type(type_def)
+    operators = []
+    for operator in ("eq", "ne", "lt", "lte", "gt", "gte", "in", "not_in"):
+        try:
+            _validate_operator_type(normalized, operator, "$.type")
+        except CompilationError:
+            continue
+        operators.append(operator)
+    if isinstance(normalized, dict) and normalized.get("kind") == "Optional":
+        operators.append("is_set")
+    return {"read": True, "filter": bool(operators), "rank": "lt" in operators,
+            "aggregate": numeric_type(normalized), "supported_operators": operators}
+
+
+def _domain(expr, fields, path, budget, source_version):
+    return _predicate(expr, fields, path, budget, source_version)
 
 
 def _topological(nodes):
@@ -215,21 +240,41 @@ def _recordset(type_def, path):
     return normalized
 
 
-def _parameters_for(node, primitive, resolver, policy, path):
+def _parameters_for(node, primitive, resolver, policy, path, source_version):
     p = node.parameters
     name = node.primitive
     if name == "query.records":
-        _exact_keys(p, {"model", "company_scope", "fields", "domain", "limit"}, path)
+        required = {"model", "company_scope", "fields", "domain", "limit"}
+        _exact_keys(p, required | ({"company_ids"} if p.get("company_scope") == "explicit_allowed_companies" else set()), path)
         model_name, requested, limit = p["model"], p["fields"], p["limit"]
         if not isinstance(model_name, str) or not re.fullmatch(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$", model_name):
             fail("query.model", path + ".model", "model must be a technical model name")
         model = resolver.resolve_model(model_name)
         if model is None:
             fail("reference.model", path + ".model", f"model {model_name!r} is absent from the live resolver")
-        if p["company_scope"] != "active_company":
-            fail("permission.company_scope", path + ".company_scope", "only active_company scope is enabled")
         if not model.readable:
             fail("permission.model", path + ".model", "current identity cannot read this model")
+        scope = p["company_scope"]
+        if scope != "active_company" and (scope != "explicit_allowed_companies" or source_version != "1.1"):
+            fail("permission.company_scope", path + ".company_scope", "scope is not enabled for this source version")
+        company_ids = None
+        if scope == "explicit_allowed_companies":
+            company_ids = p["company_ids"]
+            if (not isinstance(company_ids, list) or not 1 <= len(company_ids) <= 16
+                    or any(type(item) is not int or item <= 0 for item in company_ids)
+                    or len(set(company_ids)) != len(company_ids)):
+                fail("permission.company_ids", path + ".company_ids", "provide 1 to 16 distinct positive company IDs")
+            company_field = model.fields.get("company_id")
+            company_type = company_field.type if company_field else None
+            while isinstance(company_type, dict) and company_type.get("kind") == "Optional":
+                company_type = company_type["of"]
+            if (not company_field or not company_field.readable or company_type != {"kind": "RecordRef", "model": "res.company"}):
+                fail("permission.company_owner", path + ".company_scope", "model has no readable direct company owner")
+            check_scope = getattr(resolver, "resolve_company_scope", None)
+            if not callable(check_scope):
+                fail("permission.company_scope", path + ".company_scope", "resolver cannot authorize explicit company scope")
+            check_scope(company_ids)
+            company_ids = sorted(company_ids)
         if not isinstance(requested, list) or not requested or len(requested) > 64:
             fail("query.fields", path + ".fields", "fields must contain 1 to 64 technical names")
         if any(not isinstance(field_name, str) or not FIELD_ID.fullmatch(field_name) for field_name in requested):
@@ -256,7 +301,7 @@ def _parameters_for(node, primitive, resolver, policy, path):
         domain = _domain(p["domain"], {**fields, **{
             field_name: normalize_type(spec.type, path + ".domain")
             for field_name, spec in model.fields.items() if spec.readable
-        }}, path + ".domain", domain_budget)
+        }}, path + ".domain", domain_budget, source_version)
         # Domain fields are also part of effective read authority, even when not returned.
         permission_fields = sorted(set(checked_fields + _predicate_fields(domain)))
         for field_name in list(permission_fields):
@@ -269,8 +314,18 @@ def _parameters_for(node, primitive, resolver, policy, path):
                 spec = model.fields.get(field_name)
                 if spec is None or not spec.readable:
                     fail("permission.field", path + ".domain", f"current identity cannot read {model_name}.{field_name}")
-        normalized = {"model": model_name, "company_scope": "active_company", "fields": checked_fields,
+        if company_ids:
+            for field_name in permission_fields:
+                spec = model.fields.get(field_name)
+                field_type = spec.type if spec else None
+                while isinstance(field_type, dict) and field_type.get("kind") == "Optional":
+                    field_type = field_type["of"]
+                if isinstance(field_type, dict) and field_type.get("kind") == "Currency":
+                    fail("permission.currency_scope", path, "multi-company monetary fields need an explicit currency policy")
+        normalized = {"model": model_name, "company_scope": scope, "fields": checked_fields,
                       "domain": domain, "limit": limit}
+        if company_ids is not None:
+            normalized["company_ids"] = company_ids
         node.output_types = {"records": {"kind": "RecordSet", "model": model_name,
                                           "fields": fields, "max_items": limit}}
         node.permissions = [{"model": model_name, "operation": "read", "fields": permission_fields}]
@@ -282,7 +337,7 @@ def _parameters_for(node, primitive, resolver, policy, path):
         _exact_keys(p, {"predicate"}, path)
         records = _recordset(node.input_types["records"], path + ".input.records")
         budget = [0]
-        predicate = _predicate(p["predicate"], records["fields"], path + ".predicate", budget)
+        predicate = _predicate(p["predicate"], records["fields"], path + ".predicate", budget, source_version)
         node.output_types = {"records": records}
         node.cost = records["max_items"] * budget[0]
         return {"predicate": predicate}
@@ -383,8 +438,8 @@ def compile_source(source, resolver, policy=None):
     policy = policy or CompilerPolicy()
     source = load_source(source)
     _exact_keys(source, {"source_version", "nodes", "outputs"}, "$" )
-    if source["source_version"] != SOURCE_VERSION:
-        fail("source.version", "$.source_version", f"supported source version is {SOURCE_VERSION}")
+    if source["source_version"] not in ("1.0", SOURCE_VERSION):
+        fail("source.version", "$.source_version", "supported source versions are 1.0 and 1.1")
     raw_nodes = source["nodes"]
     if not isinstance(raw_nodes, list) or not 1 <= len(raw_nodes) <= policy.max_nodes:
         fail("graph.node_limit", "$.nodes", f"nodes must contain 1 to {policy.max_nodes} entries")
@@ -438,7 +493,7 @@ def compile_source(source, resolver, policy=None):
                 fail("binding.missing_port", f"{path}.bindings.{input_name}.port",
                      f"{reference['port']!r} is not an output of node {producer.id!r}")
             node.input_types[input_name] = producer.output_types[reference["port"]]
-        node.parameters = _parameters_for(node, PRIMITIVES[(node.primitive, node.version)], resolver, policy, path + ".parameters")
+        node.parameters = _parameters_for(node, PRIMITIVES[(node.primitive, node.version)], resolver, policy, path + ".parameters", source["source_version"])
     outputs = source["outputs"]
     if not isinstance(outputs, list) or not 1 <= len(outputs) <= policy.max_outputs:
         fail("graph.outputs", "$.outputs", f"outputs must contain 1 to {policy.max_outputs} references")
@@ -460,16 +515,24 @@ def compile_source(source, resolver, policy=None):
     if total_cost > policy.max_total_cost:
         fail("graph.cost", "$.nodes", f"total query/operation cost {total_cost} exceeds {policy.max_total_cost}")
     canonical_source = {
-        "source_version": SOURCE_VERSION,
+        "source_version": source["source_version"],
         "nodes": [{"id": nodes[node_id].id, "primitive": nodes[node_id].primitive,
                    "primitive_version": nodes[node_id].version, "bindings": nodes[node_id].bindings,
                    "parameters": nodes[node_id].parameters} for node_id in sorted(nodes)],
         "outputs": normalized_outputs,
     }
     source_digest = digest(canonical_source)
-    registry_fingerprint = (resolver.fingerprint_for(sorted({
-        node.parameters["model"] for node in nodes.values() if node.primitive == "query.records"
-    })) if callable(getattr(resolver, "fingerprint_for", None)) else resolver.fingerprint)
+    model_names = sorted({node.parameters["model"] for node in nodes.values() if node.primitive == "query.records"})
+    scopes = sorted({tuple(node.parameters.get("company_ids", ())) for node in nodes.values()
+                     if node.primitive == "query.records" and node.parameters["company_scope"] == "explicit_allowed_companies"})
+    if scopes:
+        scoped_fingerprint = getattr(resolver, "fingerprint_for_scope", None)
+        if not callable(scoped_fingerprint):
+            fail("resolver.company_scope", "$", "resolver cannot fingerprint explicit company scope")
+        registry_fingerprint = scoped_fingerprint(model_names, [list(ids) for ids in scopes])
+    else:
+        registry_fingerprint = (resolver.fingerprint_for(model_names)
+                                if callable(getattr(resolver, "fingerprint_for", None)) else resolver.fingerprint)
     if not isinstance(registry_fingerprint, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", registry_fingerprint):
         fail("resolver.fingerprint", "$", "resolver must provide a SHA-256 metadata fingerprint")
     ir = {

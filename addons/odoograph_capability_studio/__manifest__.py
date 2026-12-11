@@ -1,7 +1,7 @@
 {
     "name": "Odoograph Capability Studio",
     "summary": "Laboratory prototype for versioned, reviewable Odoo capabilities",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.2.0",
     "author": "Odoograph",
     "license": "LGPL-3",
     "depends": [
