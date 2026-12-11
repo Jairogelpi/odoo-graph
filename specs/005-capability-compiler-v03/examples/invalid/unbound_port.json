@@ -1,0 +1,8 @@
+{
+  "source_version": "1.0",
+  "nodes": [
+    {"id": "query_items", "primitive": "query.records", "primitive_version": "1.0", "bindings": {}, "parameters": {"model": "product.product", "company_scope": "active_company", "fields": ["name"], "domain": {"op": "is_set", "field": "name"}, "limit": 10}},
+    {"id": "rank_items", "primitive": "rank.by", "primitive_version": "1.0", "bindings": {"records": {"node": "query_items", "port": "missing"}}, "parameters": {"keys": [{"field": "name", "direction": "asc"}]}}
+  ],
+  "outputs": [{"node": "rank_items", "port": "records"}]
+}

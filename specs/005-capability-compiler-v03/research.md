@@ -18,8 +18,17 @@
 
 ## Open evidence needed
 
-- Confirm exact Odoo 20 supported primitive signatures from installed APIs before implementing adapters.
-- Decide canonical model/field identity and upgrade remapping strategy.
-- Prove locks and idempotency with two committed database sessions, not only sequential ORM tests.
-- Establish whether an isolated local Playwright runtime and browser can reach the Docker host's Odoo service.
-- Seal the held-out need and evaluator before scenario-specific implementation begins.
+- Decide whether a later compiler version needs stable XML ID remapping across module upgrades; v1 intentionally uses live technical model/field names.
+- Prove locks and idempotency with two committed database sessions before adding any write primitive.
+- Repeat the isolated Playwright walkthrough until the login step is reliable.
+- Obtain the held-out need seal from the user-custodian before inventory/CRM work.
+- Obtain rights clearance before publishing Enterprise-derived artifacts or claiming release readiness.
+
+## Local implementation evidence (2026-12-11)
+
+- Pure compiler core is implemented in `addons/odoograph_capability_studio/compiler_core/` and imports no Odoo. It provides bounded JSON parsing, canonical digests, typed ports, dependency ordering, closed primitive dispatch and a read-only interpreter.
+- The initial registry contains `query.records`, `filter.compare`, `aggregate.count`, `aggregate.sum`, `rank.by`, `render.table` and `render.metric`. No write, branch, discovery, model-generation or arbitrary template primitive is registered.
+- The Odoo boundary in `services/compiler_adapter.py` re-resolves model/field metadata and checks current-user access, company scope and bounded reads. It uses no `sudo` for business reads. `tests/test_compiler_adapter.py` exercises synthetic company-scoped partner data.
+- Local offline suite: 18 tests passed, including source/IR schema conformance and collections fixture behavior. Local Odoo 20 deploy with module tests: build succeeded; 18 post-tests passed (22 total Odoo test count). `/web/health` returned 200 and recent app logs had no ERROR/CRITICAL/Traceback.
+- GitHub CI workflow changes are local and unpushed; remote CI has not run. Enterprise-derived artifacts remain local because rights clearance is unresolved.
+- The held-out fourth need has not been sealed in the repository; the user is custodian. Inventory/CRM remain unimplemented.

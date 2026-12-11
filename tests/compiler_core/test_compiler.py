@@ -1,0 +1,245 @@
+import json
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+from compiler_core import (
+    CompilationError, CompilerPolicy, FieldSpec, ModelSpec, compile_source, interpret, load_source,
+)
+from compiler_core.canonical import digest
+from compiler_core.interpreter import _matches
+
+try:
+    import jsonschema
+except ImportError:
+    jsonschema = None
+
+ROOT = Path(__file__).resolve().parents[2]
+EXAMPLES = ROOT / "specs" / "005-capability-compiler-v03" / "examples"
+
+
+class SyntheticAdapter:
+    def __init__(self, blocked=()):
+        self.blocked = set(blocked)
+        self.models = {
+            "account.move": ModelSpec("account.move", {
+                "name": FieldSpec({"kind": "String", "max_length": 120}, "account.move.name" not in self.blocked),
+                "state": FieldSpec({"kind": "Enum", "values": ["draft", "posted", "cancel"]}),
+                "move_type": FieldSpec({"kind": "Enum", "values": ["out_invoice", "out_refund"]}),
+                "invoice_date_due": FieldSpec({"kind": "Optional", "of": "Date"}),
+                "amount_residual": FieldSpec({"kind": "Currency", "code": "EUR", "precision": 18, "scale": 2}),
+                "company_id": FieldSpec("Int"),
+            }),
+        }
+        self.fingerprint = digest({
+            model_name: {name: {"type": spec.type, "readable": spec.readable}
+                         for name, spec in model.fields.items()}
+            for model_name, model in self.models.items()
+        })
+        self.rows = [
+            {"id": 9, "name": "INV/009", "state": "posted", "move_type": "out_invoice",
+             "invoice_date_due": "2026-03-01", "amount_residual": "80.00", "company_id": 1},
+            {"id": 1, "name": "INV/001", "state": "posted", "move_type": "out_invoice",
+             "invoice_date_due": "2026-02-01", "amount_residual": "80.00", "company_id": 1},
+            {"id": 2, "name": "INV/002", "state": "posted", "move_type": "out_invoice",
+             "invoice_date_due": "2026-02-01", "amount_residual": "80.00", "company_id": 1},
+            {"id": 7, "name": "INV/007", "state": "posted", "move_type": "out_invoice",
+             "invoice_date_due": None, "amount_residual": "120.00", "company_id": 1},
+            {"id": 4, "name": "INV/004", "state": "draft", "move_type": "out_invoice",
+             "invoice_date_due": "2026-01-01", "amount_residual": "999.00", "company_id": 1},
+            {"id": 5, "name": "INV/005", "state": "posted", "move_type": "out_invoice",
+             "invoice_date_due": "2026-04-01", "amount_residual": "0.00", "company_id": 1},
+        ]
+
+    def resolve_model(self, name):
+        return self.models.get(name)
+
+    def query_records(self, model, domain, fields, limit):
+        records = [row for row in self.rows if _matches(domain, row)]
+        return [{field: row.get(field) for field in fields} for row in records[:limit]]
+
+
+class CompilerTests(unittest.TestCase):
+    def setUp(self):
+        self.adapter = SyntheticAdapter()
+        self.source = json.loads((EXAMPLES / "collections_source.json").read_text(encoding="utf-8"))
+
+    def compile(self, source=None, adapter=None):
+        return compile_source(self.source if source is None else source, adapter or self.adapter)
+
+    def test_collections_pipeline_runs_through_one_generic_interpreter(self):
+        ir = self.compile()
+        result = interpret(self.source, ir, self.adapter)
+        table = result["outputs"][0]["value"]
+        self.assertEqual(table["kind"], "table")
+        self.assertEqual([row["name"] for row in table["rows"]], ["INV/001", "INV/002", "INV/009"])
+        self.assertEqual(ir["derived_effects"], [])
+        self.assertEqual(ir["execution_order"], ["query_invoices", "positive_balance", "rank_invoices", "render_results"])
+        self.assertEqual(ir["nodes"][0]["permissions"][0]["model"], "account.move")
+
+    @unittest.skipIf(jsonschema is None, "jsonschema is installed in CI for schema conformance")
+    def test_source_and_compiled_ir_conform_to_closed_json_schemas(self):
+        schema_dir = ROOT / "specs" / "005-capability-compiler-v03"
+        source_schema = json.loads((schema_dir / "source-v1.schema.json").read_text(encoding="utf-8"))
+        ir_schema = json.loads((schema_dir / "ir-v1.schema.json").read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator.check_schema(source_schema)
+        jsonschema.Draft202012Validator.check_schema(ir_schema)
+        jsonschema.Draft202012Validator(source_schema).validate(self.source)
+        jsonschema.Draft202012Validator(ir_schema).validate(self.compile())
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.Draft202012Validator(source_schema).validate(
+                json.loads((EXAMPLES / "invalid" / "effect_expansion.json").read_text(encoding="utf-8")))
+
+    def test_pipeline_can_count_sum_and_render_metrics(self):
+        query = deepcopy(next(node for node in self.source["nodes"] if node["id"] == "query_invoices"))
+        source = {
+            "source_version": "1.0",
+            "nodes": [query,
+                {"id": "count_rows", "primitive": "aggregate.count", "primitive_version": "1.0",
+                 "bindings": {"records": {"node": "query_invoices", "port": "records"}}, "parameters": {}},
+                {"id": "render_count", "primitive": "render.metric", "primitive_version": "1.0",
+                 "bindings": {"value": {"node": "count_rows", "port": "value"}},
+                 "parameters": {"label": "Invoice count", "unit": "items"}},
+                {"id": "sum_balance", "primitive": "aggregate.sum", "primitive_version": "1.0",
+                 "bindings": {"records": {"node": "query_invoices", "port": "records"}},
+                 "parameters": {"field": "amount_residual"}},
+                {"id": "render_sum", "primitive": "render.metric", "primitive_version": "1.0",
+                 "bindings": {"value": {"node": "sum_balance", "port": "value"}},
+                 "parameters": {"label": "Open balance", "unit": "EUR"}},
+            ],
+            "outputs": [{"node": "render_count", "port": "metric"},
+                        {"node": "render_sum", "port": "metric"}],
+        }
+        ir = self.compile(source)
+        result = interpret(source, ir, self.adapter)
+        self.assertEqual([item["value"]["value"] for item in result["outputs"]], [4, "240.00"])
+
+    def test_compilation_is_stable_across_whitespace_and_node_order(self):
+        ir = self.compile()
+        reversed_source = deepcopy(self.source)
+        reversed_source["nodes"].reverse()
+        self.assertEqual(ir["ir_digest"], self.compile(reversed_source)["ir_digest"])
+        text = json.dumps(self.source, indent=4, ensure_ascii=False)
+        self.assertEqual(ir["ir_digest"], self.compile(text)["ir_digest"])
+
+    def test_graph_cycle_is_rejected(self):
+        source = deepcopy(self.source)
+        rank = next(node for node in source["nodes"] if node["id"] == "rank_invoices")
+        filter_node = next(node for node in source["nodes"] if node["id"] == "positive_balance")
+        rank["bindings"]["records"] = {"node": "positive_balance", "port": "records"}
+        filter_node["bindings"]["records"] = {"node": "rank_invoices", "port": "records"}
+        with self.assertRaises(CompilationError) as caught:
+            self.compile(source)
+        self.assertEqual(caught.exception.diagnostics[0].code, "graph.cycle")
+
+    def test_typed_enum_membership_and_decimal_canonicalization(self):
+        source = deepcopy(self.source)
+        query = next(node for node in source["nodes"] if node["id"] == "query_invoices")
+        original_domain = query["parameters"]["domain"]["args"]
+        query["parameters"]["domain"] = {"op": "and", "args": [
+            {"op": "in", "field": "state",
+             "value": {"type": {"kind": "List", "of": {"kind": "Enum", "values": ["posted"]},
+                                "max_items": 2}, "value": ["posted"]}},
+            original_domain[1], original_domain[2],
+        ]}
+        compiled = self.compile(source)
+        filtered = interpret(source, compiled, self.adapter)
+        self.assertEqual(len(filtered["outputs"][0]["value"]["rows"]), 3)
+        source_a, source_b = deepcopy(self.source), deepcopy(self.source)
+        source_a["nodes"][2]["parameters"]["predicate"]["value"]["value"] = "0"
+        source_b["nodes"][2]["parameters"]["predicate"]["value"]["value"] = "0.0"
+        self.assertEqual(self.compile(source_a)["ir_digest"], self.compile(source_b)["ir_digest"])
+
+    def test_policy_cannot_raise_hard_resource_ceilings(self):
+        with self.assertRaises(ValueError):
+            CompilerPolicy(max_nodes=129)
+
+    def test_invalid_conformance_examples_are_rejected(self):
+        for path in sorted((EXAMPLES / "invalid").glob("*.json")):
+            with self.subTest(example=path.name):
+                with self.assertRaises(CompilationError):
+                    self.compile(json.loads(path.read_text(encoding="utf-8")))
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with self.assertRaises(CompilationError) as caught:
+            load_source('{"source_version":"1.0","source_version":"1.0"}')
+        self.assertEqual(caught.exception.diagnostics[0].code, "source.duplicate_key")
+
+    def test_source_limits_are_enforced(self):
+        with self.assertRaises(CompilationError):
+            load_source(" " * 1_048_577)
+        with self.assertRaises(CompilationError):
+            load_source("{" + '"a":' * 40 + "null" + "}" * 40)
+
+    def test_unknown_keys_and_effect_declarations_are_rejected(self):
+        source = deepcopy(self.source)
+        source["nodes"][2]["effects"] = [{"kind": "none"}]
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+
+    def test_user_cannot_register_a_primitive_or_choose_a_method(self):
+        source = deepcopy(self.source)
+        source["nodes"][0]["primitive"] = "act.create_payment"
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+
+    def test_fields_must_be_live_and_readable(self):
+        with self.assertRaises(CompilationError):
+            self.compile(adapter=SyntheticAdapter(blocked={"account.move.name"}))
+        source = deepcopy(self.source)
+        next(node for node in source["nodes"] if node["id"] == "query_invoices")["parameters"]["fields"].append("partner_id.name")
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+
+    def test_nonexistent_ports_and_incompatible_types_are_rejected(self):
+        source = json.loads((EXAMPLES / "invalid" / "unbound_port.json").read_text(encoding="utf-8"))
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+        source = deepcopy(self.source)
+        filter_node = source["nodes"][1]
+        filter_node["primitive"] = "filter.compare"
+        filter_node["parameters"] = {"predicate": {
+            "op": "gt", "field": "amount_residual",
+            "value": {"type": "Date", "value": "2026-01-01"}}}
+        filter_node["bindings"] = {"records": {"node": "query_invoices", "port": "records"}}
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+
+    def test_query_bounds_and_cost_are_enforced(self):
+        source = deepcopy(self.source)
+        next(node for node in source["nodes"] if node["id"] == "query_invoices")["parameters"]["limit"] = 501
+        with self.assertRaises(CompilationError):
+            self.compile(source)
+
+    def test_runtime_rejects_modified_ir_and_stale_metadata(self):
+        ir = self.compile()
+        tampered = deepcopy(ir)
+        tampered["total_cost"] += 1
+        with self.assertRaises(CompilationError):
+            interpret(self.source, tampered, self.adapter)
+        other = SyntheticAdapter()
+        other.fingerprint = "sha256:" + "0" * 64
+        with self.assertRaises(CompilationError):
+            interpret(self.source, ir, other)
+
+    def test_adapters_cannot_return_unrequested_fields(self):
+        ir = self.compile()
+
+        class BadAdapter(SyntheticAdapter):
+            def query_records(self, model, domain, fields, limit):
+                return [{"id": 1, "unrequested_secret": "hidden"}]
+
+        with self.assertRaises(CompilationError):
+            interpret(self.source, ir, BadAdapter())
+
+    def test_markup_is_returned_as_data_and_never_evaluated(self):
+        source = deepcopy(self.source)
+        source["nodes"][0]["parameters"]["title"] = "<script>alert(1)</script>"
+        ir = self.compile(source)
+        result = interpret(source, ir, self.adapter)
+        self.assertEqual(result["outputs"][0]["value"]["title"], "<script>alert(1)</script>")
+        self.assertNotIn("code", ir)
+
+
+if __name__ == "__main__":
+    unittest.main()

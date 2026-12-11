@@ -17,12 +17,12 @@ Status labels: `[ ]` not started, `[~]` in progress, `[x]` evidenced complete. N
 - [x] B01 Draft language goals, non-goals, stages, primitives, threat boundaries and acceptance gates in `spec.md`.
 - [x] B02 Draft closed structural IR schema v1 in `ir-v1.schema.json`.
 - [x] B03 Define delivery boundaries, risk controls and exit criteria in `plan.md`.
-- [ ] B04 Review guard predicate value typing, domain grammar, Odoo reference identity and digest normalization before freezing schema.
-- [ ] B05 Implement bounded parser, duplicate-key rejection and canonical serialization in a pure-Python package.
-- [ ] B06 Implement type checker, dependency resolver, cycle detection and deterministic topological ordering.
-- [ ] B07 Implement closed primitive registry and pure interpreter with fake adapters for offline tests.
-- [ ] B08 Implement Odoo resolver adapter using graph hints plus live ORM/access checks.
-- [ ] B09 Compile and interpret read-only collections, inventory and CRM contracts with one interpreter.
+- [x] B04 Freeze source/IR v1 semantics: typed finite predicates, direct model fields, explicit bindings, derived dependencies and canonical digest rules (`spec.md`, both schemas and conformance examples).
+- [x] B05 Implement bounded parser, duplicate-key rejection and canonical serialization in a pure-Python package (`compiler_core/parser.py`, `canonical.py`; 18 offline tests pass).
+- [x] B06 Implement type checker, dependency resolver, cycle detection and deterministic topological ordering (`compiler_core/compiler.py`, `typesys.py`; offline conformance tests pass).
+- [x] B07 Implement closed seven-primitive registry and pure interpreter with fake adapters (`compiler_core/compiler.py`, `interpreter.py`; offline conformance tests pass).
+- [x] B08 Implement Odoo resolver/read adapter with live ORM/access checks (`services/compiler_adapter.py`, `tests/test_compiler_adapter.py`; local Odoo 20 module tests pass).
+- [x] B09 Compile and interpret the read-only collections contract with the generic interpreter (offline fixture and live Odoo adapter smoke test). Inventory and CRM remain gated on B10.
 - [ ] B10 Seal held-out need and evaluator rubric before inventory/CRM implementation; preserve custodian-only answer.
 - [ ] B11 Run held-out evaluation and count scenario-specific changes; report failures and unknowns.
 - [ ] B12 Integrate causal evidence and independent post-commit verification before enabling any write primitive.
@@ -31,4 +31,4 @@ Status labels: `[ ]` not started, `[~]` in progress, `[x]` evidenced complete. N
 
 ## Gates
 
-Gate A: no effectful execution enabled until A01–A06 pass. Gate B: no scenario claims before B09. Gate C: no generalization claim before B10–B11. Gate D: no public release before B14 is cleared by an authorized rights decision.
+Gate A: no effectful execution enabled until A01–A06 pass. Gate B: collections only until B09 is complete; no inventory/CRM claims. Gate C: no inventory/CRM work until user-custodian supplies the held-out seal; no generalization claim before B10–B11. Gate D: no public release before B14 is cleared by an authorized rights decision.

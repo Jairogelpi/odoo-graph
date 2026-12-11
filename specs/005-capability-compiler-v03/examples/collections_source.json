@@ -1,0 +1,55 @@
+{
+  "source_version": "1.0",
+  "nodes": [
+    {
+      "id": "render_results",
+      "primitive": "render.table",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "rank_invoices", "port": "records"}},
+      "parameters": {
+        "title": "Overdue customer invoices",
+        "columns": [
+          {"field": "name", "label": "Invoice"},
+          {"field": "invoice_date_due", "label": "Due date"},
+          {"field": "amount_residual", "label": "Open balance"}
+        ]
+      }
+    },
+    {
+      "id": "rank_invoices",
+      "primitive": "rank.by",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "positive_balance", "port": "records"}},
+      "parameters": {"keys": [
+        {"field": "invoice_date_due", "direction": "asc"},
+        {"field": "amount_residual", "direction": "desc"}
+      ]}
+    },
+    {
+      "id": "positive_balance",
+      "primitive": "filter.compare",
+      "primitive_version": "1.0",
+      "bindings": {"records": {"node": "query_invoices", "port": "records"}},
+      "parameters": {"predicate": {"op": "gt", "field": "amount_residual",
+        "value": {"type": {"kind": "Currency", "code": "EUR", "precision": 18, "scale": 2}, "value": "0.00"}}}
+    },
+    {
+      "id": "query_invoices",
+      "primitive": "query.records",
+      "primitive_version": "1.0",
+      "bindings": {},
+      "parameters": {
+        "model": "account.move",
+        "company_scope": "active_company",
+        "fields": ["name", "state", "move_type", "invoice_date_due", "amount_residual"],
+        "domain": {"op": "and", "args": [
+          {"op": "eq", "field": "state", "value": {"type": {"kind": "Enum", "values": ["draft", "posted"]}, "value": "posted"}},
+          {"op": "eq", "field": "move_type", "value": {"type": {"kind": "Enum", "values": ["out_invoice", "out_refund"]}, "value": "out_invoice"}},
+          {"op": "is_set", "field": "invoice_date_due"}
+        ]},
+        "limit": 100
+      }
+    }
+  ],
+  "outputs": [{"node": "render_results", "port": "table"}]
+}

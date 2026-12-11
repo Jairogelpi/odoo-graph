@@ -1,0 +1,7 @@
+{
+  "source_version": "1.0",
+  "nodes": [
+    {"id": "send_payment", "primitive": "act.create_payment", "primitive_version": "1.0", "bindings": {}, "parameters": {}}
+  ],
+  "outputs": [{"node": "send_payment", "port": "receipt"}]
+}

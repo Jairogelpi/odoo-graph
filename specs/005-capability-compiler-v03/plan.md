@@ -2,7 +2,7 @@
 
 ## Decision
 
-Build the smallest typed compiler/interpreter that can express the three development scenarios as declarative data. Keep all work on the local laboratory branch until the Enterprise snapshot rights review is resolved. No public artifacts, customer data, provider calls, outbound messages or financial/inventory writes are authorized by this plan.
+Build the smallest typed compiler/interpreter that can express collections as declarative data through one generic engine. Source v1 and read-only IR v1 are frozen for conformance. Inventory and CRM are held until the user-custodian seals the undisclosed fourth need and evaluator. Keep work local until the Enterprise snapshot rights review is resolved. No customer data, provider calls, outbound messages or financial/inventory writes are authorized by this plan.
 
 ## Architecture boundaries
 
@@ -28,7 +28,7 @@ Build the smallest typed compiler/interpreter that can express the three develop
 
 ### B. Specify and implement Compiler foundation
 
-- Ratify the IR v1 schema and primitive semantics in `spec.md` and `ir-v1.schema.json`.
+- Ratify the source v1 and IR v1 schemas and primitive semantics in `spec.md` and the schema files.
 - Implement a pure-Python compiler package with no Odoo imports for parsing, type checking, cycle detection, dependency sorting, canonical digest and finite predicate validation.
 - Implement registry adapters and ACL checks in a thin Odoo boundary, using the current user without `sudo` for business reads/writes.
 - Implement read/pure primitives first. Keep write primitive disabled behind a laboratory policy gate until Line A passes.
@@ -36,9 +36,9 @@ Build the smallest typed compiler/interpreter that can express the three develop
 
 ### C. Demonstrate reuse
 
-- Express collections, inventory/replenishment proposals and stalled CRM proposals using the same interpreter and registered primitives.
-- Keep effectful operations disabled in the latter two; render proposals only.
-- Seal and hash the held-out fourth need before implementation work on inventory and CRM; disclose only after the three scenarios and implementation log are frozen.
+- Complete collections conformance using the same generic interpreter and registered primitives.
+- Do not begin inventory or CRM until the user-custodian supplies the held-out seal. Once gated work is authorized, keep effects disabled and render proposals only.
+- After the held-out need is sealed, preserve the seal and evaluator independently; disclose only after authorized scenario work and implementation log are frozen.
 - Compare against hard-coded scenario handlers and normal Odoo configuration. Count scenario-specific code branches and new primitive implementations.
 
 ## Risk controls and evidence

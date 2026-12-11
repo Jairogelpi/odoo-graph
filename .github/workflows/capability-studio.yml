@@ -5,6 +5,7 @@ on:
     branches: [codex/capability-studio-v02]
     paths:
       - 'addons/odoograph_capability_studio/**'
+      - 'tests/compiler_core/**'
       - 'specs/004-capability-studio-v02/**'
       - 'specs/005-capability-compiler-v03/**'
       - '.github/workflows/capability-studio.yml'
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'addons/odoograph_capability_studio/**'
+      - 'tests/compiler_core/**'
       - 'specs/004-capability-studio-v02/**'
       - 'specs/005-capability-compiler-v03/**'
       - '.github/workflows/capability-studio.yml'
@@ -45,7 +47,13 @@ jobs:
               compile(path.read_text(encoding="utf-8"), str(path), "exec")
           for path in xml_files:
               ET.parse(path)
-          for path in pathlib.Path("specs/005-capability-compiler-v03").glob("*.json"):
+          for path in pathlib.Path("specs/005-capability-compiler-v03").rglob("*.json"):
               json.loads(path.read_text(encoding="utf-8"))
           print(f"Parsed {len(py_files)} Python files, {len(xml_files)} XML files, and compiler JSON artifacts")
           PY
+      - name: Run pure compiler conformance and interpreter tests
+        env:
+          PYTHONPATH: addons/odoograph_capability_studio
+        run: |
+          python3 -m pip install --disable-pip-version-check 'jsonschema==4.24.0'
+          python3 -m unittest discover -s tests/compiler_core -v
